@@ -173,8 +173,17 @@ export default function VirtualTryOn() {
   const baseImgRef = useRef<HTMLImageElement | null>(null);
   const patchImgRef = useRef<HTMLImageElement | null>(null);
 
+  const [busyMessage, setBusyMessage] = useState<string | null>(null);
+
   // Active hair image source (preset or user-uploaded PNG)
   const activeHairSrc = customHairPng || selectedStyle.image;
+
+  const showBusyNotification = () => {
+    setBusyMessage('Shamim Sir Is Busy');
+    setTimeout(() => {
+      setBusyMessage(null);
+    }, 3500);
+  };
 
   // Start Camera
   const startCamera = async () => {
@@ -472,6 +481,12 @@ export default function VirtualTryOn() {
                 </div>
               )}
 
+              {busyMessage && (
+                <div className="p-3 bg-amber-50 border border-amber-300 rounded-lg text-center text-sm font-bold text-amber-900 shadow-sm animate-bounce">
+                  ⏳ {busyMessage}
+                </div>
+              )}
+
               <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 pt-2">
                 <button
                   type="button"
@@ -482,10 +497,11 @@ export default function VirtualTryOn() {
                 </button>
                 <button
                   type="button"
-                  onClick={startCamera}
-                  className="px-5 py-3 bg-charcoal hover:bg-black text-white font-semibold text-sm rounded-lg shadow transition flex items-center justify-center space-x-2 cursor-pointer"
+                  onClick={showBusyNotification}
+                  className="px-5 py-3 bg-stone-300 hover:bg-stone-400 text-stone-700 font-medium text-sm rounded-lg shadow-sm transition flex items-center justify-center space-x-2 cursor-not-allowed opacity-80"
+                  title="Shamim Sir Is Busy"
                 >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-4 h-4 text-stone-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -497,10 +513,11 @@ export default function VirtualTryOn() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="px-5 py-3 bg-white border border-stone-300 hover:border-charcoal text-charcoal font-semibold text-sm rounded-lg shadow-sm transition flex items-center justify-center space-x-2 cursor-pointer"
+                  onClick={showBusyNotification}
+                  className="px-5 py-3 bg-stone-100 border border-stone-300 hover:bg-stone-200 text-stone-600 font-medium text-sm rounded-lg shadow-sm transition flex items-center justify-center space-x-2 cursor-not-allowed opacity-80"
+                  title="Shamim Sir Is Busy"
                 >
-                  <svg className="w-4 h-4 text-stone-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-4 h-4 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -510,13 +527,6 @@ export default function VirtualTryOn() {
                   </svg>
                   <span>Upload Photo</span>
                 </button>
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/*"
-                  onChange={handleFileUpload}
-                  className="hidden"
-                />
               </div>
             </div>
           )}
