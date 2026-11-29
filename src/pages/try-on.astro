@@ -1,26 +1,26 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import VirtualTryOn from '../components/VirtualTryOn';
+import HairstyleTransformationGallery from '../components/HairstyleTransformationGallery';
 
 export const prerender = false;
 ---
 
 <BaseLayout
-  title="Virtual Hair Patch Try-On | 100% Private Mirror | Shamim Hair Wig Expert"
-  description="Experience our top French lace and miracle thin skin hair systems on your own face with our private, instant camera try-on. Zero photos uploaded to any server."
+  title="Hairstyle Transformation Gallery | Shamim Hair Wig Expert"
+  description="Explore our interactive transformation gallery. Compare real hair system transformations side-by-side with identical lighting, model angle, and density."
 >
   <div class="py-12 bg-ivory">
     <div class="container mx-auto px-4 lg:px-8 space-y-8">
       <div class="text-center max-w-2xl mx-auto space-y-3">
-        <span class="text-xs font-bold uppercase tracking-widest text-primary">Interactive Mirror</span>
-        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Virtual Hair Patch Try-On</h1>
+        <span class="text-xs font-bold uppercase tracking-widest text-primary-dark">Interactive Transformation Showcase</span>
+        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Hairstyle Transformation Gallery</h1>
         <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
-          See how our natural hair systems look on your forehead in real time. Private, instant, and runs entirely in your browser.
+          See the undeniable impact of precision scalp systems. Compare the starting bald baseline against 17 handcrafted styles across short, modern, and curly lengths.
         </p>
       </div>
 
-      <!-- React Island Virtual Try On -->
-      <VirtualTryOn client:load />
+      <!-- React Island Transformation Gallery -->
+      <HairstyleTransformationGallery client:load />
     </div>
   </div>
 </BaseLayout>
