@@ -12,11 +12,11 @@
   ],
   "routes": [
     {
-      "pattern": "clickcareer.in/*",
+      "pattern": "clickcareer.in",
       "custom_domain": true
     },
     {
-      "pattern": "www.clickcareer.in/*",
+      "pattern": "www.clickcareer.in",
       "custom_domain": true
     }
   ],
