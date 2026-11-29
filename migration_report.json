@@ -1,0 +1,20 @@
+{
+  "total_products_discovered": 108,
+  "total_products_migrated": 108,
+  "simple_products": 64,
+  "variable_products": 44,
+  "total_variations": 746,
+  "total_images": 755,
+  "categories_migrated": 13,
+  "sqlite_verified_products": 108,
+  "sqlite_verified_variants": 359,
+  "sqlite_verified_images": 755,
+  "missing_info_products_count": 1,
+  "missing_info_products": [
+    {
+      "id": 5240,
+      "name": "Original Walker Ultra Hold Hair Patch Glue 15 ml Bottle",
+      "issue": "Original SKU missing. Assigned deterministic SKU 'SH-5240'."
+    }
+  ]
+}

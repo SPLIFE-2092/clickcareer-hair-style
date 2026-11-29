@@ -69,7 +69,11 @@ const related = allProducts.filter(p => (p.category_slug === product.category_sl
               <span class="text-xs text-stone-500 font-medium">
                 {product.category}
               </span>
-              <span class="text-xs text-emerald-700 font-semibold ml-auto">✓ In Stock</span>
+              {product.availability_status === 'available' ? (
+                <span class="text-xs text-emerald-700 font-semibold ml-auto">✓ Available Online</span>
+              ) : (
+                <span class="text-xs text-amber-700 font-semibold ml-auto">⚠️ Enquiry Only / Unavailable</span>
+              )}
             </div>
 
             <h1 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mt-2 leading-tight">
@@ -108,7 +112,7 @@ const related = allProducts.filter(p => (p.category_slug === product.category_sl
               salePrice: product.sale_price_inr,
               image: product.images[0] || '/images/placeholder.webp',
               attributes: product.attributes,
-              inStock: product.in_stock === 1
+              inStock: product.in_stock === 1 && product.availability_status === 'available'
             }}
           />
 

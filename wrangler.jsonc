@@ -10,25 +10,19 @@
   "compatibility_flags": [
     "nodejs_compat"
   ],
-  "routes": [
-    {
-      "pattern": "clickcareer.in",
-      "custom_domain": true
-    },
-    {
-      "pattern": "www.clickcareer.in",
-      "custom_domain": true
-    }
-  ],
+  "workers_dev": true,
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "shamim-hair-db",
-      "database_id": "9ba953a1-5184-4a32-8c8f-60fa02d04f99"
+      "database_id": "76fb5362-4bf8-44c0-b6ec-3754553a2e0b"
     }
   ],
   "vars": {
-    "ADMIN_TELEGRAM_ID": "123456789",
+    "TELEGRAM_BOT_TOKEN": "REDACTED_TELEGRAM_TOKEN",
+    "TELEGRAM_WEBHOOK_SECRET": "REDACTED_WEBHOOK_SECRET",
+    "ADMIN_TOKEN": "REDACTED_ADMIN_TOKEN",
+    "ADMIN_TELEGRAM_ID": "6679052679",
     "WHATSAPP_NUMBER": "917903817049",
     "STORE_NAME": "Shamim Hair Wig Expert",
     "STORE_URL": "https://clickcareer.in"
