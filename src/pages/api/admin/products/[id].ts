@@ -23,7 +23,12 @@ export const GET: APIRoute = async ({ params, request, locals }) => {
   }
 
   try {
-    const product = await db.prepare('SELECT * FROM products WHERE id = ?').bind(id).first();
+    const product: any = await db.prepare(`
+      SELECT p.*, COALESCE(c.slug, '') as category_slug, COALESCE(c.name, p.category_name, p.category) as category_display
+      FROM products p
+      LEFT JOIN categories c ON (p.category_id = c.id OR (p.category_id IS NULL AND p.category_name = c.name))
+      WHERE p.id = ?
+    `).bind(id).first();
     if (!product) {
       return new Response(JSON.stringify({ error: 'Product not found' }), { status: 404 });
     }
@@ -82,6 +87,24 @@ export const PUT: APIRoute = async ({ params, request, locals }) => {
     const imagesJson = JSON.stringify(images || []);
     const attributesJson = JSON.stringify(attributes || {});
 
+    // Resolve category relationships
+    let resolvedCategoryId: number | null = null;
+    let resolvedCategoryName: string = category || 'Hair Systems';
+
+    if (category_slug || category) {
+      try {
+        const catRow: any = await db.prepare(
+          'SELECT id, name FROM categories WHERE slug = ? OR name = ? LIMIT 1'
+        ).bind(category_slug || '', category || '').first();
+        if (catRow) {
+          resolvedCategoryId = catRow.id;
+          resolvedCategoryName = catRow.name;
+        }
+      } catch (catErr) {
+        console.warn('Category lookup failed:', catErr);
+      }
+    }
+
     // Prepare atomic D1 batch statements
     const batchStmts: any[] = [];
 
@@ -89,7 +112,7 @@ export const PUT: APIRoute = async ({ params, request, locals }) => {
     batchStmts.push(
       db.prepare(`
         UPDATE products SET
-          name = ?, slug = ?, sku = ?, category = ?, category_slug = ?,
+          name = ?, slug = ?, sku = ?, category = ?, category_id = ?, category_name = ?,
           department = ?, base_type = ?, base_construction = ?,
           price_inr = ?, sale_price_inr = ?,
           short_description = ?, description_html = ?,
@@ -98,7 +121,7 @@ export const PUT: APIRoute = async ({ params, request, locals }) => {
           updated_at = CURRENT_TIMESTAMP
         WHERE id = ?
       `).bind(
-        name, slug, sku, category, category_slug,
+        name, slug, sku, category || resolvedCategoryName, resolvedCategoryId, resolvedCategoryName,
         department, base_type, base_construction,
         Number(price_inr), sale_price_inr ? Number(sale_price_inr) : null,
         short_description || '', description_html || '',
@@ -168,6 +191,17 @@ export const DELETE: APIRoute = async ({ params, request, locals }) => {
   }
 
   try {
+    const url = new URL(request.url);
+    const hardDelete = url.searchParams.get('hard') === 'true';
+
+    if (hardDelete) {
+      await db.prepare('DELETE FROM product_variants WHERE parent_id = ?').bind(id).run();
+      await db.prepare('DELETE FROM products WHERE id = ?').bind(id).run();
+      return new Response(JSON.stringify({ success: true, deleted: true }), {
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
     await db.prepare(`
       UPDATE products 
       SET publication_status = 'archived', 

@@ -5,14 +5,19 @@ interface Order {
   order_number: string;
   customer_name: string;
   customer_phone: string;
+  phone?: string;
   shipping_address: string;
   total_inr: number;
   subtotal_inr: number;
   discount_inr: number;
   status: string;
+  payment_status: 'AWAITING_PAYMENT' | 'PAID' | 'CANCELLED';
+  fulfillment_status: 'NEW' | 'CONFIRMED' | 'SHIPPED' | 'DELIVERED';
   payment_method: string;
   items_json: string;
-  notes: string | null;
+  courier_name?: string | null;
+  awb_number?: string | null;
+  tracking_number?: string | null;
   created_at: string;
 }
 
@@ -21,9 +26,13 @@ export default function OrderManager() {
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState('');
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+  const [courierInput, setCourierInput] = useState('');
+  const [awbInput, setAwbInput] = useState('');
+  const [actionError, setActionError] = useState('');
 
   const fetchOrders = () => {
     setLoading(true);
+    setActionError('');
     const params = new URLSearchParams();
     if (statusFilter) params.append('status', statusFilter);
 
@@ -40,21 +49,57 @@ export default function OrderManager() {
     fetchOrders();
   }, [statusFilter]);
 
-  const updateOrderStatus = async (orderId: number, nextStatus: string) => {
+  useEffect(() => {
+    if (selectedOrder) {
+      setCourierInput(selectedOrder.courier_name || '');
+      setAwbInput(selectedOrder.awb_number || selectedOrder.tracking_number || '');
+      setActionError('');
+    }
+  }, [selectedOrder]);
+
+  const updateOrder = async (orderId: number, patchPayload: Record<string, any>) => {
+    setActionError('');
     try {
       const res = await fetch('/api/admin/orders', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: orderId, status: nextStatus })
+        body: JSON.stringify({ id: orderId, ...patchPayload })
       });
+      const data = await res.json();
       if (res.ok) {
-        setOrders(prev => prev.map(o => o.id === orderId ? { ...o, status: nextStatus } : o));
+        setOrders(prev => prev.map(o => {
+          if (o.id !== orderId) return o;
+          return {
+            ...o,
+            ...patchPayload,
+            payment_status: data.payment_status || o.payment_status,
+            fulfillment_status: data.fulfillment_status || o.fulfillment_status,
+            status: (data.payment_status === 'CANCELLED' ? 'cancelled' :
+              data.fulfillment_status === 'DELIVERED' ? 'delivered' :
+              data.fulfillment_status === 'SHIPPED' ? 'dispatched' :
+              data.fulfillment_status === 'CONFIRMED' ? 'confirmed' : 'pending')
+          };
+        }));
         if (selectedOrder && selectedOrder.id === orderId) {
-          setSelectedOrder(prev => prev ? { ...prev, status: nextStatus } : null);
+          setSelectedOrder(prev => {
+            if (!prev) return null;
+            return {
+              ...prev,
+              ...patchPayload,
+              payment_status: data.payment_status || prev.payment_status,
+              fulfillment_status: data.fulfillment_status || prev.fulfillment_status,
+              status: (data.payment_status === 'CANCELLED' ? 'cancelled' :
+                data.fulfillment_status === 'DELIVERED' ? 'delivered' :
+                data.fulfillment_status === 'SHIPPED' ? 'dispatched' :
+                data.fulfillment_status === 'CONFIRMED' ? 'confirmed' : 'pending')
+            };
+          });
         }
+      } else {
+        setActionError(data.error || 'Failed to update order');
       }
-    } catch (err) {
-      alert('Failed to update status');
+    } catch (err: any) {
+      setActionError(err.message || 'Network error updating order');
     }
   };
 
@@ -70,11 +115,12 @@ export default function OrderManager() {
             className="px-3 py-1.5 border border-stone-300 rounded-xl text-xs bg-white text-stone-700"
           >
             <option value="">All Orders</option>
-            <option value="pending">Pending</option>
-            <option value="confirmed">Confirmed</option>
-            <option value="dispatched">Dispatched</option>
-            <option value="delivered">Delivered</option>
-            <option value="cancelled">Cancelled</option>
+            <option value="pending">Fulfillment: New</option>
+            <option value="confirmed">Fulfillment: Confirmed</option>
+            <option value="dispatched">Fulfillment: Shipped</option>
+            <option value="delivered">Fulfillment: Delivered</option>
+            <option value="paid">Payment: Paid</option>
+            <option value="cancelled">Status: Cancelled</option>
           </select>
         </div>
 
@@ -102,7 +148,7 @@ export default function OrderManager() {
                   <th className="p-4">Phone</th>
                   <th className="p-4">Amount</th>
                   <th className="p-4">Payment</th>
-                  <th className="p-4">Status</th>
+                  <th className="p-4">Fulfillment</th>
                   <th className="p-4">Date</th>
                   <th className="p-4 text-right">Actions</th>
                 </tr>
@@ -112,18 +158,25 @@ export default function OrderManager() {
                   <tr key={order.id} className="hover:bg-stone-50/80 transition">
                     <td className="p-4 font-mono font-bold text-charcoal">{order.order_number}</td>
                     <td className="p-4 text-stone-800 font-medium">{order.customer_name}</td>
-                    <td className="p-4 text-stone-600">{order.customer_phone}</td>
+                    <td className="p-4 text-stone-600">{order.phone || order.customer_phone}</td>
                     <td className="p-4 font-bold text-charcoal">₹{order.total_inr.toLocaleString('en-IN')}</td>
-                    <td className="p-4 capitalize text-stone-600">{order.payment_method || 'COD'}</td>
                     <td className="p-4">
-                      <span className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold capitalize ${
-                        order.status === 'delivered' ? 'bg-emerald-100 text-emerald-800' :
-                        order.status === 'dispatched' ? 'bg-blue-100 text-blue-800' :
-                        order.status === 'confirmed' ? 'bg-amber-100 text-amber-800' :
-                        order.status === 'cancelled' ? 'bg-rose-100 text-rose-800' :
+                      <span className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold ${
+                        order.payment_status === 'PAID' ? 'bg-emerald-100 text-emerald-800' :
+                        order.payment_status === 'CANCELLED' ? 'bg-rose-100 text-rose-800' :
+                        'bg-amber-100 text-amber-800'
+                      }`}>
+                        {order.payment_status || 'AWAITING_PAYMENT'}
+                      </span>
+                    </td>
+                    <td className="p-4">
+                      <span className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold ${
+                        order.fulfillment_status === 'DELIVERED' ? 'bg-emerald-100 text-emerald-800' :
+                        order.fulfillment_status === 'SHIPPED' ? 'bg-blue-100 text-blue-800' :
+                        order.fulfillment_status === 'CONFIRMED' ? 'bg-indigo-100 text-indigo-800' :
                         'bg-stone-100 text-stone-700'
                       }`}>
-                        {order.status}
+                        {order.fulfillment_status || 'NEW'}
                       </span>
                     </td>
                     <td className="p-4 text-stone-500">{new Date(order.created_at).toLocaleDateString('en-IN')}</td>
@@ -132,7 +185,7 @@ export default function OrderManager() {
                         onClick={() => setSelectedOrder(order)}
                         className="px-3 py-1 bg-stone-100 hover:bg-stone-200 text-charcoal rounded-lg font-semibold text-[11px] transition"
                       >
-                        View Details
+                        Manage
                       </button>
                     </td>
                   </tr>
@@ -161,12 +214,46 @@ export default function OrderManager() {
             </div>
 
             <div className="p-6 space-y-6 overflow-y-auto flex-1 text-xs">
+              {actionError && (
+                <div className="p-3 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl font-medium">
+                  ⚠️ {actionError}
+                </div>
+              )}
+
+              {/* Status Summary Cards */}
+              <div className="grid grid-cols-2 gap-4">
+                <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
+                  <div className="text-[10px] uppercase font-bold text-stone-400">Payment Status</div>
+                  <div className={`mt-1 font-bold text-sm ${
+                    selectedOrder.payment_status === 'PAID' ? 'text-emerald-700' :
+                    selectedOrder.payment_status === 'CANCELLED' ? 'text-rose-700' : 'text-amber-700'
+                  }`}>
+                    {selectedOrder.payment_status}
+                  </div>
+                  <div className="text-[11px] text-stone-500 mt-0.5">Method: {selectedOrder.payment_method}</div>
+                </div>
+
+                <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
+                  <div className="text-[10px] uppercase font-bold text-stone-400">Fulfillment Status</div>
+                  <div className={`mt-1 font-bold text-sm ${
+                    selectedOrder.fulfillment_status === 'DELIVERED' ? 'text-emerald-700' :
+                    selectedOrder.fulfillment_status === 'SHIPPED' ? 'text-blue-700' :
+                    selectedOrder.fulfillment_status === 'CONFIRMED' ? 'text-indigo-700' : 'text-stone-700'
+                  }`}>
+                    {selectedOrder.fulfillment_status}
+                  </div>
+                  <div className="text-[11px] text-stone-500 mt-0.5">
+                    {selectedOrder.awb_number ? `AWB: ${selectedOrder.awb_number}` : 'No tracking assigned'}
+                  </div>
+                </div>
+              </div>
+
               {/* Customer Info */}
               <div className="grid grid-cols-2 gap-4 bg-stone-50 p-4 rounded-xl border border-stone-200">
                 <div>
                   <div className="text-[10px] uppercase font-bold text-stone-400">Customer</div>
                   <div className="font-bold text-charcoal mt-0.5">{selectedOrder.customer_name}</div>
-                  <div className="text-stone-600">{selectedOrder.customer_phone}</div>
+                  <div className="text-stone-600">{selectedOrder.phone || selectedOrder.customer_phone}</div>
                 </div>
                 <div>
                   <div className="text-[10px] uppercase font-bold text-stone-400">Shipping Address</div>
@@ -189,7 +276,7 @@ export default function OrderManager() {
                       <div key={i} className="p-3 flex items-center justify-between">
                         <div>
                           <div className="font-bold text-charcoal">{it.name || it.title}</div>
-                          <div className="text-[11px] text-stone-500">Qty: {it.quantity || 1} {it.size ? `• Size: ${it.size}` : ''} {it.color ? `• Color: ${it.color}` : ''}</div>
+                          <div className="text-[11px] text-stone-500">Qty: {it.quantity || 1} {it.attributes ? Object.entries(it.attributes).map(([k, v]) => `• ${k}: ${v}`).join(' ') : ''}</div>
                         </div>
                         <div className="font-bold text-charcoal">₹{(it.price || it.sale_price || 0).toLocaleString('en-IN')}</div>
                       </div>
@@ -198,34 +285,87 @@ export default function OrderManager() {
                 </div>
               </div>
 
+              {/* Courier & Tracking Assignment */}
+              <div className="bg-stone-50 p-4 rounded-xl border border-stone-200 space-y-3">
+                <div className="font-bold text-charcoal uppercase tracking-wider text-[11px]">Shipping Details</div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="text-[10px] font-bold text-stone-500 uppercase">Courier Partner</label>
+                    <input
+                      type="text"
+                      value={courierInput}
+                      onChange={e => setCourierInput(e.target.value)}
+                      placeholder="e.g. Delhivery, BlueDart"
+                      className="w-full px-2.5 py-1.5 border border-stone-300 rounded-lg text-xs mt-1"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-bold text-stone-500 uppercase">AWB / Tracking Number</label>
+                    <input
+                      type="text"
+                      value={awbInput}
+                      onChange={e => setAwbInput(e.target.value)}
+                      placeholder="e.g. 123456789"
+                      className="w-full px-2.5 py-1.5 border border-stone-300 rounded-lg text-xs mt-1"
+                    />
+                  </div>
+                </div>
+                <button
+                  onClick={() => updateOrder(selectedOrder.id, { courier_name: courierInput, awb_number: awbInput })}
+                  className="px-3 py-1 bg-stone-200 hover:bg-stone-300 text-charcoal font-semibold rounded-lg text-xs"
+                >
+                  Save Shipping Details
+                </button>
+              </div>
+
               {/* Status Flow Actions */}
-              <div className="border-t border-stone-200 pt-4">
-                <div className="font-bold text-charcoal mb-2 uppercase tracking-wider text-[11px]">Advance Order Status</div>
+              <div className="border-t border-stone-200 pt-4 space-y-3">
+                <div className="font-bold text-charcoal uppercase tracking-wider text-[11px]">Advance Fulfillment Workflow</div>
                 <div className="flex flex-wrap gap-2">
-                  <button
-                    onClick={() => updateOrderStatus(selectedOrder.id, 'confirmed')}
-                    className="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-lg font-bold"
-                  >
-                    Mark Confirmed
-                  </button>
-                  <button
-                    onClick={() => updateOrderStatus(selectedOrder.id, 'dispatched')}
-                    className="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 rounded-lg font-bold"
-                  >
-                    Mark Dispatched
-                  </button>
-                  <button
-                    onClick={() => updateOrderStatus(selectedOrder.id, 'delivered')}
-                    className="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg font-bold"
-                  >
-                    Mark Delivered
-                  </button>
-                  <button
-                    onClick={() => updateOrderStatus(selectedOrder.id, 'cancelled')}
-                    className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 rounded-lg font-bold"
-                  >
-                    Cancel Order
-                  </button>
+                  {selectedOrder.fulfillment_status === 'NEW' && selectedOrder.payment_status !== 'CANCELLED' && (
+                    <button
+                      onClick={() => updateOrder(selectedOrder.id, { fulfillment_status: 'CONFIRMED' })}
+                      className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 rounded-lg font-bold"
+                    >
+                      Confirm Order →
+                    </button>
+                  )}
+                  {selectedOrder.fulfillment_status === 'CONFIRMED' && selectedOrder.payment_status !== 'CANCELLED' && (
+                    <button
+                      onClick={() => updateOrder(selectedOrder.id, { fulfillment_status: 'SHIPPED', courier_name: courierInput, awb_number: awbInput })}
+                      className="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 rounded-lg font-bold"
+                    >
+                      Mark Shipped →
+                    </button>
+                  )}
+                  {selectedOrder.fulfillment_status === 'SHIPPED' && selectedOrder.payment_status !== 'CANCELLED' && (
+                    <button
+                      onClick={() => updateOrder(selectedOrder.id, { fulfillment_status: 'DELIVERED' })}
+                      className="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg font-bold"
+                    >
+                      Mark Delivered ✓
+                    </button>
+                  )}
+                  {selectedOrder.payment_status === 'AWAITING_PAYMENT' && (
+                    <button
+                      onClick={() => updateOrder(selectedOrder.id, { payment_status: 'PAID' })}
+                      className="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg font-bold"
+                    >
+                      Mark Payment as Paid ✓
+                    </button>
+                  )}
+                  {selectedOrder.payment_status !== 'CANCELLED' && selectedOrder.fulfillment_status !== 'DELIVERED' && (
+                    <button
+                      onClick={() => {
+                        if (confirm('Are you sure you want to cancel this order?')) {
+                          updateOrder(selectedOrder.id, { payment_status: 'CANCELLED' });
+                        }
+                      }}
+                      className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 rounded-lg font-bold"
+                    >
+                      Cancel Order ✕
+                    </button>
+                  )}
                 </div>
               </div>
             </div>

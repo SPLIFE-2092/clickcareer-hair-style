@@ -298,6 +298,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
     if (text === '/start' || text === '/help') {
       const helpMsg = `👑 *SkyHair Commerce Control Centre*\n` +
         `Operational Control Panel\n\n` +
+        `*System & Operational Health:*\n` +
+        `• \`/status\` - Live system health, D1 connectivity & operational counters\n\n` +
         `*Browsing & Drill-downs:*\n` +
         `• \`/categories\` or \`/bases\` - Category drill-down with pagination & cards\n` +
         `• \`/products\` - Catalog snapshot by base construction\n` +
@@ -312,6 +314,86 @@ export const POST: APIRoute = async ({ request, locals }) => {
         `• \`/summary\` - Audit log history\n`;
       await sendTelegramMessage(botToken, chatId, helpMsg);
       return new Response('OK');
+    }
+
+    // COMMAND: /status (Operational Health & Infrastructure Check)
+    if (text === '/status' || text.startsWith('/status ')) {
+      let d1Status = 'Connected';
+      let d1LatencyMs = 0;
+      try {
+        const start = Date.now();
+        await db.prepare('SELECT 1 as ok').first();
+        d1LatencyMs = Date.now() - start;
+      } catch (d1Err: any) {
+        d1Status = `Degraded: ${d1Err.message}`;
+      }
+
+      const r2Status = media ? 'Bound' : 'Not bound';
+
+      let totalProducts = 0;
+      let publishedProducts = 0;
+      let availableProducts = 0;
+      let totalVariants = 0;
+      let pendingOrders = 0;
+      let awaitingPaymentOrders = 0;
+
+      try {
+        const prodStats: any = await db.prepare(`
+          SELECT 
+            count(*) as total,
+            sum(case when publication_status = 'published' then 1 else 0 end) as published,
+            sum(case when availability_status = 'available' then 1 else 0 end) as available
+          FROM products
+        `).first();
+        totalProducts = prodStats?.total || 0;
+        publishedProducts = prodStats?.published || 0;
+        availableProducts = prodStats?.available || 0;
+
+        const varStats: any = await db.prepare('SELECT count(*) as total FROM product_variants').first();
+        totalVariants = varStats?.total || 0;
+
+        const orderStats: any = await db.prepare(`
+          SELECT 
+            sum(case when fulfillment_status = 'NEW' AND payment_status != 'CANCELLED' then 1 else 0 end) as pending_fulfillment,
+            sum(case when payment_status = 'AWAITING_PAYMENT' then 1 else 0 end) as awaiting_payment
+          FROM orders
+        `).first();
+        pendingOrders = orderStats?.pending_fulfillment || 0;
+        awaitingPaymentOrders = orderStats?.awaiting_payment || 0;
+      } catch (statsErr) {
+        console.warn('Failed to query operational counters:', statsErr);
+      }
+
+      const statusMsg = `🟢 *SYSTEM HEALTH & OPERATIONAL STATUS*\n` +
+        `━━━━━━━━━━━━━━━━━━━━━━\n` +
+        `• *Worker Status:* Healthy (Operational)\n` +
+        `• *D1 Database:* ${d1Status} (${d1LatencyMs}ms)\n` +
+        `• *R2 Media Storage:* ${r2Status}\n` +
+        `━━━━━━━━━━━━━━━━━━━━━━\n` +
+        `📊 *Catalog Metrics:*\n` +
+        `• Total Products: *${totalProducts}*\n` +
+        `• Total Variations: *${totalVariants}*\n` +
+        `• Published on Storefront: *${publishedProducts}*\n` +
+        `• Available for Purchase: *${availableProducts}*\n` +
+        `━━━━━━━━━━━━━━━━━━━━━━\n` +
+        `📦 *Active Commerce:*\n` +
+        `• Orders Pending Fulfillment: *${pendingOrders}*\n` +
+        `• Orders Awaiting Payment: *${awaitingPaymentOrders}*\n` +
+        `━━━━━━━━━━━━━━━━━━━━━━\n` +
+        `⏱️ *System Time:* \`${new Date().toISOString()}\``;
+
+      await sendTelegramMessage(botToken, chatId, statusMsg);
+      return new Response(JSON.stringify({
+        status: 'ok',
+        worker: 'healthy',
+        d1: d1Status,
+        products: totalProducts,
+        variants: totalVariants,
+        pending_orders: pendingOrders
+      }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      });
     }
 
     // COMMAND: /categories or /bases (Interactive Category Drill-down Menu)

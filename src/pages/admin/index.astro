@@ -38,7 +38,7 @@ if (db) {
     totalOrders = ordCounts?.total || 0;
 
     const ordList: any = await db.prepare(`
-      SELECT id, order_number, customer_name, customer_phone, total_inr, status, created_at
+      SELECT id, order_number, customer_name, phone as customer_phone, total_inr, payment_status, fulfillment_status, created_at
       FROM orders
       ORDER BY created_at DESC
       LIMIT 5
@@ -164,8 +164,14 @@ if (db) {
                   <td class="p-4 text-stone-600">{ord.customer_phone}</td>
                   <td class="p-4 font-bold text-charcoal">₹{ord.total_inr.toLocaleString('en-IN')}</td>
                   <td class="p-4">
-                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-stone-100 text-stone-700 capitalize">
-                      {ord.status}
+                    <span class={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold capitalize ${
+                      ord.fulfillment_status === 'DELIVERED' ? 'bg-emerald-100 text-emerald-800' :
+                      ord.fulfillment_status === 'SHIPPED' ? 'bg-blue-100 text-blue-800' :
+                      ord.fulfillment_status === 'CONFIRMED' ? 'bg-indigo-100 text-indigo-800' :
+                      ord.payment_status === 'CANCELLED' ? 'bg-rose-100 text-rose-800' :
+                      'bg-stone-100 text-stone-700'
+                    }`}>
+                      {ord.payment_status === 'CANCELLED' ? 'Cancelled' : ord.fulfillment_status || 'New'}
                     </span>
                   </td>
                   <td class="p-4 text-stone-500">{new Date(ord.created_at).toLocaleDateString('en-IN')}</td>

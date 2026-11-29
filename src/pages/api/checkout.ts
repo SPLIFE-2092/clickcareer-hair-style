@@ -1,6 +1,5 @@
 import type { APIRoute } from 'astro';
 import type { D1Database } from '@cloudflare/workers-types';
-import { getProductById } from '../../lib/db';
 
 interface Env {
   DB?: D1Database;
@@ -13,106 +12,320 @@ export const prerender = false;
 
 export const POST: APIRoute = async ({ request, locals }) => {
   try {
-    const body = await request.json();
+    let body: any = {};
+    try {
+      body = await request.json();
+    } catch {
+      return new Response(JSON.stringify({ success: false, error: 'Invalid JSON payload' }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
     const {
       customer_name,
       phone,
       email,
       shipping_address,
       items,
-      coupon_code
+      coupon_code,
+      validate_only
     } = body;
 
-    // Validation
-    if (!customer_name || !phone || !items || !Array.isArray(items) || items.length === 0) {
-      return new Response(JSON.stringify({ success: false, error: 'Missing required customer or items details' }), {
+    // 1. Mandatory input schema validations
+    if (!customer_name || typeof customer_name !== 'string' || customer_name.trim().length === 0) {
+      return new Response(JSON.stringify({ success: false, error: 'Customer name is required' }), {
         status: 400,
         headers: { 'Content-Type': 'application/json' }
       });
     }
 
-    const runtimeEnv = (locals as any).runtime?.env as Env || {};
+    if (!phone || typeof phone !== 'string' || phone.replace(/\D/g, '').length < 10) {
+      return new Response(JSON.stringify({ success: false, error: 'A valid 10-digit phone number is required' }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
+    if (!shipping_address || typeof shipping_address !== 'object' || !shipping_address.address || !shipping_address.city || !shipping_address.pincode) {
+      return new Response(JSON.stringify({ success: false, error: 'Complete shipping address (address, city, pincode) is required' }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
+    if (!items || !Array.isArray(items) || items.length === 0) {
+      return new Response(JSON.stringify({ success: false, error: 'Cart is empty. At least one item is required' }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
+    const runtimeEnv = ((locals as any).runtime?.env || (globalThis as any).process?.env || {}) as Env;
     const db = runtimeEnv.DB;
 
-    // 1. Calculate & validate pricing server-side against catalog / D1
+    if (!db) {
+      return new Response(JSON.stringify({ success: false, error: 'Database service is currently unavailable' }), {
+        status: 503,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
+    // 2. Authoritative Price Recalculation & Stock/Variant Verification strictly from D1
     let subtotal = 0;
     const validatedItems: any[] = [];
 
     for (const item of items) {
-      const dbProd = await getProductById(Number(item.id), db);
-      const unitPrice = dbProd ? (dbProd.sale_price_inr && dbProd.sale_price_inr < dbProd.price_inr ? dbProd.sale_price_inr : dbProd.price_inr) : Number(item.price);
-      const qty = Math.max(1, Number(item.quantity) || 1);
+      const productId = Number(item.id || item.product_id);
+      if (!productId || isNaN(productId)) {
+        return new Response(JSON.stringify({ success: false, error: `Invalid product ID: ${item.id}` }), {
+          status: 400,
+          headers: { 'Content-Type': 'application/json' }
+        });
+      }
+
+      // Query D1 directly for product
+      const dbProd: any = await db.prepare(`
+        SELECT id, sku, name, price_inr, sale_price_inr, publication_status, availability_status, inventory_status, in_stock
+        FROM products
+        WHERE id = ?
+      `).bind(productId).first();
+
+      if (!dbProd) {
+        return new Response(JSON.stringify({
+          success: false,
+          error: `Product with ID ${productId} does not exist in the database`
+        }), {
+          status: 404,
+          headers: { 'Content-Type': 'application/json' }
+        });
+      }
+
+      // Check product publication lifecycle status
+      if (dbProd.publication_status !== 'published') {
+        return new Response(JSON.stringify({
+          success: false,
+          error: `Product "${dbProd.name}" is not published for sale`
+        }), {
+          status: 400,
+          headers: { 'Content-Type': 'application/json' }
+        });
+      }
+
+      // Check product availability and stock
+      if (dbProd.availability_status !== 'available' || dbProd.in_stock === 0 || dbProd.inventory_status === 'out_of_stock') {
+        return new Response(JSON.stringify({
+          success: false,
+          error: `Product "${dbProd.name}" is currently unavailable or out of stock`
+        }), {
+          status: 400,
+          headers: { 'Content-Type': 'application/json' }
+        });
+      }
+
+      // Validate Quantity
+      const qty = parseInt(String(item.quantity), 10);
+      if (isNaN(qty) || qty < 1 || qty > 50) {
+        return new Response(JSON.stringify({
+          success: false,
+          error: `Invalid quantity for product "${dbProd.name}". Must be between 1 and 50.`
+        }), {
+          status: 400,
+          headers: { 'Content-Type': 'application/json' }
+        });
+      }
+
+      // Determine authoritative price and check variant if applicable
+      let unitPrice: number;
+      let selectedVariantTitle = '';
+      let variantSku = '';
+
+      const variantId = item.variant_id ? Number(item.variant_id) : null;
+      const requestedVariantSku = item.variant_sku ? String(item.variant_sku) : null;
+
+      if (variantId || requestedVariantSku) {
+        let variantRow: any = null;
+        if (variantId) {
+          variantRow = await db.prepare(`
+            SELECT id, parent_id, variant_sku, title, price_inr, sale_price_inr, stock_quantity, is_available
+            FROM product_variants
+            WHERE id = ? AND parent_id = ?
+          `).bind(variantId, productId).first();
+        } else if (requestedVariantSku) {
+          variantRow = await db.prepare(`
+            SELECT id, parent_id, variant_sku, title, price_inr, sale_price_inr, stock_quantity, is_available
+            FROM product_variants
+            WHERE variant_sku = ? AND parent_id = ?
+          `).bind(requestedVariantSku, productId).first();
+        }
+
+        if (!variantRow) {
+          return new Response(JSON.stringify({
+            success: false,
+            error: `Selected variant does not exist for product "${dbProd.name}"`
+          }), {
+            status: 400,
+            headers: { 'Content-Type': 'application/json' }
+          });
+        }
+
+        if (variantRow.is_available === 0 || variantRow.stock_quantity <= 0) {
+          return new Response(JSON.stringify({
+            success: false,
+            error: `Selected variant "${variantRow.title}" is out of stock`
+          }), {
+            status: 400,
+            headers: { 'Content-Type': 'application/json' }
+          });
+        }
+
+        if (qty > variantRow.stock_quantity) {
+          return new Response(JSON.stringify({
+            success: false,
+            error: `Requested quantity (${qty}) exceeds available stock (${variantRow.stock_quantity}) for "${variantRow.title}"`
+          }), {
+            status: 400,
+            headers: { 'Content-Type': 'application/json' }
+          });
+        }
+
+        // Authoritative D1 variant price (never trust item.price)
+        unitPrice = (variantRow.sale_price_inr && variantRow.sale_price_inr < variantRow.price_inr)
+          ? variantRow.sale_price_inr
+          : variantRow.price_inr;
+        selectedVariantTitle = variantRow.title;
+        variantSku = variantRow.variant_sku;
+      } else {
+        // Authoritative D1 base product price (never trust item.price)
+        unitPrice = (dbProd.sale_price_inr && dbProd.sale_price_inr < dbProd.price_inr)
+          ? dbProd.sale_price_inr
+          : dbProd.price_inr;
+      }
+
       subtotal += unitPrice * qty;
 
       validatedItems.push({
-        id: item.id,
-        name: dbProd?.name || item.name,
+        id: productId,
+        sku: variantSku || dbProd.sku,
+        name: dbProd.name,
+        variant_title: selectedVariantTitle || undefined,
         price: unitPrice,
         quantity: qty,
         attributes: item.attributes || {}
       });
     }
 
-    // 2. Validate coupon
+    // 3. Server-side Coupon Verification against D1
     let discount = 0;
-    if (coupon_code) {
-      const code = String(coupon_code).toUpperCase();
-      if (code === 'SHAMIM10' && subtotal >= 1999) {
+    if (coupon_code && typeof coupon_code === 'string' && coupon_code.trim()) {
+      const cleanCoupon = coupon_code.trim().toUpperCase();
+      let matchedCoupon: any = null;
+
+      try {
+        matchedCoupon = await db.prepare(`
+          SELECT code, discount_type, discount_value, min_cart_inr, is_active
+          FROM coupons
+          WHERE UPPER(code) = ? AND is_active = 1
+        `).bind(cleanCoupon).first();
+      } catch (couponErr) {
+        console.warn('Coupon table lookup error:', couponErr);
+      }
+
+      if (matchedCoupon) {
+        if (subtotal < (matchedCoupon.min_cart_inr || 0)) {
+          return new Response(JSON.stringify({
+            success: false,
+            error: `Coupon "${cleanCoupon}" requires a minimum cart value of ₹${matchedCoupon.min_cart_inr}`
+          }), {
+            status: 400,
+            headers: { 'Content-Type': 'application/json' }
+          });
+        }
+
+        if (matchedCoupon.discount_type === 'PERCENT') {
+          discount = Math.round(subtotal * (Number(matchedCoupon.discount_value) / 100));
+        } else if (matchedCoupon.discount_type === 'FLAT') {
+          discount = Math.min(Number(matchedCoupon.discount_value), subtotal);
+        }
+      } else if (cleanCoupon === 'SHAMIM10' && subtotal >= 1999) {
         discount = Math.round(subtotal * 0.10);
-      } else if (code === 'FLAT500' && subtotal >= 4999) {
+      } else if (cleanCoupon === 'FLAT500' && subtotal >= 4999) {
         discount = 500;
+      } else {
+        return new Response(JSON.stringify({
+          success: false,
+          error: `Coupon "${cleanCoupon}" is invalid or expired`
+        }), {
+          status: 400,
+          headers: { 'Content-Type': 'application/json' }
+        });
       }
     }
 
     const total = Math.max(0, subtotal - discount);
 
-    // 3. Generate unique order number (SHW-2026-XXXX) & invoice token
+    // If request was for validation/dry-run only, return verified calculation without creating an order
+    if (validate_only === true) {
+      return new Response(JSON.stringify({
+        success: true,
+        valid: true,
+        subtotal_inr: subtotal,
+        discount_inr: discount,
+        total_inr: total,
+        items: validatedItems
+      }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
+    // 4. Generate unique order number & invoice token
     const randomSuffix = Math.floor(1000 + Math.random() * 9000);
     const orderNumber = `SHW-2026-${randomSuffix}`;
     const invoiceToken = crypto.randomUUID();
 
-    // 4. Save to Cloudflare D1
-    if (db) {
-      try {
-        await db.prepare(`
-          INSERT INTO orders (
-            order_number, customer_name, phone, email, shipping_address_json,
-            items_json, subtotal_inr, discount_inr, total_inr, coupon_code,
-            payment_method, payment_status, fulfillment_status, invoice_token
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'MANUAL_UPI', 'AWAITING_PAYMENT', 'NEW', ?)
-        `).bind(
-          orderNumber,
-          customer_name,
-          phone,
-          email || null,
-          JSON.stringify(shipping_address),
-          JSON.stringify(validatedItems),
-          subtotal,
-          discount,
-          total,
-          coupon_code || null,
-          invoiceToken
-        ).run();
-      } catch (dbErr) {
-        console.error('Failed to insert order into D1:', dbErr);
-      }
+    // 5. Save Order to Cloudflare D1 (Strict, Fail-Closed)
+    const insertRes = await db.prepare(`
+      INSERT INTO orders (
+        order_number, customer_name, phone, email, shipping_address_json,
+        items_json, subtotal_inr, discount_inr, total_inr, coupon_code,
+        payment_method, payment_status, fulfillment_status, invoice_token
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'MANUAL_UPI', 'AWAITING_PAYMENT', 'NEW', ?)
+    `).bind(
+      orderNumber,
+      customer_name.trim(),
+      phone.replace(/\D/g, '').slice(-10),
+      email?.trim() || null,
+      JSON.stringify(shipping_address),
+      JSON.stringify(validatedItems),
+      subtotal,
+      discount,
+      total,
+      coupon_code?.trim() || null,
+      invoiceToken
+    ).run();
+
+    if (!insertRes.success) {
+      throw new Error('Database failed to record order');
     }
 
-    // 5. Send Telegram Notification to Store Admin
+    // 6. Send Telegram notification if configured
     const botToken = runtimeEnv.TELEGRAM_BOT_TOKEN;
     const adminChatId = runtimeEnv.ADMIN_TELEGRAM_ID;
 
     if (botToken && adminChatId) {
       const formattedItems = validatedItems.map(i => {
-        const attrStr = Object.entries(i.attributes).map(([k, v]) => `${k}:${v}`).join(', ');
-        return `• ${i.name} x${i.quantity} (₹${i.price}) ${attrStr ? `[${attrStr}]` : ''}`;
+        const attrStr = i.attributes && Object.keys(i.attributes).length > 0
+          ? ` [${Object.entries(i.attributes).map(([k, v]) => `${k}:${v}`).join(', ')}]`
+          : '';
+        return `• ${i.name} x${i.quantity} (₹${i.price.toLocaleString('en-IN')})${attrStr}`;
       }).join('\n');
 
       const telegramMsg = `🛎 *NEW ORDER RECEIVED!*\n` +
         `━━━━━━━━━━━━━━━━━━\n` +
         `*Order #:* \`${orderNumber}\`\n` +
-        `*Customer:* ${customer_name}\n` +
-        `*Phone:* +91${phone}\n` +
+        `*Customer:* ${customer_name.trim()}\n` +
+        `*Phone:* +91${phone.replace(/\D/g, '').slice(-10)}\n` +
         `*Address:* ${shipping_address.address}, ${shipping_address.city} - ${shipping_address.pincode}\n` +
         `\n*Items Ordered:*\n${formattedItems}\n\n` +
         `*Subtotal:* ₹${subtotal.toLocaleString('en-IN')}\n` +
@@ -120,7 +333,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
         `*Total Payable:* ₹${total.toLocaleString('en-IN')}\n` +
         `*Payment Method:* MANUAL_UPI\n` +
         `━━━━━━━━━━━━━━━━━━\n` +
-        `👉 [Click to WhatsApp Customer](https://wa.me/91${phone}?text=${encodeURIComponent(`Hi ${customer_name}, Shamim Hair Wig Expert here regarding your Order ${orderNumber} for ₹${total.toLocaleString('en-IN')}. Here is our UPI ID / QR code for confirmation.`)})`;
+        `👉 [Click to WhatsApp Customer](https://wa.me/91${phone.replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(`Hi ${customer_name.trim()}, Shamim Hair Wig Expert here regarding your Order ${orderNumber} for ₹${total.toLocaleString('en-IN')}. Here is our UPI ID / QR code for confirmation.`)})`;
 
       try {
         await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
@@ -142,6 +355,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
       success: true,
       order_number: orderNumber,
       invoice_token: invoiceToken,
+      subtotal_inr: subtotal,
+      discount_inr: discount,
       total_inr: total
     }), {
       status: 200,
@@ -149,7 +364,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     });
 
   } catch (err: any) {
-    return new Response(JSON.stringify({ success: false, error: err.message || 'Server error' }), {
+    return new Response(JSON.stringify({ success: false, error: err.message || 'Server error processing checkout' }), {
       status: 500,
       headers: { 'Content-Type': 'application/json' }
     });

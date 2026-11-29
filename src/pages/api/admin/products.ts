@@ -25,11 +25,14 @@ export const GET: APIRoute = async ({ request, locals }) => {
 
   let sql = `
     SELECT 
-      p.id, p.sku, p.slug, p.name, p.category, p.category_slug, p.base_type, p.base_construction,
+      p.id, p.sku, p.slug, p.name, p.category, p.category_name,
+      COALESCE(c.slug, '') as category_slug,
+      p.category_id, p.department, p.base_type, p.base_construction,
       p.price_inr, p.sale_price_inr, p.in_stock, p.publication_status, p.availability_status,
       p.images_json, p.version, p.updated_at,
       COUNT(v.id) as variant_count
     FROM products p
+    LEFT JOIN categories c ON (p.category_id = c.id OR (p.category_id IS NULL AND p.category_name = c.name))
     LEFT JOIN product_variants v ON v.parent_id = p.id
     WHERE p.publication_status != 'archived'
   `;
@@ -42,8 +45,8 @@ export const GET: APIRoute = async ({ request, locals }) => {
   }
 
   if (category) {
-    sql += ` AND (p.category_slug = ? OR p.category = ?)`;
-    binds.push(category, category);
+    sql += ` AND (c.slug = ? OR p.category_name = ? OR p.category = ?)`;
+    binds.push(category, category, category);
   }
 
   if (baseType) {
@@ -189,17 +192,34 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const imagesJson = JSON.stringify(images);
     const attributesJson = JSON.stringify(attributes);
 
+    let resolvedCategoryId: number | null = null;
+    let resolvedCategoryName: string = category || 'Hair Systems';
+
+    if (category_slug || category) {
+      try {
+        const catRow: any = await db.prepare(
+          'SELECT id, name FROM categories WHERE slug = ? OR name = ? LIMIT 1'
+        ).bind(category_slug || '', category || '').first();
+        if (catRow) {
+          resolvedCategoryId = catRow.id;
+          resolvedCategoryName = catRow.name;
+        }
+      } catch (catErr) {
+        console.warn('Category lookup failed:', catErr);
+      }
+    }
+
     const insertSql = `
       INSERT INTO products (
-        name, slug, sku, category, category_slug, department,
+        name, slug, sku, category, category_id, category_name, department,
         base_type, base_construction, price_inr, sale_price_inr,
         short_description, description_html, images_json, attributes_json,
-        publication_status, availability_status, in_stock, is_featured, version
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', 'available', 1, 0, 1)
+        publication_status, availability_status, inventory_status, in_stock, is_featured, version
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', 'available', 'in_stock', 1, 0, 1)
     `;
 
     const res = await db.prepare(insertSql).bind(
-      name, cleanSlug, cleanSku, category || 'Hair Systems', category_slug || 'lace-hair-patches', department,
+      name, cleanSlug, cleanSku, category || resolvedCategoryName, resolvedCategoryId, resolvedCategoryName, department,
       base_type, base_construction, Number(price_inr), sale_price_inr ? Number(sale_price_inr) : null,
       short_description, description_html, imagesJson, attributesJson
     ).run();
