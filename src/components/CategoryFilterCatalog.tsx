@@ -154,41 +154,22 @@ export default function CategoryFilterCatalog({
 
   return (
     <div className="space-y-8">
-      {/* Category Header & Introduction */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-stone-200/80 shadow-sm relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-primary/10 via-amber-500/5 to-transparent rounded-full blur-3xl pointer-events-none" />
-        
-        <div className="relative z-10 max-w-3xl space-y-3">
-          <div className="flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-primary-dark">
-            <span>{parentName}</span>
-            <span>•</span>
-            <span>Category Collection</span>
+      {/* Category Header & Introduction - Clean Compact Banner */}
+      <div className="bg-white rounded-2xl p-5 sm:p-6 border border-stone-200/90 shadow-sm relative overflow-hidden">
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal tracking-tight">
+              Hair Patches, Wigs & Accessories
+            </h1>
+            <p className="text-stone-600 text-xs sm:text-sm font-medium pt-1">
+              108 Products | 100% Genuine Human Hair
+            </p>
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal tracking-tight">
-            {categoryHeading}
-          </h1>
-
-          <p className="text-stone-600 text-sm sm:text-base leading-relaxed pt-1">
-            {categoryShortDesc}
-          </p>
-
-          <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-stone-500">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 font-semibold text-charcoal">
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 font-semibold text-xs text-charcoal">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              {filteredProducts.length} {filteredProducts.length === 1 ? 'Product' : 'Products'} Available
-            </span>
-            <span className="flex items-center gap-1 text-stone-600">
-              <svg className="w-3.5 h-3.5 text-primary-dark" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-              </svg>
-              100% Genuine Human Hair
-            </span>
-            <span className="flex items-center gap-1 text-stone-600">
-              <svg className="w-3.5 h-3.5 text-primary-dark" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 4V3z" />
-              </svg>
-              Direct Studio Video Consultation
+              {filteredProducts.length} Showing
             </span>
           </div>
         </div>
@@ -433,7 +414,7 @@ export default function CategoryFilterCatalog({
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
               {filteredProducts.map(product => {
                 const currentPrice = product.sale_price_inr || product.price_inr;
                 const discount = product.sale_price_inr && product.price_inr > product.sale_price_inr
@@ -443,9 +424,9 @@ export default function CategoryFilterCatalog({
                 return (
                   <div
                     key={product.id}
-                    className="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between group"
+                    className="bg-white rounded-lg border border-stone-200 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col justify-between group"
                   >
-                    {/* Image Area */}
+                    {/* Image Area: Compact square ratio for tighter card height */}
                     <div className="relative overflow-hidden aspect-square bg-stone-100">
                       <a href={`/products/${product.slug}`} className="block w-full h-full">
                         <img
@@ -457,73 +438,63 @@ export default function CategoryFilterCatalog({
                       </a>
 
                       {/* Explicit Category Tag Badge */}
-                      <span className="absolute top-3 left-3 px-2.5 py-1 bg-charcoal/85 text-white backdrop-blur text-[10px] font-semibold rounded-full uppercase tracking-wider">
+                      <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 bg-charcoal/85 text-white backdrop-blur text-[8px] font-semibold rounded uppercase tracking-wider">
                         {product.base_construction || product.base_type}
                       </span>
 
                       {/* Discount Badge */}
                       {discount > 0 && (
-                        <span className="absolute top-3 right-3 px-2 py-0.5 bg-primary text-charcoal font-bold text-[10px] rounded shadow-sm">
+                        <span className="absolute top-1.5 right-1.5 px-1 py-0.5 bg-primary text-charcoal font-bold text-[8px] rounded shadow-xs">
                           {discount}% OFF
                         </span>
                       )}
                     </div>
 
                     {/* Card Body */}
-                    <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                    <div className="p-2 sm:p-2.5 flex-1 flex flex-col justify-between space-y-2">
                       <div>
                         {/* Parent Category & Rating Row */}
-                        <div className="flex items-center justify-between text-[11px] text-stone-500">
-                          <span className="font-medium text-stone-500 truncate max-w-[150px]">
+                        <div className="flex items-center justify-between text-[9px] text-stone-500">
+                          <span className="font-medium text-stone-500 truncate max-w-[90px]">
                             {product.category}
                           </span>
                           {product.average_rating > 0 ? (
-                            <span className="flex items-center gap-1 font-bold text-charcoal">
-                              <span className="text-amber-500">★</span>
+                            <span className="flex items-center gap-0.5 font-bold text-charcoal">
+                              <span className="text-amber-500 text-[10px]">★</span>
                               {product.average_rating.toFixed(1)}
-                              {product.review_count > 0 && (
-                                <span className="text-stone-400 font-normal">({product.review_count})</span>
-                              )}
                             </span>
                           ) : (
-                            <span className="text-stone-400">Verified System</span>
+                            <span className="text-stone-400">Verified</span>
                           )}
                         </div>
 
                         {/* Title */}
-                        <h3 className="font-serif font-bold text-charcoal text-base line-clamp-2 mt-1.5 group-hover:text-primary transition">
+                        <h3 className="font-serif font-bold text-charcoal text-xs line-clamp-2 mt-0.5 group-hover:text-primary transition leading-tight">
                           <a href={`/products/${product.slug}`}>{product.name}</a>
                         </h3>
-
-                        {/* Short Description snippet */}
-                        {product.short_description && (
-                          <p className="text-stone-500 text-xs line-clamp-2 mt-2 leading-relaxed">
-                            {product.short_description}
-                          </p>
-                        )}
                       </div>
 
                       {/* Price & CTA Button */}
-                      <div className="pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
+                      <div className="pt-2 border-t border-stone-100 flex items-center justify-between gap-1">
                         <div>
-                          <div className="flex items-baseline gap-2">
-                            <span className="font-serif font-bold text-charcoal text-lg">
+                          <div className="flex items-baseline gap-1">
+                            <span className="font-serif font-bold text-charcoal text-sm">
                               ₹{currentPrice.toLocaleString('en-IN')}
                             </span>
                             {product.sale_price_inr && product.price_inr > product.sale_price_inr && (
-                              <span className="text-xs text-stone-400 line-through">
+                              <span className="text-[10px] text-stone-400 line-through">
                                 ₹{product.price_inr.toLocaleString('en-IN')}
                               </span>
                             )}
                           </div>
-                          <span className="text-[10px] text-emerald-700 font-semibold">Free Express Shipping</span>
+                          <span className="text-[8px] text-emerald-700 font-medium block">Free Shipping</span>
                         </div>
 
                         <a
                           href={`/products/${product.slug}`}
-                          className="px-4 py-2 bg-charcoal text-white text-xs font-bold rounded-xl hover:bg-stone-800 transition whitespace-nowrap shadow-sm"
+                          className="px-2 py-1 bg-charcoal text-white text-[10px] font-bold rounded hover:bg-stone-800 transition whitespace-nowrap shadow-xs"
                         >
-                          Configure
+                          View
                         </a>
                       </div>
                     </div>

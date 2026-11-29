@@ -385,9 +385,11 @@ export async function getReviews(db?: D1Database): Promise<Review[]> {
     }
   }
   return [
-    { id: 1, product_id: 13944, author_name: "Whisperer", rating: 5, comment: "Tried many brands from Amazon they all are trash, some had synthetic hair. Shamim Hair Wig Expert gives 100% genuine virgin human hair with invisible scalp finish.", is_verified: 1, created_at: "2026-02-10" },
-    { id: 2, product_id: 13944, author_name: "Malwin Passah", rating: 5, comment: "I had baldness in the crown area. This patch completely covered it seamlessly. Nobody can spot it!", is_verified: 1, created_at: "2026-02-12" },
-    { id: 3, product_id: 13944, author_name: "Yusuf", rating: 5, comment: "100% worth the price. I used to buy from US which cost 4x more. Top quality lace and prompt WhatsApp support.", is_verified: 1, created_at: "2026-02-14" },
-    { id: 4, product_id: 13944, author_name: "Barun Layak", rating: 5, comment: "I was so nervous to order online. But glad that I did. Just go for it! Hair quality is silky and very natural.", is_verified: 1, created_at: "2026-02-15" }
+    { id: 1, product_id: 13944, author_name: "Borno Biswas", rating: 5, comment: "Excellent hair patch quality, professional fitting and a very natural look. Highly recommended!", is_verified: 1, created_at: "2026-02-10" },
+    { id: 2, product_id: 13944, author_name: "Md Sohail Akrm", rating: 5, comment: "Amazing hair patch result. It looks so natural that nobody can tell it's a patch!", is_verified: 1, created_at: "2026-02-12" },
+    { id: 3, product_id: 13944, author_name: "Sk Akram", rating: 5, comment: "After struggling for years to find the right hairstyle, I finally got an excellent, face-suited look at Shamim Hair Wig Expert.", is_verified: 1, created_at: "2026-02-14" },
+    { id: 4, product_id: 13944, author_name: "Ashish Bhalotia", rating: 5, comment: "Excellent hair patch quality, friendly behaviour and perfect finishing. Very happy!", is_verified: 1, created_at: "2026-02-15" },
+    { id: 5, product_id: 13944, author_name: "Shiuli Chanda", rating: 5, comment: "Expert and caring customer service. Helpful suggestions and personal attention from Shamim.", is_verified: 1, created_at: "2026-02-18" },
+    { id: 6, product_id: 13944, author_name: "Atanu Sarkar", rating: 5, comment: "Excellent hair patch quality. Even after one year, my hair patch is still working well!", is_verified: 1, created_at: "2026-02-20" }
   ];
 }

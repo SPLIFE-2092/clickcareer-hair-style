@@ -8,12 +8,14 @@ interface Props {
   title?: string;
   description?: string;
   hideTopNav?: boolean;
+  hideFooter?: boolean;
 }
 
 const {
   title = "Shamim Hair Wig Expert | 100% Human Hair Patches, Wigs & Toppers in India",
   description = "Discover luxury undetectable hair systems, French lace hair patches, monofilament units, and hair maintenance accessories with direct expert WhatsApp guidance.",
-  hideTopNav = false
+  hideTopNav = false,
+  hideFooter = false
 } = Astro.props;
 
 const runtimeEnv = (Astro.locals as any).runtime?.env || {};
@@ -137,67 +139,78 @@ const customer = session?.customer || null;
     <!-- React Island Cart Drawer -->
     <CartDrawer client:load />
 
-    <!-- Luxury Footer -->
-    <footer class="bg-charcoal text-stone-300 pt-16 pb-12 border-t-2 border-primary">
-      <div class="container mx-auto px-4 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10">
-        <div class="space-y-4">
-          <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-charcoal font-serif font-bold text-lg">
-              SS
+    <!-- Luxury Footer: Rendered unless hideFooter is true -->
+    {!hideFooter && (
+      <footer class="bg-charcoal text-stone-300 pt-16 pb-12 border-t-4 border-[#d6a354]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+            <!-- Col 1: Brand & Craftsmanship -->
+            <div class="space-y-4">
+              <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-charcoal font-serif font-bold text-lg shadow-sm">
+                  SS
+                </div>
+                <div class="font-serif text-lg font-bold text-white tracking-wide">
+                  Shamim Hair Wig
+                </div>
+              </div>
+              <p class="text-xs text-stone-400 leading-relaxed font-normal">
+                India's premier artisan human hair patch and toupee studio. Specializing in undetectable French lace hairline blending, ultra-thin miracle skin, and zero-maintenance monofilament systems.
+              </p>
+              <div class="text-[11px] text-[#d6a354] font-semibold tracking-wider uppercase">
+                Handcrafted Quality • Undetectable Hairline
+              </div>
             </div>
-            <div class="font-serif text-lg font-bold text-white">
-              Shamim Hair Wig Expert
+
+            <!-- Col 2: Product Offerings -->
+            <div>
+              <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-4 pb-1 border-b border-stone-800">Our Offerings</h4>
+              <ul class="space-y-2 text-xs">
+                <li><a href="/products" class="hover:text-primary transition font-semibold text-white">All Products</a></li>
+                <li><a href="/products?base=Accessory" class="hover:text-primary transition">Accessory</a></li>
+                <li><a href="/products?base=French+Lace" class="hover:text-primary transition">French Lace</a></li>
+                <li><a href="/products?base=Monofilament" class="hover:text-primary transition">Monofilament</a></li>
+                <li><a href="/products?base=Monofilament+Mesh" class="hover:text-primary transition">Monofilament Mesh</a></li>
+                <li><a href="/products?base=Polyurethane+(PU)" class="hover:text-primary transition">Polyurethane (PU)</a></li>
+                <li><a href="/products?base=Silk+Base" class="hover:text-primary transition">Silk Base</a></li>
+                <li><a href="/products?base=Swiss+Lace" class="hover:text-primary transition">Swiss Lace</a></li>
+                <li><a href="/products?base=Thin+Skin" class="hover:text-primary transition">Thin Skin</a></li>
+                <li><a href="/products?base=Wig" class="hover:text-primary transition">Wig</a></li>
+              </ul>
+            </div>
+
+            <!-- Col 3: Client Tools -->
+            <div>
+              <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-4 pb-1 border-b border-stone-800">Client Tools</h4>
+              <ul class="space-y-2 text-xs">
+                <li><a href="/patch-finder" class="hover:text-primary transition font-medium text-white flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#22C1C3]"></span> 60-Second Patch Finder Quiz</a></li>
+                <li><a href="/try-on" class="hover:text-primary transition">Hairstyle Transformation Gallery</a></li>
+                <li><a href="/blog" class="hover:text-primary transition">Maintenance & Care Guide</a></li>
+                <li><a href="/checkout" class="hover:text-primary transition">Direct Checkout</a></li>
+              </ul>
+            </div>
+
+            <!-- Col 4: Direct Studio Contact -->
+            <div>
+              <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-4 pb-1 border-b border-stone-800">Direct Studio Contact</h4>
+              <p class="text-xs text-stone-400 leading-relaxed mb-3">
+                Speak directly with Master Stylist Shamim for custom template sizing and consultation.
+              </p>
+              <div class="space-y-2 text-xs">
+                <div class="text-white font-semibold">WhatsApp: <a href="https://wa.me/917903817049" class="text-[#d6a354] hover:underline">+91 79038 17049</a></div>
+                <div class="text-stone-400">Hours: Mon - Sun, 10:00 AM - 8:00 PM IST</div>
+                <div class="text-stone-400">All India Express Courier Delivery</div>
+              </div>
             </div>
           </div>
-          <p class="text-xs text-stone-400 leading-relaxed">
-            India's premier artisan human hair patch and toupee studio. Specializing in undetectable French lace hairline blending, ultra-thin miracle skin, and zero-maintenance monofilament systems.
-          </p>
-          <div class="text-xs text-stone-400 font-medium">
-            Handcrafted Quality • Undetectable Hairline
+
+          <!-- Bottom Copyright Row -->
+          <div class="mt-12 pt-6 border-t border-stone-800 text-xs text-stone-400 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p>© 2026 Shamim Hair Wig Expert. All Rights Reserved.</p>
+            <p class="text-stone-500">Private & Confidential • Dispatched in Plain Packaging</p>
           </div>
         </div>
-
-        <div>
-          <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-4">Product Categories</h4>
-          <ul class="space-y-2 text-xs">
-            <li><a href="/products?category=lace-hair-patches" class="hover:text-primary transition">Lace Hair Patches for Men (8)</a></li>
-            <li><a href="/products?category=skin-base-hair-patches" class="hover:text-primary transition">Skin Base Men Hair Patches (10)</a></li>
-            <li><a href="/products?category=monofilament-hair-patches" class="hover:text-primary transition">Monofilament Men Hair Patches (20)</a></li>
-            <li><a href="/products?category=hair-patch-tapes-glues-removers" class="hover:text-primary transition">Hair Patch Tapes, Glues & Removers (22)</a></li>
-            <li><a href="/products?category=women-hair-extensions" class="hover:text-primary transition">Women Real Hair Extensions (27)</a></li>
-            <li><a href="/products?category=women-hair-wigs" class="hover:text-primary transition">Women Hair Wigs (7)</a></li>
-            <li><a href="/products?category=women-hair-toppers" class="hover:text-primary transition">Women Hair Toppers (2)</a></li>
-            <li><a href="/products?category=dummy-stands" class="hover:text-primary transition">Hair Dummy Heads & Stands (8)</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-4">Client Tools</h4>
-          <ul class="space-y-2 text-xs">
-            <li><a href="/patch-finder" class="hover:text-primary transition">60-Second Patch Finder Quiz</a></li>
-            <li><a href="/try-on" class="hover:text-primary transition">Hairstyle Transformation Gallery</a></li>
-            <li><a href="/blog" class="hover:text-primary transition">Maintenance & Care Guide</a></li>
-            <li><a href="/checkout" class="hover:text-primary transition">Direct Checkout</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-4">Direct Studio Contact</h4>
-          <p class="text-xs text-stone-400 leading-relaxed mb-3">
-            Speak directly with Master Stylist Shamim for custom template sizing and consultation.
-          </p>
-          <div class="space-y-2 text-xs">
-            <div class="text-white font-semibold">WhatsApp: +91 79038 17049</div>
-            <div class="text-stone-400">Hours: Mon - Sun, 10:00 AM - 8:00 PM IST</div>
-            <div class="text-stone-400">All India Express Courier Delivery</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="container mx-auto px-4 lg:px-8 mt-12 pt-6 border-t border-stone-800 text-xs text-stone-500 flex flex-col sm:flex-row items-center justify-between">
-        <p>© 2026 Shamim Hair Wig Expert. All Rights Reserved.</p>
-        <p class="mt-2 sm:mt-0">Private & Confidential • Dispatched in Plain Packaging</p>
-      </div>
-    </footer>
+      </footer>
+    )}
   </body>
 </html>

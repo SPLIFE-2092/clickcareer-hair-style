@@ -201,18 +201,21 @@ export default function PatchFinder() {
   const matchingProducts = CATALOG_MATCHES[recommendedBase] || CATALOG_MATCHES['Lace'];
 
   return (
-    <div className="bg-white rounded-2xl shadow-xl border border-stone-200 overflow-hidden">
-      {/* Header bar */}
-      <div className="bg-ivory border-b border-stone-200 p-6 flex items-center justify-between">
+    <div className="bg-white rounded-2xl shadow-lg border border-stone-200 overflow-hidden max-w-4xl mx-auto">
+      {/* Header bar - Compacted to ~18-20px vertical padding */}
+      <div className="bg-ivory border-b border-stone-200 px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-primary">60-Second Consultation</span>
-          <h2 className="font-serif text-2xl font-bold text-charcoal">Find Your Ideal Hair System</h2>
+          <span className="text-[10px] font-bold uppercase tracking-wider text-primary block leading-none">60-Second Consultation</span>
+          <h2 className="font-serif text-base sm:text-lg font-bold text-charcoal leading-tight mt-0.5">Find Your Ideal Hair System</h2>
         </div>
         <div className="text-right">
-          <span className="text-xs font-semibold text-stone-500">Step {Math.min(currentStep + 1, 4)} of 4</span>
-          <div className="w-28 h-2 bg-stone-200 rounded-full mt-1 overflow-hidden">
+          <div className="flex items-center justify-end gap-1.5">
+            <span className="text-xs font-bold text-charcoal">Step {Math.min(currentStep + 1, 4)} of 4</span>
+            <span className="text-[11px] font-bold text-primary">({Math.round(((currentStep + (isCompleted ? 1 : 0)) / 4) * 100)}%)</span>
+          </div>
+          <div className="w-24 sm:w-32 h-2 bg-stone-200 rounded-full mt-1 overflow-hidden p-0.5 border border-stone-300/50">
             <div
-              className="h-full bg-primary transition-all duration-300"
+              className="h-full bg-primary rounded-full transition-all duration-300"
               style={{ width: `${((currentStep + (isCompleted ? 1 : 0)) / 4) * 100}%` }}
             />
           </div>
@@ -220,19 +223,19 @@ export default function PatchFinder() {
       </div>
 
       {!isCompleted ? (
-        <div className="p-6 lg:p-10 space-y-8">
+        <div className="p-3 sm:p-5 lg:p-5 space-y-3">
           <div>
-            <h3 className="text-xl font-serif font-bold text-charcoal">
+            <h3 className="text-sm sm:text-base font-serif font-bold text-charcoal leading-tight">
               {QUESTIONS[currentStep].title}
             </h3>
-            <p className="text-sm text-stone-500 mt-1">
+            <p className="text-[11px] sm:text-xs text-stone-500 mt-0.5 leading-tight">
               {QUESTIONS[currentStep].subtitle}
             </p>
           </div>
 
           {/* Image-card layout for question 1; text-only layout for other questions */}
           {QUESTIONS[currentStep].imageCards ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
               {QUESTIONS[currentStep].options.map((opt) => {
                 const isSelected = answers[QUESTIONS[currentStep].id]?.id === opt.id;
                 return (
@@ -242,30 +245,30 @@ export default function PatchFinder() {
                     onClick={() => handleSelectOption(opt)}
                     aria-pressed={isSelected}
                     className={[
-                      'relative text-left rounded-2xl overflow-hidden border-2 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 group bg-white shadow-sm hover:shadow-md',
+                      'relative text-left rounded-xl overflow-hidden border-2 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 group bg-white shadow-sm hover:shadow-md flex flex-row sm:flex-col',
                       isSelected
-                        ? 'border-primary shadow-md'
+                        ? 'border-primary ring-1 ring-primary/40 shadow-md'
                         : 'border-stone-200 hover:border-primary/60'
                     ].join(' ')}
                   >
-                    {/* Photo */}
-                    <div className="relative w-full aspect-[4/3] overflow-hidden bg-stone-100">
+                    {/* Photo: Compacted height for 1366x768 zero-scroll fit (135px on desktop, object-top preserves crown/scalp) */}
+                    <div className="relative w-32 sm:w-full h-28 sm:h-32 md:h-36 lg:h-[145px] overflow-hidden bg-stone-100 flex-shrink-0">
                       <img
                         src={opt.image}
                         alt={opt.imageAlt}
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                        loading="lazy"
+                        className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                        loading="eager"
                         decoding="async"
                       />
                       {/* Selected overlay checkmark */}
                       {isSelected && (
-                        <div className="absolute inset-0 bg-primary/20 flex items-center justify-center">
-                          <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center shadow-lg">
+                        <div className="absolute inset-0 bg-primary/20 backdrop-blur-[1px] flex items-center justify-center">
+                          <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-lg border-2 border-white">
                             <svg
                               xmlns="http://www.w3.org/2000/svg"
                               viewBox="0 0 20 20"
                               fill="currentColor"
-                              className="w-6 h-6 text-charcoal"
+                              className="w-5 h-5 text-charcoal"
                               aria-hidden="true"
                             >
                               <path
@@ -280,30 +283,30 @@ export default function PatchFinder() {
                     </div>
 
                     {/* Text content */}
-                    <div className="p-4 flex items-start justify-between gap-3">
+                    <div className="p-2 sm:p-2.5 flex items-start justify-between gap-2 bg-white flex-1 min-w-0">
                       <div className="flex-1 min-w-0">
                         <div className={[
-                          'font-bold text-sm leading-snug transition',
+                          'font-bold text-xs sm:text-[13px] leading-tight transition',
                           isSelected ? 'text-primary' : 'text-charcoal group-hover:text-primary'
                         ].join(' ')}>
                           {opt.label}
                         </div>
-                        <div className="text-xs text-stone-500 mt-1 leading-relaxed">
+                        <div className="text-[11px] text-stone-500 mt-0.5 leading-snug line-clamp-2">
                           {opt.desc}
                         </div>
                       </div>
                       {/* Small checkbox indicator */}
                       <div
                         className={[
-                          'flex-shrink-0 mt-0.5 w-5 h-5 rounded-full border-2 flex items-center justify-center transition',
+                          'flex-shrink-0 mt-0.5 w-4 h-4 rounded-full border-2 flex items-center justify-center transition',
                           isSelected
-                            ? 'bg-primary border-primary'
+                            ? 'bg-primary border-primary text-charcoal'
                             : 'border-stone-300 group-hover:border-primary/60'
                         ].join(' ')}
                         aria-hidden="true"
                       >
                         {isSelected && (
-                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-3 h-3 text-charcoal">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-2.5 h-2.5">
                             <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-7 7a1 1 0 01-1.414 0l-3-3a1 1 0 011.414-1.414L9 11.586l6.293-6.293a1 1 0 011.414 0z" clipRule="evenodd" />
                           </svg>
                         )}
