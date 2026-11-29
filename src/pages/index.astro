@@ -40,9 +40,9 @@ const customer = session?.customer || null;
         <!-- Brand Logo: Enlarged for clear visibility -->
         <a href="/" class="flex items-center space-x-2">
           <img 
-            src="/images/shamim-styles-high-resolution-logo-grayscale-transparent.png" 
+            src="/images/shamim-ss-monogram.png" 
             alt="Shamim Styles" 
-            class="h-11 sm:h-12 w-auto object-contain transition-transform hover:scale-105"
+            class="h-10 sm:h-11 w-auto object-contain transition-transform hover:scale-105"
           />
         </a>
       </div>
@@ -79,9 +79,9 @@ const customer = session?.customer || null;
           <!-- Header with Close Button -->
           <div class="flex items-center justify-between pb-6 border-b border-black/10">
             <img 
-              src="/images/shamim-styles-high-resolution-logo-grayscale-transparent.png" 
+              src="/images/shamim-ss-monogram.png" 
               alt="Shamim Styles" 
-              class="w-20 h-auto object-contain"
+              class="w-14 h-auto object-contain"
             />
             <button 
               type="button" 
@@ -155,9 +155,9 @@ const customer = session?.customer || null;
       <div class="flex flex-col items-center text-center pt-2">
         <a href="/" class="block transition-transform hover:scale-105">
           <img 
-            src="/images/shamim-styles-high-resolution-logo-grayscale-transparent.png" 
+            src="/images/shamim-ss-monogram.png" 
             alt="Shamim Styles" 
-            class="w-[105px] h-auto object-contain mx-auto"
+            class="w-[75px] h-auto object-contain mx-auto"
           />
         </a>
       </div>
@@ -172,10 +172,10 @@ const customer = session?.customer || null;
         </a>
         <a 
           href="/book-appointment" 
-          class="w-full text-center py-2 px-3 text-white bg-black/85 font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-xl transition-all hover:bg-black shadow-sm flex items-center justify-center gap-1.5"
+          class="w-full text-center py-2 px-3 text-white bg-black/90 font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-xl transition-all hover:bg-black shadow-[0_0_12px_rgba(0,0,0,0.3)] flex items-center justify-center gap-1.5 relative overflow-hidden group animate-bounce-subtle"
         >
-          <span class="w-1.5 h-1.5 rounded-full bg-[#22C1C3] inline-block animate-pulse"></span>
-          <span>Book Now</span>
+          <span class="w-2 h-2 rounded-full bg-[#22C1C3] inline-block animate-ping"></span>
+          <span class="relative z-10">Book Now</span>
         </a>
         <a 
           href="/try-on" 
@@ -242,20 +242,10 @@ const customer = session?.customer || null;
         <div class="container mx-auto px-6 sm:px-12 lg:px-16 relative z-10 w-full py-12">
           <div class="max-w-xl text-left">
             
-            <div class="inline-flex items-center gap-2 px-3 py-1 bg-black/40 backdrop-blur-sm border border-white/20 rounded-full text-[10px] font-bold uppercase tracking-wider text-white mb-5 shadow-xs">
-              <span>Hair Stylish Hair Studio</span>
-              <span class="w-1.5 h-1.5 rounded-full bg-[#d6a354]"></span>
-              <span>Kolkata</span>
-            </div>
-
-            <!-- Headline: Balanced arrangement with intentional breathing room and visual weight -->
-            <h1 class="text-white font-['Unbounded',sans-serif] font-bold text-4xl sm:text-5xl lg:text-[62px] leading-[1.08] mb-5 drop-shadow-md tracking-tight">
-              Shamim <span class="font-normal italic text-[#d6a354] ml-1">Salon</span>
+            <!-- Headline: Updated to SHAMIM STYLES -->
+            <h1 class="text-white font-['Unbounded',sans-serif] font-bold text-4xl sm:text-5xl lg:text-[62px] leading-[1.08] mb-8 drop-shadow-md tracking-tight">
+              SHAMIM <span class="font-normal italic text-[#d6a354] ml-1">STYLES</span>
             </h1>
-
-            <p class="text-white/95 text-xs sm:text-sm max-w-md mb-8 font-medium drop-shadow-sm leading-relaxed">
-              Premium human hair systems, custom styling, and expert invisible fitting designed around your natural look and comfort.
-            </p>
 
             <!-- Two Action Buttons -->
             <div class="flex flex-wrap items-center gap-3.5">
@@ -610,4 +600,20 @@ const customer = session?.customer || null;
   setupMobileMenu();
   document.addEventListener('astro:page-load', setupMobileMenu);
 </script>
+
+<style>
+  @keyframes bounceSubtle {
+    0%, 100% {
+      transform: translateY(0);
+      box-shadow: 0 0 10px rgba(34, 193, 195, 0.4);
+    }
+    50% {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 0 18px rgba(34, 193, 195, 0.7);
+    }
+  }
+  .animate-bounce-subtle {
+    animation: bounceSubtle 2.2s infinite ease-in-out;
+  }
+</style>
 </BaseLayout>
