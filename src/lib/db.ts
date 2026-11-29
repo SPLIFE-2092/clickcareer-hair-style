@@ -112,6 +112,34 @@ export function parseProduct(p: Product): ParsedProduct {
     images = [];
   }
 
+  // Resilient fallback: If attributes is empty or has no keys, recover from static catalog
+  if (!attributes || Object.keys(attributes).length === 0) {
+    const rawMatch = (catalogData as any[]).find((c: any) => c.id === p.id || c.slug === p.slug);
+    if (rawMatch && Array.isArray(rawMatch.attributes) && rawMatch.attributes.length > 0) {
+      const attrDict: Record<string, string[]> = {};
+      for (const a of rawMatch.attributes) {
+        const rawName = a.name ? a.name.trim() : '';
+        let aname = rawName;
+        if (rawName.toLowerCase() === 'size') aname = 'Size';
+        else if (rawName.toLowerCase() === 'color') aname = 'Color';
+        else if (rawName.toLowerCase() === 'density') aname = 'Density';
+        else if (rawName.toLowerCase().includes('length')) aname = 'Length';
+
+        const terms = (a.terms || []).map((t: any) => (t.name || '').trim().replace(/&amp;/g, '&')).filter(Boolean);
+        if (aname && terms.length) attrDict[aname] = terms;
+      }
+      if (p.department === 'men-hair-patches' || !p.department) {
+        if (!attrDict['Size']) attrDict['Size'] = ['8x6', '9x6', '10x8'];
+        if (!attrDict['Color']) attrDict['Color'] = ['Black', 'Dark Brown'];
+        if (!attrDict['Density']) attrDict['Density'] = ['Medium (120%)', 'Medium-Light (110%)', 'Heavy (130%)'];
+      }
+      if (p.base_type && p.base_type !== 'Accessory') {
+        attrDict['Base'] = [p.base_construction || p.base_type];
+      }
+      attributes = attrDict;
+    }
+  }
+
   const effectiveCategory = p.category_name || p.category || 'Hair Systems';
   const effectiveDept = p.department || (p.base_type === 'Accessory' ? 'accessories' : p.base_type === 'Wig' ? 'women-hair' : 'men-hair-patches');
   const effectiveBaseConstruction = p.base_construction || (p.base_type === 'Lace' ? 'French Lace' : p.base_type === 'Skin' ? 'Poly Skin' : p.base_type);

@@ -40,6 +40,7 @@ export default function ProductEditDrawer({ productId, isOpen, onClose, onSaved 
   const [salePriceInr, setSalePriceInr] = useState<number | ''>('');
   const [shortDescription, setShortDescription] = useState('');
   const [images, setImages] = useState<string[]>([]);
+  const [attributes, setAttributes] = useState<Record<string, string[]>>({});
   const [variants, setVariants] = useState<Variant[]>([]);
 
   useEffect(() => {
@@ -72,6 +73,14 @@ export default function ProductEditDrawer({ productId, isOpen, onClose, onSaved 
               parsedImages = [];
             }
             setImages(parsedImages);
+
+            let parsedAttrs: Record<string, string[]> = {};
+            try {
+              parsedAttrs = JSON.parse(p.attributes_json || '{}');
+            } catch {
+              parsedAttrs = {};
+            }
+            setAttributes(parsedAttrs);
             setVariants(data.variants || []);
           }
         })
@@ -91,6 +100,12 @@ export default function ProductEditDrawer({ productId, isOpen, onClose, onSaved 
       setSalePriceInr(11999);
       setShortDescription('');
       setImages([]);
+      setAttributes({
+        Size: ['8x6', '9x6', '10x7'],
+        Color: ['Black', 'Dark Brown'],
+        Density: ['High', 'Medium', 'Low'],
+        Base: ['French Lace']
+      });
       setVariants([
         { size: '8x6', color: 'Black', density: 'Medium', price_inr: 14999, sale_price_inr: 11999, stock_quantity: 10, is_available: 1 },
         { size: '9x6', color: 'Black', density: 'Medium', price_inr: 14999, sale_price_inr: 11999, stock_quantity: 10, is_available: 1 },
@@ -160,10 +175,75 @@ export default function ProductEditDrawer({ productId, isOpen, onClose, onSaved 
     setVariants(prev => prev.filter((_, i) => i !== index));
   };
 
+  const syncAttributesFromVariants = () => {
+    setAttributes(prev => {
+      const updated = { ...prev };
+      const vSizes = Array.from(new Set(variants.map(v => v.size?.trim()).filter(Boolean))) as string[];
+      const vColors = Array.from(new Set(variants.map(v => v.color?.trim()).filter(Boolean))) as string[];
+      const vDensities = Array.from(new Set(variants.map(v => v.density?.trim()).filter(Boolean))) as string[];
+
+      if (vSizes.length) updated['Size'] = Array.from(new Set([...(updated['Size'] || []), ...vSizes]));
+      if (vColors.length) updated['Color'] = Array.from(new Set([...(updated['Color'] || []), ...vColors]));
+      if (vDensities.length) updated['Density'] = Array.from(new Set([...(updated['Density'] || []), ...vDensities]));
+      const effBase = baseConstruction || baseType;
+      if (effBase && department !== 'accessories' && (!updated['Base'] || !updated['Base'].length)) {
+        updated['Base'] = [effBase];
+      }
+      return updated;
+    });
+  };
+
+  const removeAttributeOption = (attrKey: string, optVal: string) => {
+    setAttributes(prev => {
+      const cur = prev[attrKey] || [];
+      const updated = cur.filter(v => v !== optVal);
+      const next = { ...prev };
+      if (updated.length === 0) {
+        delete next[attrKey];
+      } else {
+        next[attrKey] = updated;
+      }
+      return next;
+    });
+  };
+
+  const addAttributeOption = (attrKey: string, optVal: string) => {
+    const trimmed = optVal.trim();
+    if (!trimmed) return;
+    setAttributes(prev => {
+      const cur = prev[attrKey] || [];
+      if (cur.includes(trimmed)) return prev;
+      return { ...prev, [attrKey]: [...cur, trimmed] };
+    });
+  };
+
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
     setError(null);
+
+    const effectiveAttributes: Record<string, string[]> = { ...attributes };
+
+    // Synchronize options with variants matrix
+    const variantSizes = Array.from(new Set(variants.map(v => v.size?.trim()).filter(Boolean))) as string[];
+    const variantColors = Array.from(new Set(variants.map(v => v.color?.trim()).filter(Boolean))) as string[];
+    const variantDensities = Array.from(new Set(variants.map(v => v.density?.trim()).filter(Boolean))) as string[];
+
+    if (variantSizes.length > 0) {
+      effectiveAttributes['Size'] = Array.from(new Set([...(effectiveAttributes['Size'] || []), ...variantSizes]));
+    }
+    if (variantColors.length > 0) {
+      effectiveAttributes['Color'] = Array.from(new Set([...(effectiveAttributes['Color'] || []), ...variantColors]));
+    }
+    if (variantDensities.length > 0) {
+      effectiveAttributes['Density'] = Array.from(new Set([...(effectiveAttributes['Density'] || []), ...variantDensities]));
+    }
+    const effBase = baseConstruction || baseType;
+    if (effBase && department !== 'accessories') {
+      if (!effectiveAttributes['Base'] || effectiveAttributes['Base'].length === 0) {
+        effectiveAttributes['Base'] = [effBase];
+      }
+    }
 
     const payload = {
       name,
@@ -178,6 +258,7 @@ export default function ProductEditDrawer({ productId, isOpen, onClose, onSaved 
       sale_price_inr: salePriceInr !== '' ? Number(salePriceInr) : null,
       short_description: shortDescription,
       images,
+      attributes: effectiveAttributes,
       variants
     };
 
@@ -374,7 +455,65 @@ export default function ProductEditDrawer({ productId, isOpen, onClose, onSaved 
                 )}
               </div>
 
-              {/*  */}
+              {/* Product Options & Attributes */}
+              <div className="border-t border-stone-200 pt-5 space-y-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <label className="text-xs font-bold text-charcoal uppercase tracking-wider">Product Options (Storefront Chips)</label>
+                    <p className="text-[11px] text-stone-500">COLOR, SIZE, DENSITY, BASE displayed on the customer product page</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={syncAttributesFromVariants}
+                    className="px-2.5 py-1 bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 text-[11px] font-bold rounded-lg transition"
+                  >
+                    ⚡ Sync from Variants
+                  </button>
+                </div>
+
+                <div className="space-y-3 bg-stone-50/70 p-3.5 rounded-xl border border-stone-200">
+                  {['Color', 'Size', 'Density', 'Base'].map(attrKey => {
+                    const opts = attributes[attrKey] || [];
+                    return (
+                      <div key={attrKey} className="space-y-1.5">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-charcoal">{attrKey}</span>
+                          <span className="text-[10px] text-stone-400">{opts.length} options</span>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {opts.map((opt, oi) => (
+                            <span
+                              key={oi}
+                              className="inline-flex items-center space-x-1 px-2.5 py-1 bg-white border border-stone-200 rounded-lg text-xs font-medium text-stone-700 shadow-sm"
+                            >
+                              <span>{opt}</span>
+                              <button
+                                type="button"
+                                onClick={() => removeAttributeOption(attrKey, opt)}
+                                className="text-stone-400 hover:text-rose-600 transition ml-1"
+                              >
+                                ✕
+                              </button>
+                            </span>
+                          ))}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const val = prompt(`Add new ${attrKey} option (e.g. ${attrKey === 'Color' ? 'Dark Brown' : attrKey === 'Size' ? '10x8' : attrKey === 'Density' ? 'Heavy' : 'French Lace'}):`);
+                              if (val) addAttributeOption(attrKey, val);
+                            }}
+                            className="px-2 py-0.5 border border-dashed border-stone-300 hover:border-stone-400 text-stone-500 hover:text-stone-700 text-xs rounded-lg transition"
+                          >
+                            + Add {attrKey}
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Variants Matrix */}
               <div className="border-t border-stone-200 pt-5">
                 <div className="flex items-center justify-between mb-3">
                   <div>

@@ -85,7 +85,49 @@ export const PUT: APIRoute = async ({ params, request, locals }) => {
     } = data;
 
     const imagesJson = JSON.stringify(images || []);
-    const attributesJson = JSON.stringify(attributes || {});
+
+    // Retrieve existing product to prevent accidental attribute erasure
+    const existingProduct: any = await db.prepare(
+      'SELECT attributes_json, base_type, base_construction, department FROM products WHERE id = ?'
+    ).bind(id).first();
+
+    let finalAttributes: Record<string, string[]> = {};
+    if (attributes && typeof attributes === 'object' && Object.keys(attributes).length > 0) {
+      finalAttributes = { ...attributes };
+    } else if (existingProduct?.attributes_json) {
+      try {
+        finalAttributes = JSON.parse(existingProduct.attributes_json);
+      } catch {
+        finalAttributes = {};
+      }
+    }
+
+    // Always merge in any variant-level options so variants and attributes stay synchronized
+    if (Array.isArray(variants) && variants.length > 0) {
+      const vSizes = Array.from(new Set(variants.map((v: any) => v.size?.toString().trim()).filter(Boolean))) as string[];
+      const vColors = Array.from(new Set(variants.map((v: any) => v.color?.toString().trim()).filter(Boolean))) as string[];
+      const vDensities = Array.from(new Set(variants.map((v: any) => v.density?.toString().trim()).filter(Boolean))) as string[];
+
+      if (vSizes.length > 0) {
+        finalAttributes['Size'] = Array.from(new Set([...(finalAttributes['Size'] || []), ...vSizes]));
+      }
+      if (vColors.length > 0) {
+        finalAttributes['Color'] = Array.from(new Set([...(finalAttributes['Color'] || []), ...vColors]));
+      }
+      if (vDensities.length > 0) {
+        finalAttributes['Density'] = Array.from(new Set([...(finalAttributes['Density'] || []), ...vDensities]));
+      }
+    }
+
+    const effBase = base_construction || base_type || existingProduct?.base_construction || existingProduct?.base_type;
+    const effDept = department || existingProduct?.department;
+    if (effBase && effDept !== 'accessories') {
+      if (!finalAttributes['Base'] || finalAttributes['Base'].length === 0) {
+        finalAttributes['Base'] = [effBase];
+      }
+    }
+
+    const attributesJson = JSON.stringify(finalAttributes);
 
     // Resolve category relationships
     let resolvedCategoryId: number | null = null;

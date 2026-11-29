@@ -190,7 +190,36 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const cleanSlug = slug || name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
     const cleanSku = sku || `SKU-${Date.now().toString().slice(-6)}`;
     const imagesJson = JSON.stringify(images);
-    const attributesJson = JSON.stringify(attributes);
+
+    let finalAttributes: Record<string, string[]> = {};
+    if (attributes && typeof attributes === 'object' && Object.keys(attributes).length > 0) {
+      finalAttributes = { ...attributes };
+    }
+
+    if (Array.isArray(variants) && variants.length > 0) {
+      const vSizes = Array.from(new Set(variants.map((v: any) => v.size?.toString().trim()).filter(Boolean))) as string[];
+      const vColors = Array.from(new Set(variants.map((v: any) => v.color?.toString().trim()).filter(Boolean))) as string[];
+      const vDensities = Array.from(new Set(variants.map((v: any) => v.density?.toString().trim()).filter(Boolean))) as string[];
+
+      if (vSizes.length > 0) {
+        finalAttributes['Size'] = Array.from(new Set([...(finalAttributes['Size'] || []), ...vSizes]));
+      }
+      if (vColors.length > 0) {
+        finalAttributes['Color'] = Array.from(new Set([...(finalAttributes['Color'] || []), ...vColors]));
+      }
+      if (vDensities.length > 0) {
+        finalAttributes['Density'] = Array.from(new Set([...(finalAttributes['Density'] || []), ...vDensities]));
+      }
+    }
+
+    const effBase = base_construction || base_type;
+    if (effBase && department !== 'accessories') {
+      if (!finalAttributes['Base'] || finalAttributes['Base'].length === 0) {
+        finalAttributes['Base'] = [effBase];
+      }
+    }
+
+    const attributesJson = JSON.stringify(finalAttributes);
 
     let resolvedCategoryId: number | null = null;
     let resolvedCategoryName: string = category || 'Hair Systems';
