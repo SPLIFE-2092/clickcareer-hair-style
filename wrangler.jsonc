@@ -24,7 +24,7 @@
     {
       "binding": "DB",
       "database_name": "shamim-hair-db",
-      "database_id": "00000000-0000-0000-0000-000000000000"
+      "database_id": "9ba953a1-5184-4a32-8c8f-60fa02d04f99"
     }
   ],
   "r2_buckets": [
@@ -37,6 +37,6 @@
     "ADMIN_TELEGRAM_ID": "123456789",
     "WHATSAPP_NUMBER": "919876543210",
     "STORE_NAME": "Shamim Hair Wig Expert",
-    "STORE_URL": "https://shamimhair.com"
+    "STORE_URL": "https://clickcareer.in"
   }
 }
