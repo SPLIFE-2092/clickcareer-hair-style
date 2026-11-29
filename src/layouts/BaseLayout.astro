@@ -38,14 +38,40 @@ const customer = session?.customer || null;
     <!-- Google Fonts for Unbounded, Playfair Display & Plus Jakarta Sans + Bootstrap Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Unbounded:wght@400;600;700;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/css/bootstrap-icons.css" />
+    <style is:global>
+      @keyframes marquee-ltr {
+        0% {
+          transform: translateX(-50%);
+        }
+        100% {
+          transform: translateX(0%);
+        }
+      }
+      .animate-marquee-ltr {
+        animation: marquee-ltr 28s linear infinite;
+      }
+    </style>
   </head>
   <body class="min-h-screen flex flex-col bg-ivory text-charcoal">
-    <!-- Top Announcement Bar -->
-    <div class="bg-charcoal text-ivory text-xs py-2 px-4 text-center font-medium border-b border-primary/20">
-      <div class="container mx-auto flex items-center justify-between">
-        <span class="hidden sm:inline-block">✨ 100% Genuine Virgin Human Hair • Undetectable Scalp Finish</span>
-        <span class="mx-auto sm:mx-0">All India Free Insured Discreet Shipping | WhatsApp Consult: <strong>+91 79038 17049</strong></span>
-        <span class="hidden sm:inline-block">Use Code: <strong>SHAMIM10</strong> for 10% Off</span>
+    <!-- Top Announcement Bar with smooth infinite ticker animation (Left to Right) -->
+    <div class="bg-charcoal text-ivory text-xs py-2 overflow-hidden border-b border-primary/20 whitespace-nowrap select-none">
+      <div class="inline-flex w-max animate-marquee-ltr hover:[animation-play-state:paused]">
+        <div class="inline-flex items-center gap-8 px-4 font-medium">
+          <span>✨ 100% Genuine Virgin Human Hair • Undetectable Scalp Finish</span>
+          <span class="text-primary">•</span>
+          <span>All India Free Insured Discreet Shipping | WhatsApp Consult: <strong>+91 79038 17049</strong></span>
+          <span class="text-primary">•</span>
+          <span>Use Code: <strong>SHAMIM10</strong> for 10% Off</span>
+          <span class="text-primary">•</span>
+        </div>
+        <div class="inline-flex items-center gap-8 px-4 font-medium" aria-hidden="true">
+          <span>✨ 100% Genuine Virgin Human Hair • Undetectable Scalp Finish</span>
+          <span class="text-primary">•</span>
+          <span>All India Free Insured Discreet Shipping | WhatsApp Consult: <strong>+91 79038 17049</strong></span>
+          <span class="text-primary">•</span>
+          <span>Use Code: <strong>SHAMIM10</strong> for 10% Off</span>
+          <span class="text-primary">•</span>
+        </div>
       </div>
     </div>
 
