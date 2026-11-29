@@ -8,6 +8,7 @@ node_modules/
 # Environment files
 .env
 .env.*
+.dev.vars
 !.env.example
 
 # Temporary / scratch

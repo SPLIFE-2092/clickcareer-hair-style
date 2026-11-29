@@ -1,0 +1,10 @@
+---
+import AdminLayout from '../../components/admin/AdminLayout.astro';
+import ProductManager from '../../components/admin/ProductManager';
+
+export const prerender = false;
+---
+
+<AdminLayout title="Product Management" activeNav="products">
+  <ProductManager client:load />
+</AdminLayout>

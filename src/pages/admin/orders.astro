@@ -1,0 +1,10 @@
+---
+import AdminLayout from '../../components/admin/AdminLayout.astro';
+import OrderManager from '../../components/admin/OrderManager';
+
+export const prerender = false;
+---
+
+<AdminLayout title="Order Management" activeNav="orders">
+  <OrderManager client:load />
+</AdminLayout>

@@ -42,11 +42,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const runtimeEnv = ((locals as any).runtime?.env || {}) as Env;
     const secret = request.headers.get('X-Telegram-Bot-Api-Secret-Token');
 
-    // 1. Mandatory Secret Header Verification (Fail-Closed)
-    if (runtimeEnv.TELEGRAM_WEBHOOK_SECRET) {
-      if (!secret || secret !== runtimeEnv.TELEGRAM_WEBHOOK_SECRET) {
-        return new Response('Unauthorized', { status: 401 });
-      }
+    // 1. Mandatory Secret Header Verification (Strict Fail-Closed)
+    if (!runtimeEnv.TELEGRAM_WEBHOOK_SECRET || !secret || secret !== runtimeEnv.TELEGRAM_WEBHOOK_SECRET) {
+      return new Response('Unauthorized Webhook Request', { status: 401 });
     }
 
     const payload = await request.json();
