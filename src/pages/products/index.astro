@@ -126,74 +126,7 @@ if (categoryMeta.slug !== 'all') {
         categoryShortDesc={categoryMeta.shortDescription}
         parentName={categoryMeta.parentName}
         availableFilters={categoryMeta.availableFilters}
-        educationalGuide={categoryMeta.educationalGuide}
       />
-
-      {/* Three Connected Discovery Layers Section */}
-      <div class="mt-16 pt-12 border-t border-stone-200 space-y-8">
-        <div class="text-center max-w-2xl mx-auto space-y-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-primary-dark">Hair System Knowledge Base</span>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Three Steps to Find Your Perfect Hair Solution</h2>
-          <p class="text-xs text-stone-600">Hair replacement systems are personalized investments. Compare bases, understand sizing, and consult directly before buying.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Layer 1: Shop by Category */}
-          <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm space-y-4 flex flex-col justify-between">
-            <div class="space-y-3">
-              <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-primary-dark font-serif font-bold text-lg flex items-center justify-center">
-                1
-              </div>
-              <h3 class="font-serif font-bold text-base text-charcoal">1. Shop by Base Taxonomy</h3>
-              <p class="text-xs text-stone-600 leading-relaxed">
-                Choose Swiss Lace for invisible frontlines, Poly Skin for effortless liquid glue cleanup, or Monofilament for 1+ year durability.
-              </p>
-            </div>
-            <div class="pt-2 flex flex-wrap gap-1.5 text-xs">
-              <a href="/products?category=lace-hair-patches" class="px-2.5 py-1 bg-stone-100 rounded-lg hover:bg-primary/20 transition font-medium">Lace (8)</a>
-              <a href="/products?category=skin-base-hair-patches" class="px-2.5 py-1 bg-stone-100 rounded-lg hover:bg-primary/20 transition font-medium">Skin (10)</a>
-              <a href="/products?category=monofilament-hair-patches" class="px-2.5 py-1 bg-stone-100 rounded-lg hover:bg-primary/20 transition font-medium">Mono (20)</a>
-            </div>
-          </div>
-
-          {/* Layer 2: Shop by Requirement */}
-          <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm space-y-4 flex flex-col justify-between">
-            <div class="space-y-3">
-              <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-primary-dark font-serif font-bold text-lg flex items-center justify-center">
-                2
-              </div>
-              <h3 class="font-serif font-bold text-base text-charcoal">2. Shop by Lifestyle Need</h3>
-              <p class="text-xs text-stone-600 leading-relaxed">
-                Gym-goers and swimmers need high-tack acrylic tapes. First-time users prefer breathable pre-cut Swiss lace frontals for simple self-installation.
-              </p>
-            </div>
-            <div class="pt-2">
-              <a href="/patch-finder" class="inline-flex items-center gap-1.5 text-xs font-bold text-primary-dark hover:underline">
-                Take the 60-Second Patch Finder Quiz →
-              </a>
-            </div>
-          </div>
-
-          {/* Layer 3: Learn Before Buying */}
-          <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm space-y-4 flex flex-col justify-between">
-            <div class="space-y-3">
-              <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-primary-dark font-serif font-bold text-lg flex items-center justify-center">
-                3
-              </div>
-              <h3 class="font-serif font-bold text-base text-charcoal">3. Learn Before Buying</h3>
-              <p class="text-xs text-stone-600 leading-relaxed">
-                Read our in-depth guides comparing hair patches vs transplants, base types, glue removal techniques, and color matching methods.
-              </p>
-            </div>
-            <div class="pt-2">
-              <a href="/blog" class="inline-flex items-center gap-1.5 text-xs font-bold text-primary-dark hover:underline">
-                Explore Care Guides & Expert Articles →
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
     </div>
   </div>
 </BaseLayout>

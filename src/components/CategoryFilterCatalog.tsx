@@ -503,33 +503,6 @@ export default function CategoryFilterCatalog({
               })}
             </div>
           )}
-
-          {/* Educational Guide Layer (Decision Guide) */}
-          {educationalGuide && (
-            <div className="mt-12 bg-white rounded-3xl p-6 sm:p-8 border border-stone-200/90 shadow-sm space-y-6">
-              <div className="border-b border-stone-100 pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-primary-dark">Hair Expert Advice</span>
-                <h2 className="font-serif text-2xl font-bold text-charcoal mt-1">
-                  {educationalGuide.title}
-                </h2>
-                <p className="text-stone-600 text-xs sm:text-sm mt-1">
-                  {educationalGuide.description}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {educationalGuide.points.map((pt, idx) => (
-                  <div key={idx} className="bg-stone-50 rounded-2xl p-5 border border-stone-200/60 space-y-2">
-                    <div className="w-7 h-7 rounded-lg bg-primary/20 text-charcoal font-bold text-xs flex items-center justify-center">
-                      0{idx + 1}
-                    </div>
-                    <h3 className="font-serif font-bold text-sm text-charcoal">{pt.title}</h3>
-                    <p className="text-stone-600 text-xs leading-relaxed">{pt.desc}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
         </main>
       </div>
 

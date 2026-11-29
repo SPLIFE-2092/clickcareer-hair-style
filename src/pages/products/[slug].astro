@@ -21,14 +21,16 @@ const related = allProducts.filter(p => (p.category_slug === product.category_sl
   <div class="py-12 bg-ivory">
     <div class="container mx-auto px-4 lg:px-8 space-y-12">
       <!-- Breadcrumbs -->
-      <nav class="text-xs text-stone-500 flex items-center space-x-2">
-        <a href="/" class="hover:text-primary">Home</a>
-        <span>/</span>
-        <a href="/products" class="hover:text-primary">Products</a>
-        <span>/</span>
-        <a href={`/products?category=${product.category_slug || product.base_type}`} class="hover:text-primary">{product.category || product.base_type}</a>
-        <span>/</span>
-        <span class="text-charcoal font-semibold truncate max-w-xs">{product.name}</span>
+      <nav class="text-xs text-stone-500 flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <a href="/" class="hover:text-primary transition shrink-0">Home</a>
+        <span class="text-stone-300">/</span>
+        <a href="/products" class="hover:text-primary transition shrink-0">Products</a>
+        <span class="text-stone-300">/</span>
+        <a href={`/products?base=${encodeURIComponent(product.base_construction || product.base_type || '')}`} class="hover:text-primary transition shrink-0 whitespace-nowrap">
+          {product.base_construction || product.base_type || product.category}
+        </a>
+        <span class="text-stone-300">/</span>
+        <span class="text-charcoal font-semibold">{product.name}</span>
       </nav>
 
       <!-- Main Product View -->
