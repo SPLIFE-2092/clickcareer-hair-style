@@ -21,73 +21,73 @@ const HAIRSTYLE_LIBRARY: HairstyleItem[] = [
   },
   {
     id: 'classic-short',
-    name: '1. Classic Short Crop',
+    name: '1. Classic Short',
     category: 'Short / Natural',
     density: '115% Density',
-    image: '/hairstyles/classic-short.png'
+    image: '/hairstyles/01_classic_short.png'
   },
   {
     id: 'highlighted-quiff',
     name: '2. Highlighted Quiff',
-    category: 'Medium Volume',
+    category: 'Medium / Textured Lift',
     density: '125% Density',
-    image: '/hairstyles/highlighted-quiff.png'
+    image: '/hairstyles/02_highlighted_quiff.png'
   },
   {
     id: 'wavy-volume',
-    name: '3. Wavy Volume System',
-    category: 'Wavy / Natural',
+    name: '3. Wavy Volume',
+    category: 'Wavy / Full Texture',
     density: '130% Density',
-    image: '/hairstyles/wavy-volume.png'
+    image: '/hairstyles/03_wavy_volume.png'
   },
   {
-    id: 'side-fringe',
-    name: '4. Natural Side Fringe',
-    category: 'Fringe / Korean Style',
+    id: 'side-swept',
+    name: '4. Side Fringe / Swept',
+    category: 'Fringe / Korean Swept',
     density: '120% Density',
-    image: '/hairstyles/side-fringe.png'
+    image: '/hairstyles/04_side_swept.png'
   },
   {
-    id: 'textured-crop',
-    name: '5. High Fade Textured Crop',
-    category: 'Textured / Fade',
+    id: 'high-fade',
+    name: '5. High Fade',
+    category: 'Fade / Modern Crop',
     density: '120% Density',
-    image: '/hairstyles/textured-crop.png'
+    image: '/hairstyles/05_high_fade.png'
   },
   {
-    id: 'stylish-pompadour',
-    name: '6. Pompadour Volume',
-    category: 'Executive / Lift',
+    id: 'silver-swept',
+    name: '6. Silver Swept',
+    category: 'Silver / Grey Natural',
+    density: '125% Density',
+    image: '/hairstyles/06_silver_swept.png'
+  },
+  {
+    id: 'textured-pompadour',
+    name: '7. Textured Pompadour',
+    category: 'Volume / Gentleman Lift',
     density: '130% Full Lift',
-    image: '/hairstyles/stylish-pompadour.png'
+    image: '/hairstyles/07_textured_pompadour.png'
   },
   {
-    id: 'sharp-side-part',
-    name: '7. Sharp Executive Side Part',
-    category: 'Formal / Gentleman',
+    id: 'layered-fringe',
+    name: '8. Layered Fringe',
+    category: 'Fringe / Youth Layered',
     density: '120% Density',
-    image: '/hairstyles/sharp-side-part.png'
+    image: '/hairstyles/08_layered_fringe.png'
   },
   {
-    id: 'curly-textured',
-    name: '8. Dense Curly Crown',
-    category: 'Curly / Textured',
+    id: 'medium-feathered',
+    name: '9. Medium Feathered',
+    category: 'Feathered / Flow',
+    density: '120% Density',
+    image: '/hairstyles/09_medium_feathered.png'
+  },
+  {
+    id: 'messy-volume',
+    name: '10. Messy Volume',
+    category: 'Casual / Dense Volume',
     density: '135% Full Volume',
-    image: '/hairstyles/curly-textured.png'
-  },
-  {
-    id: 'executive-taper',
-    name: '9. Tapered Brush Back',
-    category: 'Classic / Brush Back',
-    density: '120% Density',
-    image: '/hairstyles/executive-taper.png'
-  },
-  {
-    id: 'youth-messy-fringe',
-    name: '10. Casual Messy Crop',
-    category: 'Casual / Youth',
-    density: '115% Density',
-    image: '/hairstyles/youth-messy-fringe.png'
+    image: '/hairstyles/10_messy_volume.png'
   }
 ];
 
