@@ -1,9 +1,19 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "shamim-hair-wig-expert",
+  "name": "clickcareer-hair-style",
   "compatibility_date": "2026-02-01",
   "compatibility_flags": [
     "nodejs_compat"
+  ],
+  "routes": [
+    {
+      "pattern": "clickcareer.in/*",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.clickcareer.in/*",
+      "custom_domain": true
+    }
   ],
   "d1_databases": [
     {
