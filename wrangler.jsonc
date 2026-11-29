@@ -18,13 +18,18 @@
       "database_id": "76fb5362-4bf8-44c0-b6ec-3754553a2e0b"
     }
   ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "shamim-media"
+    }
+  ],
   "vars": {
-    "TELEGRAM_BOT_TOKEN": "REDACTED_TELEGRAM_TOKEN",
     "TELEGRAM_WEBHOOK_SECRET": "REDACTED_WEBHOOK_SECRET",
-    "ADMIN_TOKEN": "REDACTED_ADMIN_TOKEN",
     "ADMIN_TELEGRAM_ID": "6679052679",
     "WHATSAPP_NUMBER": "917903817049",
     "STORE_NAME": "Shamim Hair Wig Expert",
-    "STORE_URL": "https://clickcareer.in"
+    "STORE_URL": "https://clickcareer.in",
+    "R2_PUBLIC_URL": "https://pub-cdc5eadba4b94456b09df7989db8f135.r2.dev"
   }
 }
