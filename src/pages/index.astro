@@ -24,21 +24,126 @@ const customer = session?.customer || null;
     
     <!-- Mobile Sticky Header (Visible on screens < md) -->
     <div class="md:hidden sticky top-0 z-50 bg-[#d6a354] px-4 py-3 flex items-center justify-between border-b border-black/10 shadow-md">
-      <a href="/" class="flex items-center space-x-2">
-        <img 
-          src="/images/shamim-styles-high-resolution-logo-grayscale-transparent.png" 
-          alt="Shamim Styles" 
-          class="h-8 w-auto object-contain"
-        />
-      </a>
+      <div class="flex items-center space-x-3">
+        <!-- Hamburger Menu Button -->
+        <button
+          type="button"
+          id="mobile-menu-open-btn"
+          class="p-2 text-black hover:text-white rounded-lg focus:outline-none transition"
+          aria-label="Open Navigation Menu"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <a href="/" class="flex items-center space-x-2">
+          <img 
+            src="/images/shamim-styles-high-resolution-logo-grayscale-transparent.png" 
+            alt="Shamim Styles" 
+            class="h-8 w-auto object-contain"
+          />
+        </a>
+      </div>
+
       <div class="flex items-center space-x-3">
         <a 
           href="https://wa.me/917903817049" 
-          class="px-3 py-1 bg-[#c12828] text-white text-xs font-bold rounded-full"
+          class="px-3 py-1 bg-[#c12828] text-white text-xs font-bold rounded-full shadow-sm"
         >
           Book
         </a>
         <CartButton client:load />
+      </div>
+    </div>
+
+    <!-- Mobile Slide-out Drawer Menu -->
+    <div 
+      id="mobile-menu-drawer" 
+      class="fixed inset-0 z-50 md:hidden pointer-events-none opacity-0 transition-opacity duration-300"
+    >
+      <!-- Backdrop -->
+      <div 
+        id="mobile-menu-backdrop" 
+        class="absolute inset-0 bg-black/60 backdrop-blur-sm"
+      ></div>
+
+      <!-- Drawer Panel -->
+      <div 
+        id="mobile-menu-panel" 
+        class="absolute top-0 bottom-0 left-0 w-[280px] bg-[#d6a354] p-6 flex flex-col justify-between shadow-2xl transform -translate-x-full transition-transform duration-300 ease-out"
+      >
+        <div>
+          <!-- Header with Close Button -->
+          <div class="flex items-center justify-between pb-6 border-b border-black/10">
+            <img 
+              src="/images/shamim-styles-high-resolution-logo-grayscale-transparent.png" 
+              alt="Shamim Styles" 
+              class="w-20 h-auto object-contain"
+            />
+            <button 
+              type="button" 
+              id="mobile-menu-close-btn"
+              class="p-2 text-black hover:text-white rounded-lg transition"
+              aria-label="Close Navigation Menu"
+            >
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Navigation Links -->
+          <nav class="flex flex-col space-y-3 pt-6 font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider">
+            <a 
+              href="/products" 
+              class="py-2.5 px-3 text-black hover:bg-black hover:text-white rounded-xl transition"
+            >
+              All Hair Systems
+            </a>
+            <a 
+              href="/patch-finder" 
+              class="py-2.5 px-3 text-white bg-black/85 rounded-xl transition flex items-center gap-2"
+            >
+              <span class="w-1.5 h-1.5 rounded-full bg-[#22C1C3] animate-pulse"></span>
+              <span>• 60s Patch Finder</span>
+            </a>
+            <a 
+              href="/try-on" 
+              class="py-2.5 px-3 text-black hover:bg-black hover:text-white rounded-xl transition flex items-center gap-2"
+            >
+              <span class="px-1.5 py-0.5 text-[9px] bg-[#c12828] text-white rounded font-black">NEW</span>
+              <span>Style Gallery</span>
+            </a>
+            <a 
+              href="/blog" 
+              class="py-2.5 px-3 text-black hover:bg-black hover:text-white rounded-xl transition"
+            >
+              Hair Care & Guides
+            </a>
+            <a 
+              href={customer ? "/account?tab=wishlist" : "/account/login?return_to=/account?tab=wishlist"} 
+              class="py-2.5 px-3 text-black hover:bg-black hover:text-white rounded-xl transition flex items-center gap-2"
+            >
+              <i class="bi bi-heart text-sm"></i>
+              <span>My Wishlist</span>
+            </a>
+            <a 
+              href={customer ? "/account" : "/account/login"} 
+              class="py-2.5 px-3 text-black hover:bg-black hover:text-white rounded-xl transition flex items-center gap-2"
+            >
+              <i class="bi bi-person text-sm"></i>
+              <span>{customer ? "My Account" : "Sign In"}</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Drawer Footer -->
+        <div class="pt-6 border-t border-black/15 text-center space-y-2">
+          <div class="text-[10px] font-semibold text-black/75 uppercase tracking-widest">
+            © 2026 Shamim Salon
+          </div>
+        </div>
       </div>
     </div>
 
@@ -436,14 +541,13 @@ const customer = session?.customer || null;
           </ul>
         </div>
 
-        <!-- Col 3: Client Tools -->
+        <!-- Col 3: Studio Services & Guides -->
         <div>
-          <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-4 pb-1 border-b border-stone-800">Client Tools</h4>
+          <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-4 pb-1 border-b border-stone-800">Quick Links</h4>
           <ul class="space-y-2 text-xs">
             <li><a href="/patch-finder" class="hover:text-primary transition font-medium text-white flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#22C1C3]"></span> 60-Second Patch Finder Quiz</a></li>
             <li><a href="/try-on" class="hover:text-primary transition">Hairstyle Transformation Gallery</a></li>
             <li><a href="/blog" class="hover:text-primary transition">Maintenance & Care Guide</a></li>
-            <li><a href="/checkout" class="hover:text-primary transition">Direct Checkout</a></li>
           </ul>
         </div>
 
@@ -470,4 +574,40 @@ const customer = session?.customer || null;
   </footer>
   </div>
 </div>
+
+<script>
+  function setupMobileMenu() {
+    const openBtn = document.getElementById('mobile-menu-open-btn');
+    const closeBtn = document.getElementById('mobile-menu-close-btn');
+    const drawer = document.getElementById('mobile-menu-drawer');
+    const backdrop = document.getElementById('mobile-menu-backdrop');
+    const panel = document.getElementById('mobile-menu-panel');
+
+    if (!openBtn || !closeBtn || !drawer || !backdrop || !panel) return;
+
+    function openMenu() {
+      drawer?.classList.remove('pointer-events-none', 'opacity-0');
+      drawer?.classList.add('pointer-events-auto', 'opacity-100');
+      panel?.classList.remove('-translate-x-full');
+      panel?.classList.add('translate-x-0');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenu() {
+      panel?.classList.remove('translate-x-0');
+      panel?.classList.add('-translate-x-full');
+      drawer?.classList.remove('pointer-events-auto', 'opacity-100');
+      drawer?.classList.add('pointer-events-none', 'opacity-0');
+      document.body.style.overflow = '';
+    }
+
+    openBtn.addEventListener('click', openMenu);
+    closeBtn.addEventListener('click', closeMenu);
+    backdrop.addEventListener('click', closeMenu);
+  }
+
+  // Setup on initial page load and after Astro page transitions
+  setupMobileMenu();
+  document.addEventListener('astro:page-load', setupMobileMenu);
+</script>
 </BaseLayout>

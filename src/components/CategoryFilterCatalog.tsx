@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import WishlistButton from './WishlistButton';
 
 export interface ProductItem {
   id: number;
@@ -436,12 +437,19 @@ export default function CategoryFilterCatalog({
                         {product.base_construction || product.base_type}
                       </span>
 
-                      {/* Discount Badge */}
-                      {discount > 0 && (
-                        <span className="absolute top-1.5 right-1.5 px-1 py-0.5 bg-primary text-charcoal font-bold text-[8px] rounded shadow-xs">
-                          {discount}% OFF
-                        </span>
-                      )}
+                      {/* Top Right: Wishlist Like Button & Discount */}
+                      <div className="absolute top-1.5 right-1.5 flex items-center gap-1 z-10">
+                        {discount > 0 && (
+                          <span className="px-1 py-0.5 bg-primary text-charcoal font-bold text-[8px] rounded shadow-xs">
+                            {discount}% OFF
+                          </span>
+                        )}
+                        <WishlistButton
+                          productId={product.id}
+                          productName={product.name}
+                          className="w-7 h-7 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center text-stone-600 hover:text-red-500 shadow-sm transition"
+                        />
+                      </div>
                     </div>
 
                     {/* Card Body */}

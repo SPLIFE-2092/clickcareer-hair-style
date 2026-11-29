@@ -110,6 +110,18 @@ const customer = session?.customer || null;
 
           <!-- Right Action Items -->
           <div class="flex items-center space-x-2 sm:space-x-3">
+            <!-- Mobile Hamburger Toggle Button -->
+            <button
+              type="button"
+              id="base-mobile-menu-btn"
+              class="md:hidden p-2 text-stone-700 hover:text-charcoal rounded-lg focus:outline-none transition"
+              aria-label="Toggle Mobile Navigation"
+            >
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+
             <!-- Wishlist Direct Link -->
             <a
               href={customer ? "/account?tab=wishlist" : "/account/login?return_to=/account?tab=wishlist"}
@@ -153,6 +165,28 @@ const customer = session?.customer || null;
             </a>
             <CartButton client:load />
           </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown for Non-Homepage Pages -->
+        <div id="base-mobile-nav" class="hidden md:hidden border-t border-stone-200 bg-white px-4 py-4 space-y-3 shadow-lg">
+          <nav class="flex flex-col space-y-2 text-sm font-semibold text-charcoal">
+            <a href="/products" class="py-2 px-3 hover:bg-stone-100 rounded-lg transition">All Hair Systems</a>
+            <a href="/patch-finder" class="py-2 px-3 hover:bg-stone-100 rounded-lg transition flex items-center justify-between">
+              <span>60s Patch Finder</span>
+              <span class="w-2 h-2 rounded-full bg-primary"></span>
+            </a>
+            <a href="/try-on" class="py-2 px-3 hover:bg-stone-100 rounded-lg transition flex items-center justify-between">
+              <span>Style Gallery</span>
+              <span class="px-1.5 py-0.5 text-[9px] bg-[#c12828] text-white rounded font-bold">NEW</span>
+            </a>
+            <a href="/blog" class="py-2 px-3 hover:bg-stone-100 rounded-lg transition">Hair Care & Guides</a>
+            <a href={customer ? "/account?tab=wishlist" : "/account/login?return_to=/account?tab=wishlist"} class="py-2 px-3 hover:bg-stone-100 rounded-lg transition">
+              My Wishlist
+            </a>
+            <a href={customer ? "/account" : "/account/login"} class="py-2 px-3 hover:bg-stone-100 rounded-lg transition">
+              {customer ? "My Account" : "Sign In"}
+            </a>
+          </nav>
         </div>
       </header>
     )}
@@ -205,14 +239,13 @@ const customer = session?.customer || null;
               </ul>
             </div>
 
-            <!-- Col 3: Client Tools -->
+            <!-- Col 3: Quick Links -->
             <div>
-              <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-4 pb-1 border-b border-stone-800">Client Tools</h4>
+              <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-4 pb-1 border-b border-stone-800">Quick Links</h4>
               <ul class="space-y-2 text-xs">
                 <li><a href="/patch-finder" class="hover:text-primary transition font-medium text-white flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#22C1C3]"></span> 60-Second Patch Finder Quiz</a></li>
                 <li><a href="/try-on" class="hover:text-primary transition">Hairstyle Transformation Gallery</a></li>
                 <li><a href="/blog" class="hover:text-primary transition">Maintenance & Care Guide</a></li>
-                <li><a href="/checkout" class="hover:text-primary transition">Direct Checkout</a></li>
               </ul>
             </div>
 
@@ -238,5 +271,19 @@ const customer = session?.customer || null;
         </div>
       </footer>
     )}
+
+    <script>
+      function setupBaseNav() {
+        const btn = document.getElementById('base-mobile-menu-btn');
+        const nav = document.getElementById('base-mobile-nav');
+        if (!btn || !nav) return;
+
+        btn.addEventListener('click', () => {
+          nav.classList.toggle('hidden');
+        });
+      }
+      setupBaseNav();
+      document.addEventListener('astro:page-load', setupBaseNav);
+    </script>
   </body>
 </html>
