@@ -1,26 +1,120 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HairstyleTransformationGallery from '../components/HairstyleTransformationGallery';
 
 export const prerender = false;
+
+// YouTube Shorts provided by user
+const shortsVideos = [
+  {
+    id: 'Qm85LZ48wVs',
+    title: 'Customer Hair Transformation 1',
+    url: 'https://www.youtube.com/shorts/Qm85LZ48wVs'
+  },
+  {
+    id: 'qZnj3kEPyYo',
+    title: 'Customer Hair Transformation 2',
+    url: 'https://www.youtube.com/shorts/qZnj3kEPyYo'
+  },
+  {
+    id: 'rWQ3HZij3lU',
+    title: 'Customer Hair Transformation 3',
+    url: 'https://www.youtube.com/shorts/rWQ3HZij3lU'
+  },
+  {
+    id: '1ahcXf_thV0',
+    title: 'Customer Hair Transformation 4',
+    url: 'https://www.youtube.com/shorts/1ahcXf_thV0'
+  },
+  {
+    id: 'BwPU0vzx1NU',
+    title: 'Customer Hair Transformation 5',
+    url: 'https://www.youtube.com/shorts/BwPU0vzx1NU'
+  },
+  {
+    id: 'iOtqfbSkL1E',
+    title: 'Customer Hair Transformation 6',
+    url: 'https://www.youtube.com/shorts/iOtqfbSkL1E'
+  },
+  {
+    id: 'LQL3icPVMRQ',
+    title: 'Customer Hair Transformation 7',
+    url: 'https://www.youtube.com/shorts/LQL3icPVMRQ'
+  }
+];
 ---
 
 <BaseLayout
-  title="Hairstyle Transformation Gallery | Shamim Hair Wig Expert"
-  description="Explore our interactive transformation gallery. Compare real hair system transformations side-by-side with identical lighting, model angle, and density."
+  title="Real Client Hair Transformations | Shamim Hair Wig Expert"
+  description="Watch real before-and-after client hair patch transformations, styling sessions, and undetectable hairline results from Master Stylist Shamim."
 >
-  <div class="py-12 bg-ivory">
-    <div class="container mx-auto px-4 lg:px-8 space-y-8">
+  <div class="py-12 bg-ivory min-h-screen">
+    <div class="container mx-auto px-4 lg:px-8 space-y-10">
+      
+      {/* Header Section */}
       <div class="text-center max-w-2xl mx-auto space-y-3">
-        <span class="text-xs font-bold uppercase tracking-widest text-primary-dark">Interactive Transformation Showcase</span>
-        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Hairstyle Transformation Gallery</h1>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#c12828]/10 text-[#c12828] text-xs font-bold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-[#c12828] animate-pulse"></span>
+          Real Client Transformations
+        </span>
+        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Style Gallery</h1>
         <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
-          See the undeniable impact of precision scalp systems. Compare the starting bald baseline against 17 handcrafted styles across short, modern, and curly lengths.
+          Watch real customer transformations, hairline blending, and finished styling sessions direct from Shamim Salon.
         </p>
       </div>
 
-      <!-- React Island Transformation Gallery -->
-      <HairstyleTransformationGallery client:load />
+      {/* YouTube Shorts Grid */}
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        {shortsVideos.map((video, idx) => (
+          <div class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-lg transition duration-300 flex flex-col">
+            <div class="relative w-full aspect-[9/16] bg-black">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0&modestbranding=1`}
+                title={`Shamim Hair Transformation ${idx + 1}`}
+                class="w-full h-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+            <div class="p-4 flex items-center justify-between gap-2 border-t border-stone-100 bg-white">
+              <span class="text-xs font-bold text-charcoal">Client Story #{idx + 1}</span>
+              <a 
+                href={video.url} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="text-[11px] font-semibold text-[#c12828] hover:underline inline-flex items-center gap-1"
+              >
+                Watch on YouTube ↗
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Floating CTA Banner */}
+      <div class="mt-12 max-w-3xl mx-auto bg-stone-900 text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl border border-stone-800">
+        <div class="space-y-1 text-center sm:text-left">
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-white">Ready for your transformation?</h3>
+          <p class="text-xs text-stone-400">Book a personal video consultation or visit our Kolkata studio.</p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <a
+            href="/patch-finder"
+            class="px-5 py-2.5 rounded-xl border border-stone-700 text-xs font-bold text-white hover:bg-white hover:text-black transition"
+          >
+            Patch Finder
+          </a>
+          <a
+            href="https://wa.me/917903817049?text=Hello%20Shamim%20Salon%2C%20I%20saw%20your%20Style%20Gallery%20transformations%20and%20want%20to%20consult."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-xl bg-[#c12828] hover:bg-[#a01f1f] text-xs font-bold text-white transition shadow-md"
+          >
+            Book on WhatsApp
+          </a>
+        </div>
+      </div>
+
     </div>
   </div>
 </BaseLayout>
