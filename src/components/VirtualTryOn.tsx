@@ -227,9 +227,9 @@ export default function VirtualTryOn() {
       <div className="bg-charcoal text-ivory px-6 py-3 flex items-center justify-between text-xs border-b border-primary/30">
         <div className="flex items-center space-x-2">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="font-medium">100% Private Client-Side Sandbox: Your photo is rendered locally on your device and never uploaded to any server.</span>
+          <span className="font-medium">100% Private: Your photo stays on your device and is never uploaded or saved to any server.</span>
         </div>
-        <span className="hidden sm:inline-block text-primary font-semibold">₹0 Cost WebAssembly Vision</span>
+        <span className="hidden sm:inline-block text-primary font-semibold">Instant Preview</span>
       </div>
 
       <div className="p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
