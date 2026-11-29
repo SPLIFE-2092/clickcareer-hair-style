@@ -113,12 +113,23 @@ if (db) {
         <h3 class="font-serif text-xl font-bold">Visual Product Manager</h3>
         <p class="text-stone-300 text-xs mt-1">Quick-toggle availability, edit prices, manage variants, and upload images directly to Cloudflare R2.</p>
       </div>
-      <a
-        href="/admin/products"
-        class="px-5 py-2.5 bg-primary hover:bg-primary-hover text-charcoal font-bold text-xs rounded-xl shadow transition shrink-0"
-      >
-        Manage 108 Products →
-      </a>
+      <div class="flex items-center space-x-3">
+        {totalProducts === 0 && (
+          <button
+            id="seed-catalog-btn"
+            type="button"
+            class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow transition shrink-0"
+          >
+            ⚡ Populate 108 Products into D1
+          </button>
+        )}
+        <a
+          href="/admin/products"
+          class="px-5 py-2.5 bg-primary hover:bg-primary-hover text-charcoal font-bold text-xs rounded-xl shadow transition shrink-0"
+        >
+          Manage Catalog →
+        </a>
+      </div>
     </div>
 
     <!-- Recent Orders Table -->
@@ -166,4 +177,29 @@ if (db) {
       )}
     </div>
   </div>
+  <script>
+    document.getElementById('seed-catalog-btn')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget as HTMLButtonElement;
+      if (!confirm('Populate the 108 products and variants catalog into your active Cloudflare D1 database?')) return;
+      btn.disabled = true;
+      btn.textContent = 'Populating D1... Please wait (~5s)';
+
+      try {
+        const res = await fetch('/api/admin/seed-db', { method: 'POST' });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          alert(`Successfully populated ${data.seeded_products} products and ${data.seeded_variants} variants into D1!`);
+          window.location.reload();
+        } else {
+          alert('Error: ' + (data.error || 'Failed to populate database'));
+          btn.disabled = false;
+          btn.textContent = '⚡ Populate 108 Products into D1';
+        }
+      } catch (err: any) {
+        alert('Network error: ' + err.message);
+        btn.disabled = false;
+        btn.textContent = '⚡ Populate 108 Products into D1';
+      }
+    });
+  </script>
 </AdminLayout>
