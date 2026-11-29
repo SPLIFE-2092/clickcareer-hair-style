@@ -23,8 +23,8 @@ const customer = session?.customer || null;
   <div class="relative w-full flex flex-col md:flex-row min-h-screen">
     
     <!-- Mobile Sticky Header (Visible on screens < md) -->
-    <div class="md:hidden sticky top-0 z-50 bg-[#d6a354] px-4 py-3 flex items-center justify-between border-b border-black/10 shadow-md">
-      <div class="flex items-center space-x-3">
+    <div class="md:hidden sticky top-0 z-50 bg-[#d6a354] px-4 py-3.5 flex items-center justify-between border-b border-black/10 shadow-md">
+      <div class="flex items-center space-x-3.5">
         <!-- Hamburger Menu Button -->
         <button
           type="button"
@@ -32,24 +32,26 @@ const customer = session?.customer || null;
           class="p-2 text-black hover:text-white rounded-lg focus:outline-none transition"
           aria-label="Open Navigation Menu"
         >
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
 
+        <!-- Brand Logo: Enlarged for clear visibility -->
         <a href="/" class="flex items-center space-x-2">
           <img 
             src="/images/shamim-styles-high-resolution-logo-grayscale-transparent.png" 
             alt="Shamim Styles" 
-            class="h-8 w-auto object-contain"
+            class="h-11 sm:h-12 w-auto object-contain transition-transform hover:scale-105"
           />
         </a>
       </div>
 
-      <div class="flex items-center space-x-3">
+      <div class="flex items-center space-x-3 sm:space-x-4">
+        <!-- Enlarged Book Now Button -->
         <a 
           href="/book-appointment" 
-          class="px-3 py-1 bg-[#c12828] hover:bg-[#a01f1f] text-white text-xs font-bold rounded-full shadow-sm transition"
+          class="px-5 py-2 bg-[#c12828] hover:bg-[#a01f1f] text-white text-sm font-bold rounded-full shadow-md transition transform active:scale-95 inline-flex items-center justify-center font-['Unbounded',sans-serif]"
         >
           Book
         </a>
@@ -293,9 +295,9 @@ const customer = session?.customer || null;
           <!-- CTA Pill -->
           <a 
             href="/book-appointment" 
-            class="mt-2.5 px-4 py-1.5 bg-[#d6a354] hover:bg-[#c12828] text-white font-['Unbounded',sans-serif] font-bold text-[10px] uppercase tracking-wider rounded-full shadow-md transition-colors italic"
+            class="mt-3 px-5 py-2 bg-[#d6a354] hover:bg-[#c12828] text-white font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-full shadow-lg transition-all duration-300 transform hover:scale-105 inline-block text-center cursor-pointer select-none"
           >
-            Book a seat
+            BOOK A SEAT
           </a>
         </div>
 
