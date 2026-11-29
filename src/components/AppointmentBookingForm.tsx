@@ -320,14 +320,14 @@ export default function AppointmentBookingForm() {
           rows={3}
           value={comments}
           onChange={(e) => setComments(e.target.value)}
-          placeholder="Mention specific hair thinning area, scalp sensitivity, or questions for Master Stylist Shamim..."
+          placeholder="Mention specific hair thinning area, scalp sensitivity, or questions for Hair Stylish Shamim..."
           className="w-full px-4 py-2.5 rounded-xl border border-stone-200 text-xs font-medium text-charcoal focus:ring-2 focus:ring-[#d6a354] focus:border-transparent outline-none transition"
         ></textarea>
       </div>
 
       {/* Notice Banner */}
       <div className="p-3 bg-stone-50 rounded-xl border border-stone-200/80 text-[11px] text-stone-500 leading-relaxed">
-        <strong>Studio Note:</strong> Submitting this form requests your preferred slot. Our master technician will reach out via call or WhatsApp to confirm time and stylist availability.
+        <strong>Studio Note:</strong> Submitting this form requests your preferred slot. Our Hair Stylish will reach out via call or WhatsApp to confirm time and stylist availability.
       </div>
 
       {/* Submit Button */}
