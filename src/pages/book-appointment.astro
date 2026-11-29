@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AppointmentBookingForm from '../components/AppointmentBookingForm';
+
+export const prerender = false;
+---
+
+<BaseLayout
+  title="Book a Visit | Shamim Hair Wig Expert"
+  description="Book your personalized consultation or hair system fitting appointment at Shamim Salon studio branches in Ripon Street, Eliot Road, and Park Street, Kolkata."
+>
+  <div class="py-12 bg-ivory min-h-screen">
+    <div class="container mx-auto px-4 lg:px-8 space-y-8">
+      
+      {/* Page Title & Subtitle */}
+      <div class="text-center max-w-xl mx-auto space-y-2">
+        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">
+          Book a Visit
+        </h1>
+        <p class="text-stone-600 text-sm font-medium">
+          Planning to visit us?
+        </p>
+      </div>
+
+      <!-- React Island Form -->
+      <AppointmentBookingForm client:load />
+
+    </div>
+  </div>
+</BaseLayout>
