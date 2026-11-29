@@ -63,15 +63,6 @@ if (activeBaseFilter) {
   });
 }
 
-// Determine breadcrumbs
-const breadcrumbs = [
-  { name: 'Home', url: '/' },
-  { name: 'Products', url: '/products' }
-];
-if (categoryMeta.slug !== 'all') {
-  breadcrumbs.push({ name: categoryMeta.parentName, url: `/products?category=${categoryMeta.parent}` });
-  breadcrumbs.push({ name: categoryMeta.name, url: `/products?category=${categoryMeta.slug}` });
-}
 ---
 
 <BaseLayout 
@@ -81,20 +72,6 @@ if (categoryMeta.slug !== 'all') {
   <div class="py-10 bg-ivory min-h-screen">
     <div class="container mx-auto px-4 lg:px-8 space-y-6">
       
-      {/* Dynamic Breadcrumbs */}
-      <nav class="text-xs text-stone-500 flex flex-wrap items-center gap-2">
-        {breadcrumbs.map((crumb, idx) => (
-          <div class="flex items-center gap-2">
-            {idx > 0 && <span class="text-stone-300">/</span>}
-            {idx === breadcrumbs.length - 1 ? (
-              <span class="text-charcoal font-bold">{crumb.name}</span>
-            ) : (
-              <a href={crumb.url} class="hover:text-primary transition">{crumb.name}</a>
-            )}
-          </div>
-        ))}
-      </nav>
-
       {/* Main Base Construction / Category Pill Tabs Bar */}
       <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
         {categoryTabs.map((cat) => {

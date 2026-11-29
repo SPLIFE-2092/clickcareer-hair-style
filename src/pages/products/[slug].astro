@@ -34,36 +34,37 @@ const related = allProducts.filter(p => (p.category_slug === product.category_sl
         <span class="text-charcoal font-semibold">{product.name}</span>
       </nav>
 
-      <!-- Main Product View -->
-      <div class="bg-white rounded-3xl p-6 lg:p-10 border border-stone-200 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-10">
-        <!-- Left: Image Gallery -->
-        <div class="lg:col-span-6 space-y-4">
-          <div class="aspect-square bg-stone-100 rounded-2xl overflow-hidden border border-stone-200 shadow-inner">
+      <!-- Main Product View: Desktop 42% gallery / 58% info split -->
+      <div class="bg-white rounded-3xl p-6 lg:p-10 border border-stone-200 shadow-sm flex flex-col lg:flex-row gap-8 lg:gap-10 items-start">
+        <!-- Left: Image Gallery (Approx. 42% width on desktop) -->
+        <div class="w-full lg:w-[42%] lg:max-w-[42%] shrink-0 space-y-4">
+          <div class="w-full max-h-[420px] sm:max-h-[460px] aspect-[4/3] sm:aspect-square bg-stone-50 rounded-2xl overflow-hidden border border-stone-200 shadow-inner flex items-center justify-center p-3 sm:p-4 group relative">
             <img
               src={product.images[0] || '/images/placeholder.webp'}
               alt={product.name}
               id="main-product-image"
-              class="w-full h-full object-cover"
+              class="w-full h-full max-h-[390px] object-contain transition-transform duration-300 group-hover:scale-105 cursor-zoom-in"
+              onclick="this.classList.toggle('scale-125');"
             />
           </div>
 
           {product.images.length > 1 && (
-            <div class="flex gap-3 overflow-x-auto pb-2">
+            <div class="flex gap-2.5 overflow-x-auto pb-1.5 scrollbar-thin">
               {product.images.map((img, i) => (
                 <button
                   type="button"
-                  onclick={`document.getElementById('main-product-image').src = '${img}';`}
-                  class="w-20 h-20 rounded-xl overflow-hidden border-2 border-transparent hover:border-primary focus:border-primary transition shrink-0 bg-stone-50"
+                  onclick={`const main = document.getElementById('main-product-image'); if (main) { main.src = '${img}'; main.classList.remove('scale-125'); }`}
+                  class="w-16 h-16 sm:w-18 sm:h-18 rounded-xl overflow-hidden border-2 border-stone-200 hover:border-primary focus:border-primary transition shrink-0 bg-stone-50 p-1 flex items-center justify-center"
                 >
-                  <img src={img} alt={`${product.name} view ${i + 1}`} class="w-full h-full object-cover" />
+                  <img src={img} alt={`${product.name} view ${i + 1}`} class="w-full h-full object-contain" />
                 </button>
               ))}
             </div>
           )}
         </div>
 
-        <!-- Right: Info, Price, Attributes & React Island Variant Selector -->
-        <div class="lg:col-span-6 space-y-6">
+        <!-- Right: Info, Price, Attributes & React Island Variant Selector (Approx. 58% width on desktop) -->
+        <div class="w-full lg:w-[58%] flex-1 min-w-0 space-y-6">
           <div>
             <div class="flex items-center space-x-2">
               <span class="px-2.5 py-0.5 bg-primary/20 text-charcoal text-xs font-bold rounded-full uppercase tracking-wider">
