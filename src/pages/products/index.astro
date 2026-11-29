@@ -10,41 +10,60 @@ const allProducts = await getProducts(runtimeEnv.DB);
 const searchParams = Astro.url.searchParams;
 const categoryFilter = searchParams.get('category');
 
-const filtered = categoryFilter
-  ? allProducts.filter(p => p.base_type.toLowerCase() === categoryFilter.toLowerCase() || p.category.toLowerCase().includes(categoryFilter.toLowerCase()))
-  : allProducts;
+const categories = [
+  { label: 'All Products', slug: 'All' },
+  { label: 'Skin Base Men Patches', slug: 'Skin' },
+  { label: 'Lace Hair Patches', slug: 'Lace' },
+  { label: 'Monofilament Men Patches', slug: 'Monofilament' },
+  { label: 'Tapes, Glues & Removers', slug: 'Tapes' },
+  { label: 'Full Head Wigs', slug: 'Wig' },
+  { label: 'Women Extensions & Toppers', slug: 'Women' }
+];
 
-const categories = ['All', 'Lace', 'Skin', 'Monofilament', 'Wig', 'Accessory'];
+const filtered = categoryFilter && categoryFilter !== 'All'
+  ? allProducts.filter(p => {
+      const q = categoryFilter.toLowerCase();
+      if (q === 'skin') return p.base_type.toLowerCase() === 'skin' || p.category.toLowerCase().includes('skin');
+      if (q === 'lace') return p.base_type.toLowerCase() === 'lace' || p.category.toLowerCase().includes('lace');
+      if (q === 'monofilament') return p.base_type.toLowerCase() === 'monofilament' || p.category.toLowerCase().includes('monofilament');
+      if (q === 'tapes' || q === 'accessory') return p.category.toLowerCase().includes('tapes') || p.base_type.toLowerCase() === 'accessory' || p.category.toLowerCase().includes('accessories');
+      if (q === 'wig') return p.base_type.toLowerCase() === 'wig' || p.name.toLowerCase().includes('wig');
+      if (q === 'women') return p.category.toLowerCase().includes('women');
+      return p.category.toLowerCase().includes(q) || p.base_type.toLowerCase() === q;
+    })
+  : allProducts;
 ---
 
-<BaseLayout title="Hair Systems Catalog | Shamim Hair Wig Expert">
+<BaseLayout title="Men's Hair Patches & Systems | Shamim Hair Wig Expert">
   <div class="py-12 bg-ivory">
     <div class="container mx-auto px-4 lg:px-8 space-y-8">
       {/* Title & Filter Tabs */}
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-stone-200 pb-6">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-primary">Catalog Collection</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-primary-dark">Men's Hair System Offerings</span>
           <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-1">
-            {categoryFilter ? `${categoryFilter} Hair Systems` : 'All Hair Systems & Accessories'}
+            {categoryFilter && categoryFilter !== 'All'
+              ? categories.find(c => c.slug.toLowerCase() === categoryFilter.toLowerCase())?.label || categoryFilter
+              : 'Men\'s Hair Patches & Systems'}
           </h1>
           <p class="text-xs text-stone-500 mt-1">Showing {filtered.length} products</p>
         </div>
 
-        {/* Categories Bar */}
+        {/* Categories Bar aligned directly with Skyhair structure */}
         <div class="flex flex-wrap gap-2">
           {categories.map((cat) => {
-            const isSelected = (!categoryFilter && cat === 'All') || (categoryFilter?.toLowerCase() === cat.toLowerCase());
-            const url = cat === 'All' ? '/products' : `/products?category=${cat}`;
+            const isSelected = (!categoryFilter && cat.slug === 'All') || (categoryFilter?.toLowerCase() === cat.slug.toLowerCase());
+            const url = cat.slug === 'All' ? '/products' : `/products?category=${cat.slug}`;
             return (
               <a
                 href={url}
                 class={`px-4 py-2 rounded-xl text-xs font-bold transition ${
                   isSelected
-                    ? 'bg-primary text-charcoal shadow-sm'
+                    ? 'bg-primary text-charcoal shadow-sm ring-1 ring-primary'
                     : 'bg-white text-stone-600 hover:bg-stone-100 border border-stone-200'
                 }`}
               >
-                {cat}
+                {cat.label}
               </a>
             );
           })}
