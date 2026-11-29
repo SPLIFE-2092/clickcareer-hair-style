@@ -1,48 +1,48 @@
 import React, { useState, useRef, useEffect } from 'react';
 
-// Top Hair Patch Styles curated from catalog candidates
+// Top Hair Patch Styles curated locally for zero CORS errors and instant loading
 const PATCH_STYLES = [
   {
     id: 'french-lace-natural',
     name: 'French Lace Natural Hairline',
     type: 'Lace Base',
     density: '120% Medium',
-    image: 'https://www.skyhairindia.com/wp-content/uploads/2024/04/1-1.png'
+    image: '/images/tryon/french-lace.png'
   },
   {
     id: 'miracle-pu-skin',
     name: 'Miracle Skin Invisible Scalp',
     type: '0.04mm Thin Skin',
     density: '115% Natural',
-    image: 'https://www.skyhairindia.com/wp-content/uploads/2024/04/3.png'
+    image: '/images/tryon/pu-skin.png'
   },
   {
     id: 'mono-durable-comfort',
     name: 'Monofilament Long-Term Comfort',
     type: 'Fine Mono with PU Perimeter',
     density: '130% Full Volume',
-    image: 'https://www.skyhairindia.com/wp-content/uploads/2026/04/1.png'
+    image: '/images/tryon/blonde-patch.png'
   },
   {
     id: 'silk-top-inject',
     name: 'Silk Top Injected Knotless',
     type: 'Silk Base',
     density: '125% High Density',
-    image: 'https://www.skyhairindia.com/wp-content/uploads/2024/04/4.png'
+    image: '/images/tryon/miracle-patch.png'
   },
   {
     id: 'swiss-lace-active',
     name: 'Swiss Lace Breathable Active',
     type: 'Swiss Lace',
     density: '120% Sport Density',
-    image: 'https://www.skyhairindia.com/wp-content/uploads/2024/04/2.png'
+    image: '/images/tryon/active-sport.png'
   },
   {
     id: 'q6-lace-poly-hybrid',
     name: 'Q6 French Lace & Poly Perimeter',
     type: 'Hybrid Lace/Skin',
     density: '120% Versatile',
-    image: 'https://www.skyhairindia.com/wp-content/uploads/2026/04/2.png'
+    image: '/images/tryon/lace-frontal.png'
   }
 ];
 
@@ -51,6 +51,7 @@ export default function VirtualTryOn() {
   const [userImage, setUserImage] = useState<string | null>(null);
   const [isCameraActive, setIsCameraActive] = useState(false);
   const [showOriginal, setShowOriginal] = useState(false);
+  const [cameraError, setCameraError] = useState<string | null>(null);
 
   // 3 Controls
   const [scale, setScale] = useState(100);       // Size (80% to 140%)
@@ -60,45 +61,95 @@ export default function VirtualTryOn() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const mediaStreamRef = useRef<MediaStream | null>(null);
 
   // Start Camera
   const startCamera = async () => {
+    setCameraError(null);
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setCameraError('Camera access is not supported by your browser or is blocked. Please ensure you are on HTTPS or use Upload Photo.');
+      return;
+    }
+
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 960 } }
-      });
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        videoRef.current.play();
-        setIsCameraActive(true);
+      // 1. Try preferred front camera with ideal dimensions
+      let stream: MediaStream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 960 } },
+          audio: false
+        });
+      } catch (firstErr) {
+        // Fallback to basic video constraint without strict dimensions
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: true,
+          audio: false
+        });
       }
-    } catch (err) {
-      alert('Camera access denied or unavailable. You can upload a selfie photo instead.');
+
+      mediaStreamRef.current = stream;
+      setIsCameraActive(true);
+
+      // Give React a tick to mount video element if needed
+      setTimeout(() => {
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+          videoRef.current.onloadedmetadata = () => {
+            videoRef.current?.play().catch(e => console.error('Video play error:', e));
+          };
+        }
+      }, 50);
+    } catch (err: any) {
+      console.error('Camera error:', err);
+      let msg = 'Camera access was denied or is in use by another application. Please check your browser permissions or upload a photo instead.';
+      if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+        msg = 'Camera permission was denied. Please allow camera access in your browser settings (look for the camera icon in your address bar).';
+      } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
+        msg = 'No camera device found on this system. Please upload a selfie photo instead.';
+      } else if (err.name === 'NotReadableError' || err.name === 'TrackStartError') {
+        msg = 'Camera is currently in use by another app (like Zoom or Teams). Please close other apps using the camera.';
+      }
+      setCameraError(msg);
     }
   };
 
   const capturePhoto = () => {
-    if (videoRef.current) {
+    const video = videoRef.current;
+    if (video) {
       const canvas = document.createElement('canvas');
-      canvas.width = videoRef.current.videoWidth || 720;
-      canvas.height = videoRef.current.videoHeight || 960;
+      const w = video.videoWidth || 720;
+      const h = video.videoHeight || 960;
+      canvas.width = w;
+      canvas.height = h;
       const ctx = canvas.getContext('2d');
       if (ctx) {
-        ctx.drawImage(videoRef.current, 0, 0, canvas.width, canvas.height);
-        setUserImage(canvas.toDataURL('image/jpeg', 0.9));
+        // Draw video directly onto canvas
+        ctx.drawImage(video, 0, 0, w, h);
+        setUserImage(canvas.toDataURL('image/jpeg', 0.92));
         stopCamera();
       }
     }
   };
 
   const stopCamera = () => {
-    if (videoRef.current && videoRef.current.srcObject) {
-      const stream = videoRef.current.srcObject as MediaStream;
-      stream.getTracks().forEach(t => t.stop());
+    if (mediaStreamRef.current) {
+      mediaStreamRef.current.getTracks().forEach(t => t.stop());
+      mediaStreamRef.current = null;
+    }
+    if (videoRef.current) {
       videoRef.current.srcObject = null;
     }
     setIsCameraActive(false);
   };
+
+  // Cleanup camera stream on unmount
+  useEffect(() => {
+    return () => {
+      if (mediaStreamRef.current) {
+        mediaStreamRef.current.getTracks().forEach(t => t.stop());
+      }
+    };
+  }, []);
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -196,6 +247,14 @@ export default function VirtualTryOn() {
               <p className="text-sm text-stone-600">
                 Take a quick selfie or upload a front-facing photo to test our top hair patches instantly.
               </p>
+              {cameraError && (
+                <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-left text-xs text-red-700 space-y-1">
+                  <div className="font-bold flex items-center space-x-1">
+                    <span>⚠️ Camera Issue:</span>
+                  </div>
+                  <div>{cameraError}</div>
+                </div>
+              )}
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <button
                   type="button"
