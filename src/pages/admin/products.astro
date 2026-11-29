@@ -1,8 +1,15 @@
 ---
 import AdminLayout from '../../components/admin/AdminLayout.astro';
 import ProductManager from '../../components/admin/ProductManager';
+import { verifyAdminSession } from '../../lib/admin-auth';
 
 export const prerender = false;
+
+const env = (Astro.locals as any)?.runtime?.env || (globalThis as any).process?.env || {};
+const isAuthed = await verifyAdminSession(Astro.request, env);
+if (!isAuthed) {
+  return Astro.redirect(`/admin/login?next=${encodeURIComponent(Astro.url.pathname)}`);
+}
 ---
 
 <AdminLayout title="Product Management" activeNav="products">

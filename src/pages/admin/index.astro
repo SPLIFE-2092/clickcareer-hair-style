@@ -1,10 +1,16 @@
 ---
 import AdminLayout from '../../components/admin/AdminLayout.astro';
 import type { D1Database } from '@cloudflare/workers-types';
+import { verifyAdminSession } from '../../lib/admin-auth';
 
 export const prerender = false;
 
 const env = (Astro.locals as any)?.runtime?.env || (globalThis as any).process?.env || {};
+const isAuthed = await verifyAdminSession(Astro.request, env);
+if (!isAuthed) {
+  return Astro.redirect(`/admin/login?next=${encodeURIComponent(Astro.url.pathname)}`);
+}
+
 const db: D1Database = env.DB;
 
 // Fetch key overview metrics from D1
