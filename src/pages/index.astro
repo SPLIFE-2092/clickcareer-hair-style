@@ -48,8 +48,8 @@ const customer = session?.customer || null;
 
       <div class="flex items-center space-x-3">
         <a 
-          href="https://wa.me/917903817049" 
-          class="px-3 py-1 bg-[#c12828] text-white text-xs font-bold rounded-full shadow-sm"
+          href="/book-appointment" 
+          class="px-3 py-1 bg-[#c12828] hover:bg-[#a01f1f] text-white text-xs font-bold rounded-full shadow-sm transition"
         >
           Book
         </a>
@@ -292,9 +292,7 @@ const customer = session?.customer || null;
 
           <!-- CTA Pill -->
           <a 
-            href="https://wa.me/917903817049?text=Hello%20Shamim%20Salon%2C%20I%20would%20like%20to%20book%20a%20seat%20for%20hair%20patch."
-            target="_blank" 
-            rel="noopener noreferrer"
+            href="/book-appointment" 
             class="mt-2.5 px-4 py-1.5 bg-[#d6a354] hover:bg-[#c12828] text-white font-['Unbounded',sans-serif] font-bold text-[10px] uppercase tracking-wider rounded-full shadow-md transition-colors italic"
           >
             Book a seat
