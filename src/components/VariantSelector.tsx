@@ -137,7 +137,7 @@ export default function VariantSelector({ product }: VariantSelectorProps) {
 
         {/* Quick WhatsApp Inquiry */}
         <a
-          href={`https://wa.me/919876543210?text=${encodeURIComponent(`Hi Shamim Hair Wig Expert, I'm interested in ${product.name} (SKU: ${product.slug}). Can you share a live video or consultation?`)}`}
+          href={`https://wa.me/917903817049?text=${encodeURIComponent(`Hi Shamim Hair Wig Expert, I'm interested in ${product.name} (SKU: ${product.slug}). Can you share a live video or consultation?`)}`}
           target="_blank"
           rel="noopener noreferrer"
           className="w-full py-2.5 px-4 border border-emerald-600 text-emerald-700 hover:bg-emerald-50 rounded-lg text-xs font-semibold flex items-center justify-center space-x-2 transition"

@@ -350,7 +350,7 @@ export default function VirtualTryOn() {
                 </button>
 
                 <a
-                  href={`https://wa.me/919876543210?text=${encodeURIComponent(`Hi Shamim Hair Wig Expert, I tried the ${selectedStyle.name} on your Virtual Try-On tool! I'd like to book an appointment / place an order.`)}`}
+                  href={`https://wa.me/917903817049?text=${encodeURIComponent(`Hi Shamim Hair Wig Expert, I tried the ${selectedStyle.name} on your Virtual Try-On tool! I'd like to book an appointment / place an order.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-4 py-2 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition flex items-center space-x-1.5"

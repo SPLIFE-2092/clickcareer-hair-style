@@ -44,7 +44,7 @@ export async function createPaymentSession(
     instructions: {
       upiId: 'shamimhairwig@upi',
       qrNote: 'Send screenshot on WhatsApp with Order # to dispatch immediately',
-      whatsappNumber: '919876543210'
+      whatsappNumber: '917903817049'
     }
   };
 }
