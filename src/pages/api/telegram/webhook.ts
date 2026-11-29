@@ -73,11 +73,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
       const imgRes = await fetch(`https://api.telegram.org/file/bot${botToken}/${filePath}`);
       const imageKey = `products/tg-${Date.now()}.jpg`;
       
-      if (imgRes.body) {
-        await media.put(imageKey, imgRes.body, {
-          httpMetadata: { contentType: 'image/jpeg' }
-        });
-      }
+      const imgBuffer = await imgRes.arrayBuffer();
+      await media.put(imageKey, imgBuffer, {
+        httpMetadata: { contentType: 'image/jpeg' }
+      });
 
       // Parse caption: /newproduct <name> | <category> | <base_type> | <price>
       const parts = caption.replace('/newproduct', '').split('|').map(s => s.trim());
