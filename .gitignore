@@ -18,6 +18,17 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+shamim_home.html
+*.tmp
+
+# Scratch SQL, scripts & artifacts
+*.sql
+*.py
+.r2_cache/
+backups/
+r2_failed_uploads.txt
+test_check.png
+test_dl.png
 
 # Cloudflare
 .wrangler/

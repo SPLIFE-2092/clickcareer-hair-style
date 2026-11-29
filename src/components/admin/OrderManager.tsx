@@ -6,13 +6,18 @@ interface Order {
   customer_name: string;
   customer_phone: string;
   phone?: string;
+  email?: string | null;
   shipping_address: string;
+  shipping_address_json?: string;
   total_inr: number;
   subtotal_inr: number;
   discount_inr: number;
   status: string;
   payment_status: 'AWAITING_PAYMENT' | 'PAID' | 'CANCELLED';
   fulfillment_status: 'NEW' | 'CONFIRMED' | 'SHIPPED' | 'DELIVERED';
+  address_status?: 'PENDING_CONFIRMATION' | 'CONFIRMED';
+  admin_notes?: string | null;
+  payment_verified_at?: string | null;
   payment_method: string;
   items_json: string;
   courier_name?: string | null;
@@ -26,9 +31,17 @@ export default function OrderManager() {
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState('');
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+  
+  // Edit states for selected order
   const [courierInput, setCourierInput] = useState('');
   const [awbInput, setAwbInput] = useState('');
+  const [adminNotesInput, setAdminNotesInput] = useState('');
+  const [editAddressInput, setEditAddressInput] = useState('');
+  const [isEditingAddress, setIsEditingAddress] = useState(false);
+  
   const [actionError, setActionError] = useState('');
+  const [actionSuccess, setActionSuccess] = useState('');
+  const [copied, setCopied] = useState(false);
 
   const fetchOrders = () => {
     setLoading(true);
@@ -53,12 +66,18 @@ export default function OrderManager() {
     if (selectedOrder) {
       setCourierInput(selectedOrder.courier_name || '');
       setAwbInput(selectedOrder.awb_number || selectedOrder.tracking_number || '');
+      setAdminNotesInput(selectedOrder.admin_notes || '');
+      setEditAddressInput(selectedOrder.shipping_address || '');
+      setIsEditingAddress(false);
       setActionError('');
+      setActionSuccess('');
+      setCopied(false);
     }
   }, [selectedOrder]);
 
   const updateOrder = async (orderId: number, patchPayload: Record<string, any>) => {
     setActionError('');
+    setActionSuccess('');
     try {
       const res = await fetch('/api/admin/orders', {
         method: 'PATCH',
@@ -67,6 +86,7 @@ export default function OrderManager() {
       });
       const data = await res.json();
       if (res.ok) {
+        setActionSuccess('Order updated successfully!');
         setOrders(prev => prev.map(o => {
           if (o.id !== orderId) return o;
           return {
@@ -101,6 +121,15 @@ export default function OrderManager() {
     } catch (err: any) {
       setActionError(err.message || 'Network error updating order');
     }
+  };
+
+  const copyOrderDetails = () => {
+    if (!selectedOrder) return;
+    const phone = (selectedOrder.phone || selectedOrder.customer_phone || '').replace(/\D/g, '').slice(-10);
+    const text = `Order: ${selectedOrder.order_number}\nCustomer: ${selectedOrder.customer_name}\nPhone: +91 ${phone}\nAddress: ${selectedOrder.shipping_address}\nAmount: ₹${selectedOrder.total_inr.toLocaleString('en-IN')}`;
+    navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   return (
@@ -146,6 +175,7 @@ export default function OrderManager() {
                   <th className="p-4">Order #</th>
                   <th className="p-4">Customer</th>
                   <th className="p-4">Phone</th>
+                  <th className="p-4">Address Status</th>
                   <th className="p-4">Amount</th>
                   <th className="p-4">Payment</th>
                   <th className="p-4">Fulfillment</th>
@@ -158,7 +188,16 @@ export default function OrderManager() {
                   <tr key={order.id} className="hover:bg-stone-50/80 transition">
                     <td className="p-4 font-mono font-bold text-charcoal">{order.order_number}</td>
                     <td className="p-4 text-stone-800 font-medium">{order.customer_name}</td>
-                    <td className="p-4 text-stone-600">{order.phone || order.customer_phone}</td>
+                    <td className="p-4 text-stone-600 font-mono">+91 {order.phone || order.customer_phone}</td>
+                    <td className="p-4">
+                      <span className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold ${
+                        order.address_status === 'CONFIRMED'
+                          ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                          : 'bg-amber-50 text-amber-800 border border-amber-200'
+                      }`}>
+                        {order.address_status === 'CONFIRMED' ? 'Confirmed' : 'Pending WhatsApp'}
+                      </span>
+                    </td>
                     <td className="p-4 font-bold text-charcoal">₹{order.total_inr.toLocaleString('en-IN')}</td>
                     <td className="p-4">
                       <span className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold ${
@@ -199,11 +238,18 @@ export default function OrderManager() {
       {/* Order Details Modal */}
       {selectedOrder && (
         <div className="fixed inset-0 z-50 overflow-hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-xl bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-            <div className="p-6 border-b border-stone-200 flex items-center justify-between bg-stone-50">
+          <div className="w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div className="p-5 border-b border-stone-200 flex items-center justify-between bg-stone-50">
               <div>
-                <h3 className="font-serif font-bold text-base text-charcoal">Order #{selectedOrder.order_number}</h3>
-                <p className="text-xs text-stone-500">Placed on {new Date(selectedOrder.created_at).toLocaleString('en-IN')}</p>
+                <div className="flex items-center space-x-2">
+                  <h3 className="font-serif font-bold text-base text-charcoal">Order #{selectedOrder.order_number}</h3>
+                  <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                    selectedOrder.address_status === 'CONFIRMED' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                  }`}>
+                    {selectedOrder.address_status === 'CONFIRMED' ? 'Address Confirmed' : 'Address Pending WhatsApp'}
+                  </span>
+                </div>
+                <p className="text-xs text-stone-500 mt-0.5">Placed on {new Date(selectedOrder.created_at).toLocaleString('en-IN')}</p>
               </div>
               <button
                 onClick={() => setSelectedOrder(null)}
@@ -213,10 +259,16 @@ export default function OrderManager() {
               </button>
             </div>
 
-            <div className="p-6 space-y-6 overflow-y-auto flex-1 text-xs">
+            <div className="p-6 space-y-5 overflow-y-auto flex-1 text-xs">
               {actionError && (
                 <div className="p-3 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl font-medium">
                   ⚠️ {actionError}
+                </div>
+              )}
+
+              {actionSuccess && (
+                <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl font-medium">
+                  ✓ {actionSuccess}
                 </div>
               )}
 
@@ -231,6 +283,9 @@ export default function OrderManager() {
                     {selectedOrder.payment_status}
                   </div>
                   <div className="text-[11px] text-stone-500 mt-0.5">Method: {selectedOrder.payment_method}</div>
+                  {selectedOrder.payment_verified_at && (
+                    <div className="text-[10px] text-emerald-600 font-mono mt-1">Verified: {selectedOrder.payment_verified_at}</div>
+                  )}
                 </div>
 
                 <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
@@ -243,21 +298,85 @@ export default function OrderManager() {
                     {selectedOrder.fulfillment_status}
                   </div>
                   <div className="text-[11px] text-stone-500 mt-0.5">
-                    {selectedOrder.awb_number ? `AWB: ${selectedOrder.awb_number}` : 'No tracking assigned'}
+                    {selectedOrder.awb_number ? `AWB: ${selectedOrder.awb_number} (${selectedOrder.courier_name || 'Courier'})` : 'No tracking assigned'}
                   </div>
                 </div>
               </div>
 
-              {/* Customer Info */}
-              <div className="grid grid-cols-2 gap-4 bg-stone-50 p-4 rounded-xl border border-stone-200">
-                <div>
-                  <div className="text-[10px] uppercase font-bold text-stone-400">Customer</div>
-                  <div className="font-bold text-charcoal mt-0.5">{selectedOrder.customer_name}</div>
-                  <div className="text-stone-600">{selectedOrder.phone || selectedOrder.customer_phone}</div>
+              {/* Customer Info & WhatsApp Link */}
+              <div className="bg-stone-50 p-4 rounded-xl border border-stone-200 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="text-[10px] uppercase font-bold text-stone-400">Customer Contact</div>
+                    <div className="font-bold text-charcoal text-sm">{selectedOrder.customer_name}</div>
+                    <div className="text-stone-600 font-mono">+91 {selectedOrder.phone || selectedOrder.customer_phone}</div>
+                    {selectedOrder.email && <div className="text-stone-500 text-[11px]">{selectedOrder.email}</div>}
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row items-end sm:items-center space-y-2 sm:space-y-0 sm:space-x-2">
+                    <button
+                      onClick={copyOrderDetails}
+                      className="px-3 py-1.5 bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 rounded-lg text-xs font-semibold shadow-sm"
+                    >
+                      {copied ? '✓ Copied' : 'Copy Details'}
+                    </button>
+
+                    <a
+                      href={`https://wa.me/91${(selectedOrder.phone || selectedOrder.customer_phone || '').replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(
+                        `Hi ${selectedOrder.customer_name}, Master Stylist Shamim from Shamim Hair Wig Expert regarding your Order ${selectedOrder.order_number} (₹${selectedOrder.total_inr.toLocaleString('en-IN')}). Please confirm your delivery address and let me know if you would like UPI payment details.`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold shadow-sm flex items-center space-x-1"
+                    >
+                      <span>💬 Chat on WhatsApp</span>
+                    </a>
+                  </div>
                 </div>
-                <div>
-                  <div className="text-[10px] uppercase font-bold text-stone-400">Shipping Address</div>
-                  <div className="text-stone-700 mt-0.5 whitespace-pre-wrap">{selectedOrder.shipping_address}</div>
+
+                {/* Delivery Address Review / Confirmation */}
+                <div className="pt-3 border-t border-stone-200">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[10px] uppercase font-bold text-stone-400">Delivery Address</span>
+                    <button
+                      type="button"
+                      onClick={() => setIsEditingAddress(!isEditingAddress)}
+                      className="text-primary hover:underline font-bold text-[11px]"
+                    >
+                      {isEditingAddress ? 'Cancel' : 'Edit / Confirm Address'}
+                    </button>
+                  </div>
+
+                  {isEditingAddress ? (
+                    <div className="space-y-2 mt-2">
+                      <textarea
+                        rows={3}
+                        value={editAddressInput}
+                        onChange={e => setEditAddressInput(e.target.value)}
+                        placeholder="Enter verified address from WhatsApp..."
+                        className="w-full p-2.5 bg-white border border-stone-300 rounded-xl text-xs text-charcoal focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      />
+                      <div className="flex space-x-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            updateOrder(selectedOrder.id, {
+                              shipping_address: editAddressInput,
+                              address_status: 'CONFIRMED'
+                            });
+                            setIsEditingAddress(false);
+                          }}
+                          className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs"
+                        >
+                          Save & Mark Address Confirmed
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="p-2.5 bg-white rounded-xl border border-stone-200 text-stone-700">
+                      {selectedOrder.shipping_address || 'Pending confirmation via WhatsApp'}
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -283,6 +402,25 @@ export default function OrderManager() {
                     ));
                   })()}
                 </div>
+              </div>
+
+              {/* Internal Admin Notes */}
+              <div className="bg-stone-50 p-4 rounded-xl border border-stone-200 space-y-2">
+                <span className="font-bold text-charcoal uppercase tracking-wider text-[11px] block">Internal Administrative Notes</span>
+                <textarea
+                  rows={2}
+                  value={adminNotesInput}
+                  onChange={e => setAdminNotesInput(e.target.value)}
+                  placeholder="Record customer preferences, WhatsApp notes, payment proof details..."
+                  className="w-full p-2 bg-white border border-stone-300 rounded-lg text-xs text-charcoal"
+                />
+                <button
+                  type="button"
+                  onClick={() => updateOrder(selectedOrder.id, { admin_notes: adminNotesInput })}
+                  className="px-3 py-1 bg-stone-200 hover:bg-stone-300 text-charcoal font-semibold rounded-lg text-xs"
+                >
+                  Save Admin Notes
+                </button>
               </div>
 
               {/* Courier & Tracking Assignment */}
@@ -320,7 +458,7 @@ export default function OrderManager() {
 
               {/* Status Flow Actions */}
               <div className="border-t border-stone-200 pt-4 space-y-3">
-                <div className="font-bold text-charcoal uppercase tracking-wider text-[11px]">Advance Fulfillment Workflow</div>
+                <div className="font-bold text-charcoal uppercase tracking-wider text-[11px]">Manual Status Transitions</div>
                 <div className="flex flex-wrap gap-2">
                   {selectedOrder.fulfillment_status === 'NEW' && selectedOrder.payment_status !== 'CANCELLED' && (
                     <button

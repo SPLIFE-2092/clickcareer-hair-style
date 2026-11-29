@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCustomerSession, timingSafeEqual } from '../../lib/customer-auth';
+import { verifyAdminSession } from '../../lib/admin-auth';
 
 export const prerender = false;
 
@@ -16,6 +18,29 @@ if (db && order_number) {
   } catch (e) {
     console.error("D1 lookup error:", e);
   }
+}
+
+// Security Check: Customer isolation & IDOR prevention
+let isAuthorized = false;
+if (order) {
+  const isAdmin = await verifyAdminSession(Astro.request, runtimeEnv);
+  if (isAdmin) {
+    isAuthorized = true;
+  } else if (token && order.invoice_token && timingSafeEqual(token.trim(), order.invoice_token.trim())) {
+    isAuthorized = true;
+  } else {
+    const session = await getCustomerSession(Astro.request, db);
+    if (session && order.customer_id && session.customer.id === order.customer_id) {
+      isAuthorized = true;
+    }
+  }
+}
+
+if (!order || !isAuthorized) {
+  return new Response("Unauthorized or Order Not Found.", {
+    status: 403,
+    headers: { "Content-Type": "text/plain" }
+  });
 }
 
 // Fallback display if D1 not attached yet in preview

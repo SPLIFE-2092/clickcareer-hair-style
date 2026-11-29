@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import type { D1Database } from '@cloudflare/workers-types';
+import { getCustomerSession } from '../../lib/customer-auth';
 
 interface Env {
   DB?: D1Database;
@@ -47,19 +48,30 @@ export const POST: APIRoute = async ({ request, locals }) => {
       });
     }
 
-    if (!shipping_address || typeof shipping_address !== 'object' || !shipping_address.address || !shipping_address.city || !shipping_address.pincode) {
-      return new Response(JSON.stringify({ success: false, error: 'Complete shipping address (address, city, pincode) is required' }), {
-        status: 400,
-        headers: { 'Content-Type': 'application/json' }
-      });
-    }
-
     if (!items || !Array.isArray(items) || items.length === 0) {
       return new Response(JSON.stringify({ success: false, error: 'Cart is empty. At least one item is required' }), {
         status: 400,
         headers: { 'Content-Type': 'application/json' }
       });
     }
+
+    // Flexible address handling: if user submitted partial address or wants WhatsApp confirmation
+    const finalAddress = (shipping_address && typeof shipping_address === 'object' && shipping_address.address && String(shipping_address.address).trim().length > 0)
+      ? {
+          address: String(shipping_address.address).trim(),
+          city: String(shipping_address.city || 'India').trim(),
+          state: String(shipping_address.state || 'India').trim(),
+          pincode: String(shipping_address.pincode || '').trim()
+        }
+      : {
+          address: 'Delivery address to be confirmed via WhatsApp',
+          city: (shipping_address && shipping_address.city) ? String(shipping_address.city).trim() : 'India',
+          state: (shipping_address && shipping_address.state) ? String(shipping_address.state).trim() : 'India',
+          pincode: (shipping_address && shipping_address.pincode) ? String(shipping_address.pincode).trim() : ''
+        };
+
+    const hasCompleteAddress = Boolean(finalAddress.address !== 'Delivery address to be confirmed via WhatsApp' && finalAddress.city && finalAddress.pincode);
+    const addressStatus = hasCompleteAddress ? 'CONFIRMED' : 'PENDING_CONFIRMATION';
 
     const runtimeEnv = ((locals as any).runtime?.env || (globalThis as any).process?.env || {}) as Env;
     const db = runtimeEnv.DB;
@@ -279,34 +291,61 @@ export const POST: APIRoute = async ({ request, locals }) => {
       });
     }
 
-    // 4. Generate unique order number & invoice token
+    // 4. Resolve customer session if logged in
+    const session = await getCustomerSession(request, db);
+    const customerId = session?.customer?.id || null;
+
+    // 5. Generate unique order number & invoice token
     const randomSuffix = Math.floor(1000 + Math.random() * 9000);
     const orderNumber = `SHW-2026-${randomSuffix}`;
     const invoiceToken = crypto.randomUUID();
 
-    // 5. Save Order to Cloudflare D1 (Strict, Fail-Closed)
+    // 6. Save Order to Cloudflare D1 (Strict, Fail-Closed)
     const insertRes = await db.prepare(`
       INSERT INTO orders (
-        order_number, customer_name, phone, email, shipping_address_json,
+        order_number, customer_id, customer_name, phone, email, shipping_address_json,
         items_json, subtotal_inr, discount_inr, total_inr, coupon_code,
-        payment_method, payment_status, fulfillment_status, invoice_token
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'MANUAL_UPI', 'AWAITING_PAYMENT', 'NEW', ?)
+        payment_method, payment_status, fulfillment_status, address_status, invoice_token
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'MANUAL_UPI', 'AWAITING_PAYMENT', 'NEW', ?, ?)
     `).bind(
       orderNumber,
+      customerId,
       customer_name.trim(),
       phone.replace(/\D/g, '').slice(-10),
-      email?.trim() || null,
-      JSON.stringify(shipping_address),
+      email?.trim() || (session?.customer?.email || null),
+      JSON.stringify(finalAddress),
       JSON.stringify(validatedItems),
       subtotal,
       discount,
       total,
       coupon_code?.trim() || null,
+      addressStatus,
       invoiceToken
     ).run();
 
     if (!insertRes.success) {
       throw new Error('Database failed to record order');
+    }
+
+    // Optional: save address to customer account if requested
+    if (session && body.save_address_to_account && hasCompleteAddress) {
+      try {
+        await db.prepare(`
+          INSERT INTO customer_addresses (
+            customer_id, recipient_name, phone, address_line1, city, state, pincode, is_default
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, 0)
+        `).bind(
+          session.customer.id,
+          customer_name.trim(),
+          phone.replace(/\D/g, '').slice(-10),
+          finalAddress.address,
+          finalAddress.city,
+          finalAddress.state,
+          finalAddress.pincode
+        ).run();
+      } catch (addrErr) {
+        console.warn('Optional address save warning:', addrErr);
+      }
     }
 
     // 6. Send Telegram notification if configured

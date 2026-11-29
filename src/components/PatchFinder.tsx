@@ -4,13 +4,42 @@ import React, { useState } from 'react';
 const QUESTIONS = [
   {
     id: 'pattern',
-    title: '1. What best describes your current hair loss pattern?',
-    subtitle: 'This determines the size and shape of the hair system.',
+    title: 'Which picture looks closest to your current hair condition?',
+    subtitle: 'Choose the picture that most closely matches your hair loss. Our specialist will help you find the right hair system.',
+    imageCards: true,
     options: [
-      { id: 'crown', label: 'Crown / Vertex Thinning (Top Bald Spot)', desc: 'Hair is intact on sides, thinning on the crown', baseScore: { size: '8x6', base: 'Monofilament' } },
-      { id: 'receding', label: 'Receding Frontal Hairline (M-Shape)', desc: 'Front temples pushed back, top still has density', baseScore: { size: '7x5', base: 'Lace' } },
-      { id: 'complete_top', label: 'Extensive Top Baldness (Norwood 4 - 6)', desc: 'Full top area requires total coverage', baseScore: { size: '9x7', base: 'Skin' } },
-      { id: 'diffuse', label: 'Overall Diffuse Thinning across Top', desc: 'Scalp visible everywhere through existing hair', baseScore: { size: '8x6', base: 'Lace' } }
+      {
+        id: 'crown',
+        label: 'Crown / Top Bald Spot',
+        desc: 'Hair thinning mainly at the back or top of your head.',
+        image: '/images/hair-loss-patterns/crown-bald-spot.jpg',
+        imageAlt: 'Overhead view showing a circular bald patch at the crown/vertex of the head',
+        baseScore: { size: '8x6', base: 'Monofilament' }
+      },
+      {
+        id: 'receding',
+        label: 'Receding Front Hairline',
+        desc: 'Hairline moving backwards from the forehead and temples.',
+        image: '/images/hair-loss-patterns/receding-hairline.jpg',
+        imageAlt: 'Top-down view showing a receding hairline with an M-shaped pattern at the front',
+        baseScore: { size: '7x5', base: 'Lace' }
+      },
+      {
+        id: 'complete_top',
+        label: 'Extensive Top Baldness',
+        desc: 'Most of the top of your head has lost hair.',
+        image: '/images/hair-loss-patterns/extensive-top-baldness.jpg',
+        imageAlt: 'Rear view of a head showing extensive baldness covering the top of the scalp',
+        baseScore: { size: '9x7', base: 'Skin' }
+      },
+      {
+        id: 'diffuse',
+        label: 'Overall Hair Thinning',
+        desc: 'Hair is present, but the scalp is visible through thinning hair.',
+        image: '/images/hair-loss-patterns/overall-thinning.jpg',
+        imageAlt: 'Top view of a head showing diffuse hair thinning with scalp visible throughout',
+        baseScore: { size: '8x6', base: 'Lace' }
+      }
     ]
   },
   {
@@ -201,29 +230,114 @@ export default function PatchFinder() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {QUESTIONS[currentStep].options.map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => handleSelectOption(opt)}
-                className="p-5 text-left rounded-xl border border-stone-200 hover:border-primary hover:bg-primary/5 transition duration-150 group flex flex-col justify-between space-y-2 bg-white"
-              >
-                <div>
-                  <div className="font-bold text-charcoal group-hover:text-primary transition">
-                    {opt.label}
+          {/* Image-card layout for question 1; text-only layout for other questions */}
+          {QUESTIONS[currentStep].imageCards ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {QUESTIONS[currentStep].options.map((opt) => {
+                const isSelected = answers[QUESTIONS[currentStep].id]?.id === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => handleSelectOption(opt)}
+                    aria-pressed={isSelected}
+                    className={[
+                      'relative text-left rounded-2xl overflow-hidden border-2 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 group bg-white shadow-sm hover:shadow-md',
+                      isSelected
+                        ? 'border-primary shadow-md'
+                        : 'border-stone-200 hover:border-primary/60'
+                    ].join(' ')}
+                  >
+                    {/* Photo */}
+                    <div className="relative w-full aspect-[4/3] overflow-hidden bg-stone-100">
+                      <img
+                        src={opt.image}
+                        alt={opt.imageAlt}
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      {/* Selected overlay checkmark */}
+                      {isSelected && (
+                        <div className="absolute inset-0 bg-primary/20 flex items-center justify-center">
+                          <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center shadow-lg">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              viewBox="0 0 20 20"
+                              fill="currentColor"
+                              className="w-6 h-6 text-charcoal"
+                              aria-hidden="true"
+                            >
+                              <path
+                                fillRule="evenodd"
+                                d="M16.707 5.293a1 1 0 010 1.414l-7 7a1 1 0 01-1.414 0l-3-3a1 1 0 011.414-1.414L9 11.586l6.293-6.293a1 1 0 011.414 0z"
+                                clipRule="evenodd"
+                              />
+                            </svg>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Text content */}
+                    <div className="p-4 flex items-start justify-between gap-3">
+                      <div className="flex-1 min-w-0">
+                        <div className={[
+                          'font-bold text-sm leading-snug transition',
+                          isSelected ? 'text-primary' : 'text-charcoal group-hover:text-primary'
+                        ].join(' ')}>
+                          {opt.label}
+                        </div>
+                        <div className="text-xs text-stone-500 mt-1 leading-relaxed">
+                          {opt.desc}
+                        </div>
+                      </div>
+                      {/* Small checkbox indicator */}
+                      <div
+                        className={[
+                          'flex-shrink-0 mt-0.5 w-5 h-5 rounded-full border-2 flex items-center justify-center transition',
+                          isSelected
+                            ? 'bg-primary border-primary'
+                            : 'border-stone-300 group-hover:border-primary/60'
+                        ].join(' ')}
+                        aria-hidden="true"
+                      >
+                        {isSelected && (
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-3 h-3 text-charcoal">
+                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-7 7a1 1 0 01-1.414 0l-3-3a1 1 0 011.414-1.414L9 11.586l6.293-6.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                          </svg>
+                        )}
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {QUESTIONS[currentStep].options.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => handleSelectOption(opt)}
+                  className="p-5 text-left rounded-xl border border-stone-200 hover:border-primary hover:bg-primary/5 transition duration-150 group flex flex-col justify-between space-y-2 bg-white"
+                >
+                  <div>
+                    <div className="font-bold text-charcoal group-hover:text-primary transition">
+                      {opt.label}
+                    </div>
+                    <div className="text-xs text-stone-500 mt-1">
+                      {opt.desc}
+                    </div>
                   </div>
-                  <div className="text-xs text-stone-500 mt-1">
-                    {opt.desc}
+                  <div className="text-xs font-semibold text-primary flex items-center space-x-1 pt-2">
+                    <span>Select</span>
+                    <span>→</span>
                   </div>
-                </div>
-                <div className="text-xs font-semibold text-primary flex items-center space-x-1 pt-2">
-                  <span>Select</span>
-                  <span>→</span>
-                </div>
-              </button>
-            ))}
-          </div>
+                </button>
+              ))}
+            </div>
+          )}
 
           {currentStep > 0 && (
             <button

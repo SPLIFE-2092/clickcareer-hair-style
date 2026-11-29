@@ -141,7 +141,18 @@ export const PATCH: APIRoute = async ({ request, locals }) => {
 
   try {
     const body = await request.json();
-    const { id, status, payment_status, fulfillment_status, courier_name, tracking_number, awb_number } = body;
+    const { 
+      id, 
+      status, 
+      payment_status, 
+      fulfillment_status, 
+      courier_name, 
+      tracking_number, 
+      awb_number,
+      address_status,
+      shipping_address,
+      admin_notes
+    } = body;
 
     if (!id) {
       return new Response(JSON.stringify({ error: 'Order ID is required' }), { status: 400 });
@@ -230,11 +241,33 @@ export const PATCH: APIRoute = async ({ request, locals }) => {
     if (targetPaymentStatus) {
       updates.push('payment_status = ?');
       binds.push(targetPaymentStatus);
+      if (targetPaymentStatus === 'PAID' && currentOrder.payment_status !== 'PAID') {
+        updates.push('payment_verified_at = CURRENT_TIMESTAMP');
+      }
     }
 
     if (targetFulfillmentStatus) {
       updates.push('fulfillment_status = ?');
       binds.push(targetFulfillmentStatus);
+    }
+
+    if (address_status !== undefined) {
+      const upperAddr = String(address_status).toUpperCase();
+      if (['PENDING_CONFIRMATION', 'CONFIRMED'].includes(upperAddr)) {
+        updates.push('address_status = ?');
+        binds.push(upperAddr);
+      }
+    }
+
+    if (shipping_address !== undefined) {
+      const addrJson = typeof shipping_address === 'string' ? shipping_address : JSON.stringify(shipping_address);
+      updates.push('shipping_address_json = ?');
+      binds.push(addrJson);
+    }
+
+    if (admin_notes !== undefined) {
+      updates.push('admin_notes = ?');
+      binds.push(String(admin_notes));
     }
 
     const newAwb = awb_number || tracking_number;
