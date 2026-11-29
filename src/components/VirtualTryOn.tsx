@@ -13,6 +13,13 @@ interface HairstyleItem {
 
 const HAIRSTYLE_LIBRARY: HairstyleItem[] = [
   {
+    id: 'hero-style',
+    name: '★ Hero Style (Signature)',
+    category: 'Layered Flow / Medium',
+    density: '130% Volume',
+    image: '/hairstyles/hero-style.png'
+  },
+  {
     id: 'classic-short',
     name: '1. Classic Short Crop',
     category: 'Short / Natural',
