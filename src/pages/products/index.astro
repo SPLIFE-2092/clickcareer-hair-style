@@ -11,19 +11,25 @@ const allProducts = await getProducts(runtimeEnv.DB);
 
 const searchParams = Astro.url.searchParams;
 const rawCategory = searchParams.get('category');
+const rawBase = searchParams.get('base');
 const activeCategorySlug = normalizeCategorySlug(rawCategory);
 
-// Primary Category Navigation Hierarchy
+// Base Construction / Category Navigation Tabs
 const categoryTabs = [
   { label: 'All Products', slug: 'all', url: '/products' },
-  { label: 'Lace Hair Patches', slug: 'lace-hair-patches', url: '/products?category=lace-hair-patches' },
-  { label: 'Skin Base Patches', slug: 'skin-base-hair-patches', url: '/products?category=skin-base-hair-patches' },
-  { label: 'Monofilament Patches', slug: 'monofilament-hair-patches', url: '/products?category=monofilament-hair-patches' },
-  { label: 'Tapes & Adhesives', slug: 'hair-patch-tapes-glues-removers', url: '/products?category=hair-patch-tapes-glues-removers' },
-  { label: 'Women Extensions', slug: 'women-hair-extensions', url: '/products?category=women-hair-extensions' },
-  { label: 'Women Wigs & Toppers', slug: 'women-hair-wigs', url: '/products?category=women-hair-wigs' },
-  { label: 'Dummy & Stands', slug: 'dummy-stands', url: '/products?category=dummy-stands' }
+  { label: 'Accessory', slug: 'accessory', url: '/products?base=Accessory', baseValue: 'Accessory' },
+  { label: 'French Lace', slug: 'french-lace', url: '/products?base=French+Lace', baseValue: 'French Lace' },
+  { label: 'Monofilament', slug: 'monofilament', url: '/products?base=Monofilament', baseValue: 'Monofilament' },
+  { label: 'Monofilament Mesh', slug: 'monofilament-mesh', url: '/products?base=Monofilament+Mesh', baseValue: 'Monofilament Mesh' },
+  { label: 'Polyurethane (PU)', slug: 'polyurethane-pu', url: '/products?base=Polyurethane+(PU)', baseValue: 'Polyurethane (PU)' },
+  { label: 'Silk Base', slug: 'silk-base', url: '/products?base=Silk+Base', baseValue: 'Silk Base' },
+  { label: 'Swiss Lace', slug: 'swiss-lace', url: '/products?base=Swiss+Lace', baseValue: 'Swiss Lace' },
+  { label: 'Thin Skin', slug: 'thin-skin', url: '/products?base=Thin+Skin', baseValue: 'Thin Skin' },
+  { label: 'Wig', slug: 'wig', url: '/products?base=Wig', baseValue: 'Wig' }
 ];
+
+const selectedBaseTab = categoryTabs.find(t => t.baseValue && (t.baseValue.toLowerCase() === rawBase?.toLowerCase() || t.slug === rawCategory?.toLowerCase()));
+const activeBaseFilter = selectedBaseTab ? selectedBaseTab.baseValue : null;
 
 // Determine category definition or default all
 const categoryMeta = activeCategorySlug !== 'all' && CATEGORY_DEFINITIONS[activeCategorySlug]
@@ -42,17 +48,20 @@ const categoryMeta = activeCategorySlug !== 'all' && CATEGORY_DEFINITIONS[active
     };
 
 // Strict explicit product-category membership filtering
-const targetedProducts = activeCategorySlug === 'all'
-  ? allProducts
-  : allProducts.filter(p => {
-      // 1. Direct match on assigned category slug
-      if (p.category_slug === activeCategorySlug) return true;
-      // 2. Direct match in all assigned taxonomy slugs (e.g. cross-listed items like Front Lace Mirage)
-      if (p.all_category_slugs && p.all_category_slugs.includes(activeCategorySlug)) return true;
-      // 3. Department level match if user queried 'men-hair-patches', 'women-hair', or 'accessories'
-      if (p.department === activeCategorySlug) return true;
-      return false;
-    });
+let targetedProducts = allProducts;
+if (activeBaseFilter) {
+  targetedProducts = allProducts.filter(p => p.base_construction === activeBaseFilter);
+} else if (activeCategorySlug !== 'all') {
+  targetedProducts = allProducts.filter(p => {
+    // 1. Direct match on assigned category slug
+    if (p.category_slug === activeCategorySlug) return true;
+    // 2. Direct match in all assigned taxonomy slugs (e.g. cross-listed items like Front Lace Mirage)
+    if (p.all_category_slugs && p.all_category_slugs.includes(activeCategorySlug)) return true;
+    // 3. Department level match if user queried 'men-hair-patches', 'women-hair', or 'accessories'
+    if (p.department === activeCategorySlug) return true;
+    return false;
+  });
+}
 
 // Determine breadcrumbs
 const breadcrumbs = [
@@ -86,10 +95,12 @@ if (categoryMeta.slug !== 'all') {
         ))}
       </nav>
 
-      {/* Main Taxonomy Category Bar */}
+      {/* Main Base Construction / Category Pill Tabs Bar */}
       <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
         {categoryTabs.map((cat) => {
-          const isSelected = activeCategorySlug === cat.slug;
+          const isSelected = activeBaseFilter 
+            ? cat.baseValue === activeBaseFilter 
+            : (!rawBase && activeCategorySlug === cat.slug);
           return (
             <a
               href={cat.url}

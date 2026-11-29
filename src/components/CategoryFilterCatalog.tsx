@@ -215,28 +215,6 @@ export default function CategoryFilterCatalog({
             )}
           </div>
 
-          {/* Base Construction Filter */}
-          {availableFilters.includes('base_type') && filterOptions.bases.length > 0 && (
-            <div className="space-y-3 pb-5 border-b border-stone-100">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-charcoal">Base Construction</h3>
-              <div className="space-y-1.5">
-                {filterOptions.bases.map(b => (
-                  <label key={b} className="flex items-center justify-between text-xs text-stone-700 hover:text-charcoal cursor-pointer py-1 group">
-                    <span className="flex items-center gap-2">
-                      <input
-                        type="checkbox"
-                        checked={selectedBases.includes(b)}
-                        onChange={() => toggleItem(selectedBases, setSelectedBases, b)}
-                        className="rounded border-stone-300 text-charcoal focus:ring-primary w-4 h-4"
-                      />
-                      <span>{b}</span>
-                    </span>
-                  </label>
-                ))}
-              </div>
-            </div>
-          )}
-
           {/* Hair Color Filter */}
           {availableFilters.includes('color') && filterOptions.colors.length > 0 && (
             <div className="space-y-3 pb-5 border-b border-stone-100">
@@ -602,26 +580,6 @@ export default function CategoryFilterCatalog({
                   ✕
                 </button>
               </div>
-
-              {/* Base Construction Filter */}
-              {availableFilters.includes('base_type') && filterOptions.bases.length > 0 && (
-                <div className="space-y-2 pb-4 border-b border-stone-100">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-charcoal">Base Construction</h4>
-                  <div className="space-y-1">
-                    {filterOptions.bases.map(b => (
-                      <label key={b} className="flex items-center gap-2 text-xs text-stone-700 py-1">
-                        <input
-                          type="checkbox"
-                          checked={selectedBases.includes(b)}
-                          onChange={() => toggleItem(selectedBases, setSelectedBases, b)}
-                          className="rounded border-stone-300 text-charcoal focus:ring-primary w-4 h-4"
-                        />
-                        <span>{b}</span>
-                      </label>
-                    ))}
-                  </div>
-                </div>
-              )}
 
               {/* Hair Color Filter */}
               {availableFilters.includes('color') && filterOptions.colors.length > 0 && (
