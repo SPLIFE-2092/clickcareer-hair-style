@@ -53,9 +53,10 @@ export default function VirtualTryOn() {
   const [showOriginal, setShowOriginal] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
 
-  // 3 Controls
-  const [scale, setScale] = useState(100);       // Size (80% to 140%)
-  const [posY, setPosY] = useState(0);          // Vertical Position (-60 to +60px)
+  // 4 Controls
+  const [scale, setScale] = useState(100);       // Size (60% to 160%)
+  const [posX, setPosX] = useState(0);          // Horizontal Position (-100 to +100px)
+  const [posY, setPosY] = useState(0);          // Vertical Position (-120 to +120px)
   const [brightness, setBrightness] = useState(100); // Brightness / Shade (70% to 130%)
 
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -190,17 +191,16 @@ export default function VirtualTryOn() {
 
       patchImg.onload = () => {
         ctx.save();
-        // Calculate overlay position based on face top forehead area
-        // Standard portrait proportion: top of head/forehead is around 18-35% of image height
-        const patchBaseWidth = canvas.width * 0.58 * (scale / 100);
+        // Hair patch width proportional to face/head: 60% of canvas width adjusted by scale
+        const patchBaseWidth = canvas.width * 0.62 * (scale / 100);
         const patchBaseHeight = patchBaseWidth * (patchImg.naturalHeight / patchImg.naturalWidth);
-        const centerX = canvas.width / 2;
-        const targetY = (canvas.height * 0.16) + (posY * (canvas.height / 800));
+        const centerX = (canvas.width / 2) + (posX * (canvas.width / 600));
+        const targetY = (canvas.height * 0.12) + (posY * (canvas.height / 600));
 
         // Apply shade / brightness filter
         ctx.filter = `brightness(${brightness}%)`;
 
-        // Draw soft feathered patch overlay
+        // Render transparent feathered hair patch on top of face/forehead
         ctx.drawImage(
           patchImg,
           centerX - patchBaseWidth / 2,
@@ -211,7 +211,7 @@ export default function VirtualTryOn() {
         ctx.restore();
       };
     };
-  }, [userImage, selectedStyle, scale, posY, brightness, showOriginal]);
+  }, [userImage, selectedStyle, scale, posX, posY, brightness, showOriginal]);
 
   const downloadOrShare = () => {
     if (!canvasRef.current) return;
@@ -395,43 +395,68 @@ export default function VirtualTryOn() {
             </div>
           </div>
 
-          {/* 3 Adjustment Sliders */}
+          {/* 4 Adjustment Sliders */}
           <div className="p-4 bg-ivory rounded-xl border border-stone-200 space-y-4">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-charcoal">Fine-Tune Patch Fit</h4>
+            <div className="flex items-center justify-between">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-charcoal">Fine-Tune Patch Fit</h4>
+              <button
+                type="button"
+                onClick={() => { setScale(100); setPosX(0); setPosY(0); setBrightness(100); }}
+                className="text-[11px] text-stone-500 hover:text-charcoal underline"
+              >
+                Reset Position
+              </button>
+            </div>
             
             {/* 1. Size Slider */}
             <div className="space-y-1">
               <div className="flex justify-between text-xs text-stone-600">
-                <span>Patch Width / Size</span>
+                <span>Patch Width / Scale</span>
                 <span className="font-semibold text-charcoal">{scale}%</span>
               </div>
               <input
                 type="range"
-                min="80"
-                max="140"
+                min="60"
+                max="150"
                 value={scale}
                 onChange={(e) => setScale(Number(e.target.value))}
                 className="w-full accent-primary cursor-pointer"
               />
             </div>
 
-            {/* 2. Vertical Position Slider */}
+            {/* 2. Horizontal Position Slider */}
             <div className="space-y-1">
               <div className="flex justify-between text-xs text-stone-600">
-                <span>Hairline Height (Vertical)</span>
+                <span>Horizontal Alignment (Left / Right)</span>
+                <span className="font-semibold text-charcoal">{posX > 0 ? `+${posX}px` : `${posX}px`}</span>
+              </div>
+              <input
+                type="range"
+                min="-100"
+                max="100"
+                value={posX}
+                onChange={(e) => setPosX(Number(e.target.value))}
+                className="w-full accent-primary cursor-pointer"
+              />
+            </div>
+
+            {/* 3. Vertical Position Slider */}
+            <div className="space-y-1">
+              <div className="flex justify-between text-xs text-stone-600">
+                <span>Hairline Height (Up / Down)</span>
                 <span className="font-semibold text-charcoal">{posY > 0 ? `+${posY}px` : `${posY}px`}</span>
               </div>
               <input
                 type="range"
-                min="-60"
-                max="60"
+                min="-120"
+                max="120"
                 value={posY}
                 onChange={(e) => setPosY(Number(e.target.value))}
                 className="w-full accent-primary cursor-pointer"
               />
             </div>
 
-            {/* 3. Brightness / Shade Slider */}
+            {/* 4. Brightness / Shade Slider */}
             <div className="space-y-1">
               <div className="flex justify-between text-xs text-stone-600">
                 <span>Shade / Brightness Tone</span>
