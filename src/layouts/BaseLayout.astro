@@ -7,11 +7,13 @@ import { getCustomerSession } from '../lib/customer-auth';
 interface Props {
   title?: string;
   description?: string;
+  hideTopNav?: boolean;
 }
 
 const {
   title = "Shamim Hair Wig Expert | 100% Human Hair Patches, Wigs & Toppers in India",
-  description = "Discover luxury undetectable hair systems, French lace hair patches, monofilament units, and hair maintenance accessories with direct expert WhatsApp guidance."
+  description = "Discover luxury undetectable hair systems, French lace hair patches, monofilament units, and hair maintenance accessories with direct expert WhatsApp guidance.",
+  hideTopNav = false
 } = Astro.props;
 
 const runtimeEnv = (Astro.locals as any).runtime?.env || {};
@@ -31,7 +33,9 @@ const customer = session?.customer || null;
     <!-- Preconnect Google Fonts for Playfair Display & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Google Fonts for Unbounded, Playfair Display & Plus Jakarta Sans + Bootstrap Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Unbounded:wght@400;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/bootstrap-icons.css" />
   </head>
   <body class="min-h-screen flex flex-col bg-ivory text-charcoal">
     <!-- Top Announcement Bar -->
@@ -43,85 +47,87 @@ const customer = session?.customer || null;
       </div>
     </div>
 
-    <!-- Main Navigation Header -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200">
-      <div class="container mx-auto px-4 lg:px-8 h-20 flex items-center justify-between">
-        <!-- Brand Monogram & Name -->
-        <a href="/" class="flex items-center space-x-3 group">
-          <div class="w-11 h-11 rounded-full bg-primary flex items-center justify-center text-charcoal font-serif font-bold text-xl shadow-sm group-hover:bg-primary-hover transition">
-            SS
-          </div>
-          <div>
-            <div class="font-serif text-lg font-bold tracking-tight text-charcoal group-hover:text-primary transition leading-none">
-              Shamim Hair Wig
+    <!-- Main Navigation Header (Hidden when hideTopNav is true, e.g. on homepage with vertical sidebar) -->
+    {!hideTopNav && (
+      <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200">
+        <div class="container mx-auto px-4 lg:px-8 h-20 flex items-center justify-between">
+          <!-- Brand Monogram & Name -->
+          <a href="/" class="flex items-center space-x-3 group">
+            <div class="w-11 h-11 rounded-full bg-primary flex items-center justify-center text-charcoal font-serif font-bold text-xl shadow-sm group-hover:bg-primary-hover transition">
+              SS
             </div>
-            <div class="text-[10px] tracking-widest text-primary uppercase font-semibold mt-1">
-              Expert Studio & Salon
-            </div>
-          </div>
-        </a>
-
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-stone-700">
-          <a href="/products" class="hover:text-primary transition">All Hair Systems</a>
-          <a href="/patch-finder" class="hover:text-primary transition flex items-center space-x-1">
-            <span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span>
-            <span>60s Patch Finder</span>
-          </a>
-          <a href="/try-on" class="hover:text-primary transition flex items-center space-x-1">
-            <span class="px-1.5 py-0.5 text-[10px] bg-primary/20 text-charcoal rounded font-bold">NEW</span>
-            <span>Style Gallery</span>
-          </a>
-          <a href="/blog" class="hover:text-primary transition">Hair Care & Guides</a>
-        </nav>
-
-        <!-- Right Action Items -->
-        <div class="flex items-center space-x-2 sm:space-x-3">
-          <!-- Wishlist Direct Link -->
-          <a
-            href={customer ? "/account?tab=wishlist" : "/account/login?return_to=/account?tab=wishlist"}
-            class="p-2 text-stone-600 hover:text-red-500 rounded-lg hover:bg-stone-50 transition flex items-center justify-center"
-            title="My Wishlist"
-            aria-label="My Wishlist"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-            </svg>
-          </a>
-
-          <!-- Customer Account Link -->
-          {customer ? (
-            <a
-              href="/account"
-              class="flex items-center space-x-2 px-3 py-1.5 bg-stone-100 hover:bg-primary/20 rounded-xl text-xs font-semibold text-charcoal border border-stone-200 transition"
-              title="My Account Dashboard"
-            >
-              <div class="w-5 h-5 rounded-full bg-primary text-charcoal flex items-center justify-center font-bold text-[10px]">
-                {customer.name ? customer.name[0].toUpperCase() : 'U'}
+            <div>
+              <div class="font-serif text-lg font-bold tracking-tight text-charcoal group-hover:text-primary transition leading-none">
+                Shamim Hair Wig
               </div>
-              <span class="hidden lg:inline-block max-w-[90px] truncate">{customer.name.split(' ')[0]}</span>
-            </a>
-          ) : (
-            <a
-              href="/account/login"
-              class="px-3 py-1.5 border border-stone-300 hover:border-primary hover:bg-stone-50 rounded-xl text-xs font-semibold text-charcoal transition"
-            >
-              Sign In
-            </a>
-          )}
-
-          <a
-            href="https://wa.me/917903817049?text=Hi%20Shamim%20Hair%20Wig%20Expert%2C%20I%20would%20like%20a%20free%20consultation%20on%20hair%20patches"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hidden sm:flex items-center space-x-1.5 px-3 py-1.5 border border-emerald-600 text-emerald-700 hover:bg-emerald-50 rounded-lg text-xs font-semibold transition"
-          >
-            <span>WhatsApp</span>
+              <div class="text-[10px] tracking-widest text-primary uppercase font-semibold mt-1">
+                Expert Studio & Salon
+              </div>
+            </div>
           </a>
-          <CartButton client:load />
+
+          <!-- Desktop Navigation Links -->
+          <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-stone-700">
+            <a href="/products" class="hover:text-primary transition">All Hair Systems</a>
+            <a href="/patch-finder" class="hover:text-primary transition flex items-center space-x-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span>
+              <span>60s Patch Finder</span>
+            </a>
+            <a href="/try-on" class="hover:text-primary transition flex items-center space-x-1">
+              <span class="px-1.5 py-0.5 text-[10px] bg-primary/20 text-charcoal rounded font-bold">NEW</span>
+              <span>Style Gallery</span>
+            </a>
+            <a href="/blog" class="hover:text-primary transition">Hair Care & Guides</a>
+          </nav>
+
+          <!-- Right Action Items -->
+          <div class="flex items-center space-x-2 sm:space-x-3">
+            <!-- Wishlist Direct Link -->
+            <a
+              href={customer ? "/account?tab=wishlist" : "/account/login?return_to=/account?tab=wishlist"}
+              class="p-2 text-stone-600 hover:text-red-500 rounded-lg hover:bg-stone-50 transition flex items-center justify-center"
+              title="My Wishlist"
+              aria-label="My Wishlist"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </a>
+
+            <!-- Customer Account Link -->
+            {customer ? (
+              <a
+                href="/account"
+                class="flex items-center space-x-2 px-3 py-1.5 bg-stone-100 hover:bg-primary/20 rounded-xl text-xs font-semibold text-charcoal border border-stone-200 transition"
+                title="My Account Dashboard"
+              >
+                <div class="w-5 h-5 rounded-full bg-primary text-charcoal flex items-center justify-center font-bold text-[10px]">
+                  {customer.name ? customer.name[0].toUpperCase() : 'U'}
+                </div>
+                <span class="hidden lg:inline-block max-w-[90px] truncate">{customer.name.split(' ')[0]}</span>
+              </a>
+            ) : (
+              <a
+                href="/account/login"
+                class="px-3 py-1.5 border border-stone-300 hover:border-primary hover:bg-stone-50 rounded-xl text-xs font-semibold text-charcoal transition"
+              >
+                Sign In
+              </a>
+            )}
+
+            <a
+              href="https://wa.me/917903817049?text=Hi%20Shamim%20Hair%20Wig%20Expert%2C%20I%20would%20like%20a%20free%20consultation%20on%20hair%20patches"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hidden sm:flex items-center space-x-1.5 px-3 py-1.5 border border-emerald-600 text-emerald-700 hover:bg-emerald-50 rounded-lg text-xs font-semibold transition"
+            >
+              <span>WhatsApp</span>
+            </a>
+            <CartButton client:load />
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+    )}
 
     <!-- Main Content Slot -->
     <main class="flex-1">
