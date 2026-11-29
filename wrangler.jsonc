@@ -24,13 +24,7 @@
     {
       "binding": "DB",
       "database_name": "shamim-hair-db",
-      "database_id": "76fb5362-4bf8-44c0-b6ec-3754553a2e0b"
-    }
-  ],
-  "r2_buckets": [
-    {
-      "binding": "MEDIA",
-      "bucket_name": "shamim-hair-media"
+      "database_id": "9ba953a1-5184-4a32-8c8f-60fa02d04f99"
     }
   ],
   "vars": {
