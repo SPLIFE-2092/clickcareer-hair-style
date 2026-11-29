@@ -14,7 +14,7 @@ if (!product) {
 }
 
 const allProducts = await getProducts(runtimeEnv.DB);
-const related = allProducts.filter(p => p.base_type === product.base_type && p.id !== product.id).slice(0, 4);
+const related = allProducts.filter(p => (p.category_slug === product.category_slug || p.base_type === product.base_type) && p.id !== product.id).slice(0, 4);
 ---
 
 <BaseLayout title={`${product.name} | Shamim Hair Wig Expert`}>
@@ -26,7 +26,7 @@ const related = allProducts.filter(p => p.base_type === product.base_type && p.i
         <span>/</span>
         <a href="/products" class="hover:text-primary">Products</a>
         <span>/</span>
-        <a href={`/products?category=${product.base_type}`} class="hover:text-primary">{product.base_type}</a>
+        <a href={`/products?category=${product.category_slug || product.base_type}`} class="hover:text-primary">{product.category || product.base_type}</a>
         <span>/</span>
         <span class="text-charcoal font-semibold truncate max-w-xs">{product.name}</span>
       </nav>
@@ -64,9 +64,12 @@ const related = allProducts.filter(p => p.base_type === product.base_type && p.i
           <div>
             <div class="flex items-center space-x-2">
               <span class="px-2.5 py-0.5 bg-primary/20 text-charcoal text-xs font-bold rounded-full uppercase tracking-wider">
-                {product.base_type} Base
+                {product.base_construction || product.base_type}
               </span>
-              <span class="text-xs text-emerald-700 font-semibold">✓ In Stock</span>
+              <span class="text-xs text-stone-500 font-medium">
+                {product.category}
+              </span>
+              <span class="text-xs text-emerald-700 font-semibold ml-auto">✓ In Stock</span>
             </div>
 
             <h1 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mt-2 leading-tight">
@@ -141,10 +144,10 @@ const related = allProducts.filter(p => p.base_type === product.base_type && p.i
         </div>
       )}
 
-      <!-- Related Hair Systems -->
+      <!-- Related Products in Category -->
       {related.length > 0 && (
         <div class="space-y-6">
-          <h3 class="font-serif text-2xl font-bold text-charcoal">Similar {product.base_type} Systems</h3>
+          <h3 class="font-serif text-2xl font-bold text-charcoal">Related Products in {product.category}</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {related.map((rel) => (
               <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">

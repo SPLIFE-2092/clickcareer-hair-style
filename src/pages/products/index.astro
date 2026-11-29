@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CategoryFilterCatalog from '../../components/CategoryFilterCatalog';
 import { getProducts } from '../../lib/db';
+import { CATEGORY_DEFINITIONS, normalizeCategorySlug } from '../../data/categories';
 
 export const prerender = false;
 
@@ -8,120 +10,179 @@ const runtimeEnv = (Astro.locals as any).runtime?.env || {};
 const allProducts = await getProducts(runtimeEnv.DB);
 
 const searchParams = Astro.url.searchParams;
-const categoryFilter = searchParams.get('category');
+const rawCategory = searchParams.get('category');
+const activeCategorySlug = normalizeCategorySlug(rawCategory);
 
-const categories = [
-  { label: 'All Products', slug: 'All' },
-  { label: 'Skin Base Men Patches', slug: 'Skin' },
-  { label: 'Lace Hair Patches', slug: 'Lace' },
-  { label: 'Monofilament Men Patches', slug: 'Monofilament' },
-  { label: 'Tapes, Glues & Removers', slug: 'Tapes' },
-  { label: 'Full Head Wigs', slug: 'Wig' },
-  { label: 'Women Extensions & Toppers', slug: 'Women' }
+// Primary Category Navigation Hierarchy
+const categoryTabs = [
+  { label: 'All Products', slug: 'all', url: '/products' },
+  { label: 'Lace Hair Patches', slug: 'lace-hair-patches', url: '/products?category=lace-hair-patches' },
+  { label: 'Skin Base Patches', slug: 'skin-base-hair-patches', url: '/products?category=skin-base-hair-patches' },
+  { label: 'Monofilament Patches', slug: 'monofilament-hair-patches', url: '/products?category=monofilament-hair-patches' },
+  { label: 'Tapes & Adhesives', slug: 'hair-patch-tapes-glues-removers', url: '/products?category=hair-patch-tapes-glues-removers' },
+  { label: 'Women Extensions', slug: 'women-hair-extensions', url: '/products?category=women-hair-extensions' },
+  { label: 'Women Wigs & Toppers', slug: 'women-hair-wigs', url: '/products?category=women-hair-wigs' },
+  { label: 'Dummy & Stands', slug: 'dummy-stands', url: '/products?category=dummy-stands' }
 ];
 
-const filtered = categoryFilter && categoryFilter !== 'All'
-  ? allProducts.filter(p => {
-      const q = categoryFilter.toLowerCase();
-      if (q === 'skin') return p.base_type.toLowerCase() === 'skin' || p.category.toLowerCase().includes('skin');
-      if (q === 'lace') return p.base_type.toLowerCase() === 'lace' || p.category.toLowerCase().includes('lace');
-      if (q === 'monofilament') return p.base_type.toLowerCase() === 'monofilament' || p.category.toLowerCase().includes('monofilament');
-      if (q === 'tapes' || q === 'accessory') return p.category.toLowerCase().includes('tapes') || p.base_type.toLowerCase() === 'accessory' || p.category.toLowerCase().includes('accessories');
-      if (q === 'wig') return p.base_type.toLowerCase() === 'wig' || p.name.toLowerCase().includes('wig');
-      if (q === 'women') return p.category.toLowerCase().includes('women');
-      return p.category.toLowerCase().includes(q) || p.base_type.toLowerCase() === q;
-    })
-  : allProducts;
+// Determine category definition or default all
+const categoryMeta = activeCategorySlug !== 'all' && CATEGORY_DEFINITIONS[activeCategorySlug]
+  ? CATEGORY_DEFINITIONS[activeCategorySlug]
+  : {
+      slug: 'all',
+      name: 'All Products',
+      parent: 'men-hair-patches' as const,
+      parentName: 'Shamim Hair Wig Expert',
+      title: 'Complete Hair Systems & Maintenance Collection | Shamim Hair Wig Expert',
+      heading: 'Artisan Hair Systems & Accessories Catalogue',
+      shortDescription: 'Explore our full studio catalogue featuring non-surgical undetectable men’s hair patches, women’s real hair extensions, medical-grade attachment tapes, and salon styling accessories.',
+      seoDescription: 'Discover 100% human hair systems, toupees, tape adhesives, and toppers with expert customization and pan-India express delivery.',
+      expectedCount: allProducts.length,
+      availableFilters: ['color', 'size', 'density', 'base_type', 'price', 'rating'] as ('color' | 'size' | 'density' | 'base_type' | 'price' | 'rating')[]
+    };
+
+// Strict explicit product-category membership filtering
+const targetedProducts = activeCategorySlug === 'all'
+  ? allProducts
+  : allProducts.filter(p => {
+      // 1. Direct match on assigned category slug
+      if (p.category_slug === activeCategorySlug) return true;
+      // 2. Direct match in all assigned taxonomy slugs (e.g. cross-listed items like Front Lace Mirage)
+      if (p.all_category_slugs && p.all_category_slugs.includes(activeCategorySlug)) return true;
+      // 3. Department level match if user queried 'men-hair-patches', 'women-hair', or 'accessories'
+      if (p.department === activeCategorySlug) return true;
+      return false;
+    });
+
+// Determine breadcrumbs
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Products', url: '/products' }
+];
+if (categoryMeta.slug !== 'all') {
+  breadcrumbs.push({ name: categoryMeta.parentName, url: `/products?category=${categoryMeta.parent}` });
+  breadcrumbs.push({ name: categoryMeta.name, url: `/products?category=${categoryMeta.slug}` });
+}
 ---
 
-<BaseLayout title="Men's Hair Patches & Systems | Shamim Hair Wig Expert">
-  <div class="py-12 bg-ivory">
-    <div class="container mx-auto px-4 lg:px-8 space-y-8">
-      {/* Title & Filter Tabs */}
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-stone-200 pb-6">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-primary-dark">Men's Hair System Offerings</span>
-          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-1">
-            {categoryFilter && categoryFilter !== 'All'
-              ? categories.find(c => c.slug.toLowerCase() === categoryFilter.toLowerCase())?.label || categoryFilter
-              : 'Men\'s Hair Patches & Systems'}
-          </h1>
-          <p class="text-xs text-stone-500 mt-1">Showing {filtered.length} products</p>
-        </div>
-
-        {/* Categories Bar aligned directly with Skyhair structure */}
-        <div class="flex flex-wrap gap-2">
-          {categories.map((cat) => {
-            const isSelected = (!categoryFilter && cat.slug === 'All') || (categoryFilter?.toLowerCase() === cat.slug.toLowerCase());
-            const url = cat.slug === 'All' ? '/products' : `/products?category=${cat.slug}`;
-            return (
-              <a
-                href={url}
-                class={`px-4 py-2 rounded-xl text-xs font-bold transition ${
-                  isSelected
-                    ? 'bg-primary text-charcoal shadow-sm ring-1 ring-primary'
-                    : 'bg-white text-stone-600 hover:bg-stone-100 border border-stone-200'
-                }`}
-              >
-                {cat.label}
-              </a>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Products Grid */}
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {filtered.map((product) => (
-          <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between group">
-            <div class="relative overflow-hidden aspect-square bg-stone-100">
-              <img
-                src={product.images[0] || '/images/placeholder.webp'}
-                alt={product.name}
-                loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-              />
-              <span class="absolute top-3 left-3 px-2.5 py-1 bg-charcoal/80 text-white backdrop-blur text-[10px] font-semibold rounded-full uppercase tracking-wider">
-                {product.base_type}
-              </span>
-              {product.sale_price_inr && (
-                <span class="absolute top-3 right-3 px-2 py-0.5 bg-primary text-charcoal font-bold text-[10px] rounded">
-                  SALE
-                </span>
-              )}
-            </div>
-
-            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-              <div>
-                <span class="text-[11px] text-stone-500 font-medium">{product.category}</span>
-                <h3 class="font-serif font-bold text-charcoal text-base line-clamp-2 mt-0.5 group-hover:text-primary transition">
-                  <a href={`/products/${product.slug}`}>{product.name}</a>
-                </h3>
-              </div>
-
-              <div class="pt-3 border-t border-stone-100 flex items-center justify-between">
-                <div>
-                  <div class="text-sm font-bold text-charcoal">
-                    ₹{(product.sale_price_inr || product.price_inr).toLocaleString('en-IN')}
-                  </div>
-                  {product.sale_price_inr && (
-                    <div class="text-xs text-stone-400 line-through">
-                      ₹{product.price_inr.toLocaleString('en-IN')}
-                    </div>
-                  )}
-                </div>
-
-                <a
-                  href={`/products/${product.slug}`}
-                  class="px-3.5 py-2 bg-primary hover:bg-primary-hover text-charcoal font-bold text-xs rounded-lg transition"
-                >
-                  Configure
-                </a>
-              </div>
-            </div>
+<BaseLayout 
+  title={`${categoryMeta.heading} | Shamim Hair Wig Expert`}
+  description={categoryMeta.seoDescription}
+>
+  <div class="py-10 bg-ivory min-h-screen">
+    <div class="container mx-auto px-4 lg:px-8 space-y-6">
+      
+      {/* Dynamic Breadcrumbs */}
+      <nav class="text-xs text-stone-500 flex flex-wrap items-center gap-2">
+        {breadcrumbs.map((crumb, idx) => (
+          <div class="flex items-center gap-2">
+            {idx > 0 && <span class="text-stone-300">/</span>}
+            {idx === breadcrumbs.length - 1 ? (
+              <span class="text-charcoal font-bold">{crumb.name}</span>
+            ) : (
+              <a href={crumb.url} class="hover:text-primary transition">{crumb.name}</a>
+            )}
           </div>
         ))}
+      </nav>
+
+      {/* Main Taxonomy Category Bar */}
+      <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+        {categoryTabs.map((cat) => {
+          const isSelected = activeCategorySlug === cat.slug;
+          return (
+            <a
+              href={cat.url}
+              class={`px-4 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap shrink-0 ${
+                isSelected
+                  ? 'bg-charcoal text-white shadow-sm ring-1 ring-charcoal'
+                  : 'bg-white text-stone-600 hover:bg-stone-100 hover:text-charcoal border border-stone-200'
+              }`}
+            >
+              {cat.label}
+            </a>
+          );
+        })}
       </div>
+
+      {/* Interactive Two-Column Filter & Discovery Catalog */}
+      <CategoryFilterCatalog
+        client:load
+        initialProducts={targetedProducts}
+        categorySlug={categoryMeta.slug}
+        categoryName={categoryMeta.name}
+        categoryHeading={categoryMeta.heading}
+        categoryShortDesc={categoryMeta.shortDescription}
+        parentName={categoryMeta.parentName}
+        availableFilters={categoryMeta.availableFilters}
+        educationalGuide={categoryMeta.educationalGuide}
+      />
+
+      {/* Three Connected Discovery Layers Section */}
+      <div class="mt-16 pt-12 border-t border-stone-200 space-y-8">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-primary-dark">Hair System Knowledge Base</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Three Steps to Find Your Perfect Hair Solution</h2>
+          <p class="text-xs text-stone-600">Hair replacement systems are personalized investments. Compare bases, understand sizing, and consult directly before buying.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Layer 1: Shop by Category */}
+          <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm space-y-4 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-primary-dark font-serif font-bold text-lg flex items-center justify-center">
+                1
+              </div>
+              <h3 class="font-serif font-bold text-base text-charcoal">1. Shop by Base Taxonomy</h3>
+              <p class="text-xs text-stone-600 leading-relaxed">
+                Choose Swiss Lace for invisible frontlines, Poly Skin for effortless liquid glue cleanup, or Monofilament for 1+ year durability.
+              </p>
+            </div>
+            <div class="pt-2 flex flex-wrap gap-1.5 text-xs">
+              <a href="/products?category=lace-hair-patches" class="px-2.5 py-1 bg-stone-100 rounded-lg hover:bg-primary/20 transition font-medium">Lace (8)</a>
+              <a href="/products?category=skin-base-hair-patches" class="px-2.5 py-1 bg-stone-100 rounded-lg hover:bg-primary/20 transition font-medium">Skin (10)</a>
+              <a href="/products?category=monofilament-hair-patches" class="px-2.5 py-1 bg-stone-100 rounded-lg hover:bg-primary/20 transition font-medium">Mono (20)</a>
+            </div>
+          </div>
+
+          {/* Layer 2: Shop by Requirement */}
+          <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm space-y-4 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-primary-dark font-serif font-bold text-lg flex items-center justify-center">
+                2
+              </div>
+              <h3 class="font-serif font-bold text-base text-charcoal">2. Shop by Lifestyle Need</h3>
+              <p class="text-xs text-stone-600 leading-relaxed">
+                Gym-goers and swimmers need high-tack acrylic tapes. First-time users prefer breathable pre-cut Swiss lace frontals for simple self-installation.
+              </p>
+            </div>
+            <div class="pt-2">
+              <a href="/patch-finder" class="inline-flex items-center gap-1.5 text-xs font-bold text-primary-dark hover:underline">
+                Take the 60-Second Patch Finder Quiz →
+              </a>
+            </div>
+          </div>
+
+          {/* Layer 3: Learn Before Buying */}
+          <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm space-y-4 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-primary-dark font-serif font-bold text-lg flex items-center justify-center">
+                3
+              </div>
+              <h3 class="font-serif font-bold text-base text-charcoal">3. Learn Before Buying</h3>
+              <p class="text-xs text-stone-600 leading-relaxed">
+                Read our in-depth guides comparing hair patches vs transplants, base types, glue removal techniques, and color matching methods.
+              </p>
+            </div>
+            <div class="pt-2">
+              <a href="/blog" class="inline-flex items-center gap-1.5 text-xs font-bold text-primary-dark hover:underline">
+                Explore Care Guides & Expert Articles →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 </BaseLayout>

@@ -6,7 +6,11 @@ export interface Product {
   slug: string;
   name: string;
   category: string;
+  category_slug?: string;
+  all_category_slugs?: string[];
+  department?: 'men-hair-patches' | 'women-hair' | 'accessories';
   base_type: 'Lace' | 'Skin' | 'Monofilament' | 'Wig' | 'Accessory';
+  base_construction?: string;
   price_inr: number;
   sale_price_inr: number | null;
   short_description: string;
@@ -15,12 +19,20 @@ export interface Product {
   images_json: string;
   in_stock: number;
   is_featured: number;
+  average_rating?: number;
+  review_count?: number;
   created_at?: string;
 }
 
 export interface ParsedProduct extends Omit<Product, 'attributes_json' | 'images_json'> {
   attributes: Record<string, string[]>;
   images: string[];
+  category_slug: string;
+  all_category_slugs: string[];
+  department: 'men-hair-patches' | 'women-hair' | 'accessories';
+  base_construction: string;
+  average_rating: number;
+  review_count: number;
 }
 
 export interface Review {
@@ -56,6 +68,12 @@ export function parseProduct(p: Product): ParsedProduct {
   }
   return {
     ...p,
+    category_slug: p.category_slug || 'men-hair-patches',
+    all_category_slugs: p.all_category_slugs || [p.category_slug || 'men-hair-patches'],
+    department: p.department || 'men-hair-patches',
+    base_construction: p.base_construction || (p.base_type === 'Lace' ? 'French Lace' : p.base_type),
+    average_rating: p.average_rating || 0,
+    review_count: p.review_count || 0,
     attributes,
     images
   };
@@ -68,49 +86,154 @@ const staticProducts: ParsedProduct[] = (catalogData as any[]).map((p, idx) => {
   const p_id = p.id;
   const name = p.name || '';
   const slug = p.slug || `product-${p_id}`;
-  const cats = (p.categories || []).map((c: any) => c.name);
-  const category = cats[0] || 'Hair Systems';
   
-  const allText = `${name} ${cats.join(' ')} ${p.description || ''} ${p.short_description || ''}`.toLowerCase();
+  // Extract categories directly from WooCommerce source of truth
+  const rawCats = p.categories || [];
+  const catSlugs: string[] = rawCats.map((c: any) => c.slug);
+  const catNames: string[] = rawCats.map((c: any) => c.name);
+  const gtm = p.extensions?.gtm4wp?.item || {};
+  const cat2 = gtm.item_category2 || '';
+  const pname = name.toLowerCase();
+
+  let category_slug = '';
+  let category = '';
+  let department: ParsedProduct['department'] = 'men-hair-patches';
   let base_type: Product['base_type'] = 'Lace';
-  if (allText.includes('monofilament') || allText.includes('mono')) base_type = 'Monofilament';
-  else if (allText.includes('skin') || allText.includes('pu') || allText.includes('poly')) base_type = 'Skin';
-  else if (allText.includes('lace')) base_type = 'Lace';
-  else if (['wig', 'extension', 'topper', 'dummy'].some(k => allText.includes(k))) base_type = 'Wig';
-  else if (['tape', 'glue', 'remover', 'stand', 'clip', 'walker', 'c-22'].some(k => allText.includes(k))) base_type = 'Accessory';
+
+  if (pname.includes('dummy') || cat2 === 'Hair Dummy & Stands') {
+    category_slug = 'dummy-stands';
+    category = 'Dummy & Stands';
+    department = 'accessories';
+    base_type = 'Accessory';
+  } else if (catSlugs.includes('lace-hair-patches') || cat2 === 'Lace Hair Patches for Men') {
+    category_slug = 'lace-hair-patches';
+    category = 'Lace Hair Patches for Men';
+    department = 'men-hair-patches';
+    base_type = 'Lace';
+  } else if (catSlugs.includes('skin-base-hair-patches') || cat2 === 'Skin Base Men Hair Patches') {
+    category_slug = 'skin-base-hair-patches';
+    category = 'Skin Base Men Hair Patches';
+    department = 'men-hair-patches';
+    base_type = 'Skin';
+  } else if (catSlugs.includes('monofilament-hair-patches') || cat2 === 'Monofilament Men Hair Patches') {
+    category_slug = 'monofilament-hair-patches';
+    category = 'Monofilament Men Hair Patches';
+    department = 'men-hair-patches';
+    base_type = 'Monofilament';
+  } else if (catSlugs.includes('hair-patch-tapes-glues-removers') || cat2 === 'Hair Patch Tapes, Glues & Removers') {
+    category_slug = 'hair-patch-tapes-glues-removers';
+    category = 'Hair Patch Tapes, Glues & Removers';
+    department = 'accessories';
+    base_type = 'Accessory';
+  } else if (catSlugs.includes('women-hair-wigs') || cat2 === 'Women Hair Wigs') {
+    category_slug = 'women-hair-wigs';
+    category = 'Women Hair Wigs';
+    department = 'women-hair';
+    base_type = 'Wig';
+  } else if (catSlugs.includes('women-hair-toppers') || cat2 === 'Women Hair Toppers') {
+    category_slug = 'women-hair-toppers';
+    category = 'Women Hair Toppers';
+    department = 'women-hair';
+    base_type = 'Wig';
+  } else if (catSlugs.includes('women-hair-extensions') || cat2 === 'Women Real Hair Extensions') {
+    category_slug = 'women-hair-extensions';
+    category = 'Women Real Hair Extensions';
+    department = 'women-hair';
+    base_type = 'Wig';
+  } else if (catSlugs.includes('hair-beauty-accessories') || cat2 === 'Hair & Beauty Accessories') {
+    category_slug = 'hair-beauty-accessories';
+    category = 'Hair & Beauty Accessories';
+    department = 'accessories';
+    base_type = 'Accessory';
+  } else {
+    category_slug = catSlugs[0] || 'accessories';
+    category = catNames[0] || 'Accessories';
+    department = 'accessories';
+    base_type = 'Accessory';
+  }
+
+  // Populate all applicable taxonomy slugs for cross-querying (e.g. 4053 Front Lace Mirage has both lace and skin)
+  const all_category_slugs: string[] = Array.from(new Set([
+    ...catSlugs,
+    category_slug,
+    department
+  ]));
+
+  // Base construction for faceted filter
+  let base_construction = base_type as string;
+  if (base_type === 'Lace') {
+    if (pname.includes('swiss')) base_construction = 'Swiss Lace';
+    else if (pname.includes('french')) base_construction = 'French Lace';
+    else if (pname.includes('silk')) base_construction = 'Silk Top / Lace';
+    else if (pname.includes('frontal')) base_construction = 'Lace Frontal';
+    else base_construction = 'Hybrid Lace';
+  } else if (base_type === 'Skin') {
+    if (pname.includes('0.03')) base_construction = 'Ultra-Thin Skin (0.03mm)';
+    else if (pname.includes('0.08')) base_construction = 'Standard PU (0.08mm)';
+    else base_construction = 'Poly Skin';
+  } else if (base_type === 'Monofilament') {
+    if (pname.includes('silk')) base_construction = 'Silk Top / Mono';
+    else base_construction = 'Fine Mono Mesh';
+  }
 
   const prices = p.prices || {};
   const price_inr = parseInt(prices.regular_price || prices.price || '4999', 10);
-  const sale_price_inr = prices.sale_price ? parseInt(prices.sale_price, 10) : null;
+  const sale_price_inr = (prices.sale_price && parseInt(prices.sale_price, 10) < price_inr) 
+    ? parseInt(prices.sale_price, 10) 
+    : null;
 
+  // Extract clean attributes
   const attrDict: Record<string, string[]> = {};
   for (const a of (p.attributes || [])) {
-    const aname = a.name ? a.name.trim() : '';
-    const terms = (a.terms || []).map((t: any) => t.name);
-    if (aname && terms.length) attrDict[aname] = terms;
+    const rawName = a.name ? a.name.trim() : '';
+    // Normalize attribute key (Size, Color, Density)
+    let aname = rawName;
+    if (rawName.toLowerCase() === 'size') aname = 'Size';
+    else if (rawName.toLowerCase() === 'color') aname = 'Color';
+    else if (rawName.toLowerCase() === 'density') aname = 'Density';
+    else if (rawName.toLowerCase().includes('length')) aname = 'Length';
+
+    const terms = (a.terms || []).map((t: any) => {
+      let tname = t.name ? t.name.trim() : '';
+      return tname.replace(/&amp;/g, '&');
+    }).filter(Boolean);
+
+    if (aname && terms.length) {
+      attrDict[aname] = terms;
+    }
   }
-  if (['Lace', 'Skin', 'Monofilament'].includes(base_type)) {
-    if (!attrDict['Size']) attrDict['Size'] = ['8x6', '9x6', '9x7', '10x8'];
-    if (!attrDict['Color']) attrDict['Color'] = ['Natural Black (#1B)', 'Dark Brown (#2)'];
+
+  // Provide accurate defaults ONLY for Men's Hair Patches that were missing variation taxonomy definitions
+  if (department === 'men-hair-patches') {
+    if (!attrDict['Size']) attrDict['Size'] = ['8x6', '9x6', '10x8'];
+    if (!attrDict['Color']) attrDict['Color'] = ['Black', 'Dark Brown'];
     if (!attrDict['Density']) attrDict['Density'] = ['Medium (120%)', 'Medium-Light (110%)', 'Heavy (130%)'];
   }
 
   const images = (p.images || []).map((img: any) => img.src).filter(Boolean);
+  const average_rating = p.average_rating ? parseFloat(p.average_rating) : 0;
+  const review_count = p.review_count ? parseInt(p.review_count, 10) : 0;
 
   return {
     id: p_id,
     slug,
     name,
     category,
+    category_slug,
+    all_category_slugs,
+    department,
     base_type,
+    base_construction,
     price_inr,
-    sale_price_inr: (sale_price_inr && sale_price_inr < price_inr) ? sale_price_inr : null,
+    sale_price_inr,
     short_description: p.short_description ? p.short_description.replace(/<[^>]+>/g, '').trim() : '',
     description_html: p.description || '',
     attributes: attrDict,
     images,
     in_stock: 1,
-    is_featured: idx < 12 ? 1 : 0
+    is_featured: idx < 12 ? 1 : 0,
+    average_rating,
+    review_count
   };
 });
 
