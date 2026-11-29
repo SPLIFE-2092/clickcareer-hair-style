@@ -1,0 +1,260 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getFeaturedProducts, getReviews } from '../lib/db';
+
+export const prerender = false;
+
+const runtimeEnv = (Astro.locals as any).runtime?.env || {};
+const featured = await getFeaturedProducts(runtimeEnv.DB);
+const reviews = await getReviews(runtimeEnv.DB);
+---
+
+<BaseLayout>
+  <!-- Hero Section -->
+  <section class="relative bg-charcoal text-ivory py-20 lg:py-28 overflow-hidden border-b-2 border-primary">
+    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#D4A04E_1px,transparent_1px)] [background-size:16px_16px]"></div>
+    
+    <div class="container mx-auto px-4 lg:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-primary/20 border border-primary/30 text-primary text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+          <span>Artisan Scalp Systems & 100% Remy Human Hair</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
+          Restore Your Confidence with <span class="text-primary italic">Undetectable</span> Hair.
+        </h1>
+
+        <p class="text-base sm:text-lg text-stone-300 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+          Crafted by master craftsman Shamim. Real invisible hairline blending, sweatproof French lace, and featherlight breathable comfort for Indian weather.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+          <a
+            href="/patch-finder"
+            class="px-7 py-3.5 bg-primary hover:bg-primary-hover text-charcoal font-bold rounded-xl shadow-lg hover:shadow-xl transition flex items-center justify-center space-x-2 text-sm"
+          >
+            <span>Take 60s Patch Finder</span>
+            <span>→</span>
+          </a>
+          <a
+            href="/try-on"
+            class="px-7 py-3.5 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl border border-white/20 transition flex items-center justify-center space-x-2 text-sm backdrop-blur-sm"
+          >
+            <span>Virtual Camera Try-On</span>
+          </a>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="grid grid-cols-3 gap-4 pt-8 border-t border-stone-800 text-center">
+          <div>
+            <div class="font-serif text-2xl font-bold text-primary">100%</div>
+            <div class="text-[11px] text-stone-400 uppercase tracking-wider mt-0.5">Virgin Human Hair</div>
+          </div>
+          <div>
+            <div class="font-serif text-2xl font-bold text-primary">0.04mm</div>
+            <div class="text-[11px] text-stone-400 uppercase tracking-wider mt-0.5">Invisible Scalp Mesh</div>
+          </div>
+          <div>
+            <div class="font-serif text-2xl font-bold text-primary">₹0</div>
+            <div class="text-[11px] text-stone-400 uppercase tracking-wider mt-0.5">All India Shipping</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual Card -->
+      <div class="lg:col-span-5 relative">
+        <div class="relative mx-auto max-w-md bg-stone-900 rounded-3xl p-3 border border-primary/30 shadow-2xl overflow-hidden">
+          <img
+            src="https://www.skyhairindia.com/wp-content/uploads/2026/04/1.png"
+            alt="Shamim Hair Wig Luxury Hair System"
+            class="w-full h-96 object-cover rounded-2xl"
+          />
+          <div class="p-4 bg-charcoal/90 backdrop-blur rounded-xl mt-3 flex items-center justify-between border border-stone-800">
+            <div>
+              <div class="text-xs text-primary font-bold uppercase tracking-wider">Top Rated System</div>
+              <div class="font-serif text-base font-bold text-white mt-0.5">French Lace Natural Hairline</div>
+            </div>
+            <a
+              href="/products/french-lace-hair-patch-for-men"
+              class="px-4 py-2 bg-primary hover:bg-primary-hover text-charcoal font-bold text-xs rounded-lg transition"
+            >
+              Order Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Base Types Categories Section -->
+  <section class="py-16 bg-white border-b border-stone-200">
+    <div class="container mx-auto px-4 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+        <span class="text-xs font-bold uppercase tracking-widest text-primary">Bespoke Engineering</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Choose by Scalp Base Construction</h2>
+        <p class="text-sm text-stone-600">Every head is unique. Select the base type that matches your lifestyle, sweat levels, and durability needs.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Lace -->
+        <a href="/products?category=Lace" class="group p-6 rounded-2xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-lg transition">
+          <div class="w-12 h-12 rounded-xl bg-primary/20 text-charcoal flex items-center justify-center font-serif text-xl font-bold mb-4 group-hover:bg-primary transition">
+            L
+          </div>
+          <h3 class="font-serif text-lg font-bold text-charcoal group-hover:text-primary transition">French Lace Base</h3>
+          <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+            Featherlight & ultra-breathable. Maximum airflow for hot gym sessions and humid Indian summers. Bleached invisible knots.
+          </p>
+          <div class="mt-4 text-xs font-bold text-primary flex items-center space-x-1">
+            <span>Explore Lace Patches</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <!-- Skin -->
+        <a href="/products?category=Skin" class="group p-6 rounded-2xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-lg transition">
+          <div class="w-12 h-12 rounded-xl bg-primary/20 text-charcoal flex items-center justify-center font-serif text-xl font-bold mb-4 group-hover:bg-primary transition">
+            S
+          </div>
+          <h3 class="font-serif text-lg font-bold text-charcoal group-hover:text-primary transition">Miracle PU Skin</h3>
+          <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+            0.04mm translucent thin skin that suctions to your scalp. Looks like hair grows directly from your skin. Effortless tape cleanup.
+          </p>
+          <div class="mt-4 text-xs font-bold text-primary flex items-center space-x-1">
+            <span>Explore Skin Toupees</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <!-- Monofilament -->
+        <a href="/products?category=Monofilament" class="group p-6 rounded-2xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-lg transition">
+          <div class="w-12 h-12 rounded-xl bg-primary/20 text-charcoal flex items-center justify-center font-serif text-xl font-bold mb-4 group-hover:bg-primary transition">
+            M
+          </div>
+          <h3 class="font-serif text-lg font-bold text-charcoal group-hover:text-primary transition">Monofilament Mesh</h3>
+          <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+            The longest-lasting workhorse system. Withstands rough styling, bike helmets, and daily wear for 10–14 months.
+          </p>
+          <div class="mt-4 text-xs font-bold text-primary flex items-center space-x-1">
+            <span>Explore Mono Patches</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <!-- Accessories -->
+        <a href="/products?category=Accessory" class="group p-6 rounded-2xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-lg transition">
+          <div class="w-12 h-12 rounded-xl bg-primary/20 text-charcoal flex items-center justify-center font-serif text-xl font-bold mb-4 group-hover:bg-primary transition">
+            A
+          </div>
+          <h3 class="font-serif text-lg font-bold text-charcoal group-hover:text-primary transition">Maintenance Kits</h3>
+          <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+            Genuine Walker Ultra Hold Tapes, C-22 Solvents, Ghost Bond glues, and stands for 100% independent DIY maintenance at home.
+          </p>
+          <div class="mt-4 text-xs font-bold text-primary flex items-center space-x-1">
+            <span>Explore Accessories</span>
+            <span>→</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products Grid -->
+  <section class="py-16 bg-ivory">
+    <div class="container mx-auto px-4 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-primary">Curated Catalog</span>
+          <h2 class="font-serif text-3xl font-bold text-charcoal mt-1">Featured Hair Systems</h2>
+        </div>
+        <a href="/products" class="mt-3 sm:mt-0 text-xs font-bold text-primary hover:underline flex items-center space-x-1">
+          <span>View All 108 Products</span>
+          <span>→</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {featured.slice(0, 8).map((product) => (
+          <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between group">
+            <div class="relative overflow-hidden aspect-square bg-stone-100">
+              <img
+                src={product.images[0] || '/images/placeholder.webp'}
+                alt={product.name}
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-charcoal/80 text-white backdrop-blur text-[10px] font-semibold rounded-full uppercase tracking-wider">
+                {product.base_type}
+              </span>
+              {product.sale_price_inr && (
+                <span class="absolute top-3 right-3 px-2 py-0.5 bg-primary text-charcoal font-bold text-[10px] rounded">
+                  SALE
+                </span>
+              )}
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <span class="text-[11px] text-stone-500 font-medium">{product.category}</span>
+                <h3 class="font-serif font-bold text-charcoal text-base line-clamp-2 mt-0.5 group-hover:text-primary transition">
+                  <a href={`/products/${product.slug}`}>{product.name}</a>
+                </h3>
+              </div>
+
+              <div class="pt-3 border-t border-stone-100 flex items-center justify-between">
+                <div>
+                  <div class="text-sm font-bold text-charcoal">
+                    ₹{(product.sale_price_inr || product.price_inr).toLocaleString('en-IN')}
+                  </div>
+                  {product.sale_price_inr && (
+                    <div class="text-xs text-stone-400 line-through">
+                      ₹{product.price_inr.toLocaleString('en-IN')}
+                    </div>
+                  )}
+                </div>
+
+                <a
+                  href={`/products/${product.slug}`}
+                  class="px-3.5 py-2 bg-primary hover:bg-primary-hover text-charcoal font-bold text-xs rounded-lg transition"
+                >
+                  Configure
+                </a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Genuine Customer Reviews -->
+  <section class="py-16 bg-white border-t border-stone-200">
+    <div class="container mx-auto px-4 lg:px-8">
+      <div class="text-center max-w-xl mx-auto mb-12 space-y-2">
+        <span class="text-xs font-bold uppercase tracking-widest text-primary">Audited Genuine Feedback</span>
+        <h2 class="font-serif text-3xl font-bold text-charcoal">Verified Customer Reviews</h2>
+        <p class="text-xs text-stone-500">Real clients who transformed their look with Shamim Hair Wig Expert.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {reviews.slice(0, 4).map((r) => (
+          <div class="p-6 bg-ivory rounded-2xl border border-stone-200 flex flex-col justify-between space-y-4 shadow-sm">
+            <div class="space-y-3">
+              <div class="flex text-primary">
+                {'★'.repeat(r.rating)}
+              </div>
+              <p class="text-xs text-stone-700 leading-relaxed italic">
+                "{r.comment}"
+              </p>
+            </div>
+            <div class="pt-3 border-t border-stone-200 flex items-center justify-between text-xs">
+              <span class="font-bold text-charcoal">{r.author_name}</span>
+              <span class="text-[10px] text-emerald-700 font-semibold">✓ Verified Buyer</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

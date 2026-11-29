@@ -1,0 +1,24 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+@layer base {
+  body {
+    background-color: #FAF8F5;
+    color: #2F2F2F;
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #D4A04E 0%, #B88636 100%);
+}
+
+.gold-border {
+  border-color: #D4A04E;
+}

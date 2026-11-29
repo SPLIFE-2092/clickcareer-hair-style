@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PatchFinder from '../components/PatchFinder';
+
+export const prerender = false;
+---
+
+<BaseLayout
+  title="60-Second Hair Patch & Base Finder | Shamim Hair Wig Expert"
+  description="Take our 60-second hair system quiz to determine the exact base type (Lace, Skin, Monofilament), size, and monthly DIY maintenance cost tailored to your hair loss pattern."
+>
+  <div class="py-12 bg-ivory">
+    <div class="container mx-auto px-4 lg:px-8 space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-primary">Intelligent Recommendation</span>
+        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">60-Second Hair Patch & Base Finder</h1>
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+          Answer 4 simple questions about your scalp, lifestyle, and preferences to receive your custom base recommendation and monthly maintenance calculation.
+        </p>
+      </div>
+
+      <!-- React Island Patch Finder -->
+      <PatchFinder client:load />
+    </div>
+  </div>
+</BaseLayout>

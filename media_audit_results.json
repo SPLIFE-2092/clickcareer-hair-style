@@ -1,0 +1,3340 @@
+{
+  "http_200": 531,
+  "errors": [],
+  "formats": {
+    "PNG": 185,
+    "JPEG": 346
+  },
+  "dimensions": [
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1320,
+      1320
+    ],
+    [
+      1320,
+      1320
+    ],
+    [
+      1320,
+      1320
+    ],
+    [
+      1320,
+      1320
+    ],
+    [
+      1320,
+      1320
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1440,
+      2560
+    ],
+    [
+      1440,
+      2560
+    ],
+    [
+      1440,
+      2560
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      1000,
+      1000
+    ],
+    [
+      1000,
+      1000
+    ],
+    [
+      1000,
+      1000
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      1170,
+      1251
+    ],
+    [
+      1500,
+      1199
+    ],
+    [
+      1170,
+      1319
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1170,
+      1303
+    ],
+    [
+      1170,
+      1381
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1170,
+      1312
+    ],
+    [
+      1170,
+      1178
+    ],
+    [
+      1170,
+      1178
+    ],
+    [
+      1080,
+      1080
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      667,
+      1000
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1080,
+      1080
+    ],
+    [
+      2000,
+      1600
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      1125,
+      1500
+    ],
+    [
+      1125,
+      1500
+    ],
+    [
+      1125,
+      1500
+    ],
+    [
+      1125,
+      1500
+    ],
+    [
+      1024,
+      1365
+    ],
+    [
+      1024,
+      1536
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1536
+    ],
+    [
+      1024,
+      1536
+    ],
+    [
+      1024,
+      1536
+    ],
+    [
+      1024,
+      1536
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      500,
+      500
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      940,
+      788
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      2001,
+      1599
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1599,
+      1599
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1170,
+      987
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      2000,
+      1600
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1440,
+      2560
+    ],
+    [
+      1440,
+      2560
+    ],
+    [
+      1440,
+      2560
+    ],
+    [
+      1440,
+      2560
+    ],
+    [
+      1440,
+      2560
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1125,
+      1500
+    ],
+    [
+      1536,
+      1024
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1536,
+      1024
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1223,
+      1286
+    ],
+    [
+      1223,
+      1286
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1223,
+      1286
+    ],
+    [
+      1223,
+      1286
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1227,
+      1282
+    ],
+    [
+      1227,
+      1282
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1312,
+      1199
+    ],
+    [
+      1227,
+      1282
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1227,
+      1282
+    ],
+    [
+      1402,
+      1122
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1536,
+      1024
+    ],
+    [
+      1024,
+      1536
+    ],
+    [
+      1360,
+      1157
+    ],
+    [
+      1402,
+      1122
+    ],
+    [
+      1125,
+      1500
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1536,
+      1024
+    ],
+    [
+      1402,
+      1122
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1170,
+      1560
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1440,
+      2560
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1024,
+      1536
+    ],
+    [
+      1024,
+      1536
+    ],
+    [
+      1440,
+      2560
+    ],
+    [
+      1440,
+      2560
+    ],
+    [
+      1440,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2530
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1222,
+      1287
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1000,
+      1000
+    ],
+    [
+      2560,
+      1920
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1000,
+      1000
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1440,
+      2560
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1024,
+      1536
+    ],
+    [
+      1536,
+      1024
+    ],
+    [
+      2000,
+      1600
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      2000,
+      1600
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      600,
+      576
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      1920
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      904,
+      1000
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      2169,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1170,
+      1179
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1000,
+      1000
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1500,
+      1476
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1170,
+      1177
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1200,
+      1200
+    ],
+    [
+      2000,
+      2000
+    ],
+    [
+      1500,
+      993
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1170,
+      1317
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      1500,
+      993
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1086,
+      1448
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1199,
+      1312
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1080
+    ],
+    [
+      800,
+      1080
+    ],
+    [
+      800,
+      1080
+    ],
+    [
+      800,
+      1080
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1170,
+      1536
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      1440,
+      2560
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1402,
+      1122
+    ],
+    [
+      1536,
+      1024
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      1440,
+      2560
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1170,
+      1560
+    ],
+    [
+      1402,
+      1122
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1402,
+      1122
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1402,
+      1122
+    ],
+    [
+      1536,
+      1024
+    ],
+    [
+      800,
+      1080
+    ],
+    [
+      800,
+      1080
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1402,
+      1122
+    ],
+    [
+      1536,
+      1024
+    ],
+    [
+      1082,
+      1453
+    ],
+    [
+      1440,
+      2560
+    ],
+    [
+      1149,
+      1369
+    ],
+    [
+      1536,
+      1024
+    ],
+    [
+      1170,
+      1566
+    ],
+    [
+      1402,
+      1122
+    ],
+    [
+      1086,
+      1448
+    ],
+    [
+      1440,
+      2560
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1326,
+      1187
+    ],
+    [
+      1536,
+      1024
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1145,
+      1374
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1223,
+      1286
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1402,
+      1122
+    ],
+    [
+      1536,
+      1024
+    ],
+    [
+      1536,
+      1024
+    ],
+    [
+      1440,
+      2560
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1332,
+      1181
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1402,
+      1122
+    ],
+    [
+      800,
+      1080
+    ],
+    [
+      1440,
+      2560
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      1170,
+      1249
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1200,
+      1200
+    ],
+    [
+      1200,
+      1200
+    ],
+    [
+      1200,
+      1200
+    ],
+    [
+      1286,
+      1223
+    ],
+    [
+      1286,
+      1223
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1170,
+      1308
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1170,
+      834
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      1170,
+      1173
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1281,
+      1161
+    ],
+    [
+      2052,
+      1812
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1170,
+      1536
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      2560,
+      2560
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1170,
+      1182
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      1170,
+      1455
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1170,
+      1536
+    ],
+    [
+      1170,
+      1536
+    ],
+    [
+      1170,
+      1536
+    ],
+    [
+      1170,
+      1074
+    ],
+    [
+      1170,
+      1170
+    ],
+    [
+      1170,
+      1536
+    ],
+    [
+      1440,
+      2560
+    ],
+    [
+      1440,
+      2560
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      800,
+      1050
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1920,
+      2560
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      1920,
+      2560
+    ]
+  ],
+  "under_600px": [
+    {
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2024/06/09E3316D-FE88-4614-B90F-9D6E0230A152-1.jpg",
+      "width": 500,
+      "height": 500,
+      "product": "Golden Hair Mono Hair Patch (Premium Monofilament Series)"
+    },
+    {
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/04/blob-9.jpg",
+      "width": 600,
+      "height": 576,
+      "product": "I Tip 100% Human Hair Extensions"
+    }
+  ],
+  "tryon_candidates": [
+    {
+      "product_name": "Blonde Human Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2026/04/1.png",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG"
+    },
+    {
+      "product_name": "Blonde Human Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2026/04/2.png",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG"
+    },
+    {
+      "product_name": "Blonde Human Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2026/04/3.png",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG"
+    },
+    {
+      "product_name": "Blonde Human Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2026/04/4.png",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG"
+    },
+    {
+      "product_name": "Blonde Human Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2026/04/5.png",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG"
+    },
+    {
+      "product_name": "Blonde Human Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2026/04/6.png",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG"
+    },
+    {
+      "product_name": "Lace Frontal Hair Piece for Natural Front Hairline/ Receding Hairline",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2026/01/1.png",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG"
+    },
+    {
+      "product_name": "Lace Frontal Hair Piece for Natural Front Hairline/ Receding Hairline",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2026/01/2.png",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG"
+    },
+    {
+      "product_name": "Lace Frontal Hair Piece for Natural Front Hairline/ Receding Hairline",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2026/01/3.png",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG"
+    },
+    {
+      "product_name": "Lace Frontal Hair Piece for Natural Front Hairline/ Receding Hairline",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2026/01/4.png",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG"
+    },
+    {
+      "product_name": "Lace Frontal Hair Piece for Natural Front Hairline/ Receding Hairline",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2026/01/5.png",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG"
+    },
+    {
+      "product_name": "Lace Frontal Hair Piece for Natural Front Hairline/ Receding Hairline",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2026/01/6.png",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG"
+    },
+    {
+      "product_name": "Full Head Human Hair Wig \u2013 Complete Baldness Solution",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2025/08/1FE4C037-9F89-43F3-95A4-F6BFF1FF778B.jpeg",
+      "width": 1320,
+      "height": 1320,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Human Hair Wig \u2013 Complete Baldness Solution",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2025/08/13BD1DB2-0B03-4D37-BFE6-9F7EBD78E617.jpeg",
+      "width": 1320,
+      "height": 1320,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Human Hair Wig \u2013 Complete Baldness Solution",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2025/08/65F9FEA6-94AE-428A-9096-3C81A8D03386.jpeg",
+      "width": 1320,
+      "height": 1320,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Human Hair Wig \u2013 Complete Baldness Solution",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2025/08/3515D152-5918-4B81-A774-2E5D8DB30FC6.jpeg",
+      "width": 1320,
+      "height": 1320,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Human Hair Wig \u2013 Complete Baldness Solution",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2025/08/E5675DDF-3141-4906-BE66-DB1DEE6A188E.jpeg",
+      "width": 1320,
+      "height": 1320,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Walker Scalp Protector for Hair Patch Users, 60 Ml",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2025/03/IMG_0564-scaled.jpg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Walker Scalp Protector for Hair Patch Users, 60 Ml",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2025/03/IMG_0566-scaled.jpg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Walker Scalp Protector for Hair Patch Users, 60 Ml",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2025/03/IMG_0567-scaled.jpg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Salt and Pepper 0.03 mm Paper Thin Poly or Skin Base Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2024/07/71jUZuEcF8L._SL1500_.jpg",
+      "width": 1500,
+      "height": 1500,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Salt and Pepper 0.03 mm Paper Thin Poly or Skin Base Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2024/07/61wj44JkesL._SL1000_.jpg",
+      "width": 1000,
+      "height": 1000,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Salt and Pepper 0.03 mm Paper Thin Poly or Skin Base Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2024/07/61HGMKYEXSL._SL1000_.jpg",
+      "width": 1000,
+      "height": 1000,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Salt and Pepper 0.03 mm Paper Thin Poly or Skin Base Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2024/07/61avrCCFUuL._SL1000_.jpg",
+      "width": 1000,
+      "height": 1000,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Salt and Pepper 0.03 mm Paper Thin Poly or Skin Base Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2024/07/81OkLT3pIKL._SL1500_.jpg",
+      "width": 1500,
+      "height": 1500,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Salt and Pepper 0.03 mm Paper Thin Poly or Skin Base Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2024/07/81jBKaD2p4L._SL1500_.jpg",
+      "width": 1500,
+      "height": 1500,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Salt and Pepper 0.03 mm Paper Thin Poly or Skin Base Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2024/06/unnamed-5.jpg",
+      "width": 1170,
+      "height": 1251,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Salt and Pepper 0.03 mm Paper Thin Poly or Skin Base Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/71m27cPAl6L._SL1500_.jpg",
+      "width": 1500,
+      "height": 1199,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Golden Hair Mono Hair Patch (Premium Monofilament Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2024/05/09E3316D-FE88-4614-B90F-9D6E0230A152-scaled.jpeg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Golden Hair Mono Hair Patch (Premium Monofilament Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/EB41B8AF-D19E-4A5A-97EB-705041A0664C.jpeg",
+      "width": 1170,
+      "height": 1170,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Golden Hair Mono Hair Patch (Premium Monofilament Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2024/05/3-scaled.jpg",
+      "width": 1920,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Golden Hair Mono Hair Patch (Premium Monofilament Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/FBB4B151-3DFA-4913-B268-0E63C8CE0C9B-scaled.jpeg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Golden Hair Mono Hair Patch (Premium Monofilament Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/1D99251A-E49F-4B0B-A977-F7877F871421-scaled.jpeg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Golden Hair Mono Hair Patch (Premium Monofilament Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/09/Infographic-image2.jpg",
+      "width": 1254,
+      "height": 1254,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Golden Hair Mono Hair Patch (Premium Monofilament Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2022/09/D0F48B5D-E48E-4478-885F-EA88A2A0A15F.jpeg",
+      "width": 2001,
+      "height": 1599,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "2 Layer Silk Top Blake Hair Patch (Skin Friendly Base Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2024/05/unnamed-2-scaled.jpg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "2 Layer Silk Top Blake Hair Patch (Skin Friendly Base Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2024/05/unnamed-1-scaled.jpg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "2 Layer Silk Top Blake Hair Patch (Skin Friendly Base Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2024/05/unnamed-scaled.jpg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "2 Layer Silk Top Blake Hair Patch (Skin Friendly Base Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/09/image00002-scaled.jpeg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "2 Layer Silk Top Blake Hair Patch (Skin Friendly Base Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2022/09/75FDC98A-76B0-49DC-9C67-9DF2BDBE0209.jpeg",
+      "width": 1599,
+      "height": 1599,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "2 Layer Silk Top B.M.W Hair Patch (Skin Friendly Base Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/10/unnamed-1-scaled.jpg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "2 Layer Silk Top B.M.W Hair Patch (Skin Friendly Base Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/10/B.M.W.jpeg",
+      "width": 1170,
+      "height": 1170,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "2 Layer Silk Top B.M.W Hair Patch (Skin Friendly Base Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/10/unnamed-scaled.jpg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "2 Layer Silk Top B.M.W Hair Patch (Skin Friendly Base Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/10/unnamed-2-scaled.jpg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "2 Layer Silk Top Natural Frontline Lace Hair Patch (Skin Friendly Base Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/09/unnamed-1-4-scaled.jpg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "2 Layer Silk Top Natural Frontline Lace Hair Patch (Skin Friendly Base Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/08D46F2D-65F7-4DB7-8186-EC4A1A8649A5.jpeg",
+      "width": 1170,
+      "height": 1170,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "2 Layer Silk Top Natural Frontline Lace Hair Patch (Skin Friendly Base Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/09/unnamed-6-scaled.jpg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "2 Layer Silk Top Natural Frontline Lace Hair Patch (Skin Friendly Base Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/09/unnamed-2-1-scaled.jpg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "2 Layer Silk Top Natural Frontline Lace Hair Patch (Skin Friendly Base Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/09/Main-5.jpg",
+      "width": 1500,
+      "height": 1500,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "2 Layer Silk Top Black Rose Hair Patch (Skin Friendly Base Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/09/unnamed-1-1-scaled.jpg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "2 Layer Silk Top Black Rose Hair Patch (Skin Friendly Base Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/09/Black-Rose.jpeg",
+      "width": 1170,
+      "height": 1170,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "2 Layer Silk Top Black Rose Hair Patch (Skin Friendly Base Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/09/unnamed-3-1-scaled.jpg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "2 Layer Silk Top Black Rose Hair Patch (Skin Friendly Base Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/09/unnamed-3-scaled.jpg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Black Rose Hair Patch for Men (Premium Monofilament Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/09/unnamed-scaled.jpg",
+      "width": 2560,
+      "height": 2530,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Black Rose Hair Patch for Men (Premium Monofilament Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/09/unnamed-2-scaled.jpg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Black Rose Hair Patch for Men (Premium Monofilament Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/09/unnamed-1-scaled.jpg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Black Rose Hair Patch for Men (Premium Monofilament Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/61fwbepsMML._SL1500_.jpg",
+      "width": 1500,
+      "height": 1500,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Frontal Hair Piece for Natural Front Hairline/ Receding Hairline",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/06/Main-1.jpg",
+      "width": 1000,
+      "height": 1000,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Frontal Hair Piece for Natural Front Hairline/ Receding Hairline",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/06/88131545-BF9C-475A-B78F-25F48BE87D6B-scaled.jpeg",
+      "width": 2560,
+      "height": 1920,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Frontal Hair Piece for Natural Front Hairline/ Receding Hairline",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/06/0A187CFD-749D-40EA-8AC9-509580827D19.jpeg",
+      "width": 1170,
+      "height": 1170,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Frontal Hair Piece for Natural Front Hairline/ Receding Hairline",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/06/Main-Alternative-scaled.jpg",
+      "width": 1920,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Frontal Hair Piece for Natural Front Hairline/ Receding Hairline",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/06/31577B82-5768-414D-B051-05AF17D59B94.jpeg",
+      "width": 1170,
+      "height": 1170,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Frontal Hair Piece for Natural Front Hairline/ Receding Hairline",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/06/8E774AFD-3C3F-4088-B71F-2779AE4ACB41.jpeg",
+      "width": 1170,
+      "height": 1170,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Frontal Hair Piece for Natural Front Hairline/ Receding Hairline",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/06/25D15C92-E15D-4540-8DD2-D6C45BBCC4D8.jpeg",
+      "width": 1170,
+      "height": 1170,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Salt and Pepper Hair Patch 75% White Hair",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/06/IMG-2985-scaled.jpg",
+      "width": 1920,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Salt and Pepper Hair Patch 75% White Hair",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/06/C357C8A3-A34E-438D-AA34-8BEC67A2FFC4-scaled.jpeg",
+      "width": 1920,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Salt and Pepper Hair Patch 75% White Hair",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/06/F537EAB7-9534-4D3A-910C-C8A6969D52CD-scaled.jpeg",
+      "width": 1920,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Salt and Pepper Hair Patch 30-40% White Hair",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/06/IMG-2989-1-scaled.jpg",
+      "width": 1920,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Salt and Pepper Hair Patch 30-40% White Hair",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/06/E2C16717-E06D-4E70-BCF6-80C2AB82377E-scaled.jpeg",
+      "width": 1920,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Salt and Pepper Hair Patch 30-40% White Hair",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/06/EA8FDB26-3EEB-4CCC-9CFC-E73DE02EE6C3-scaled.jpeg",
+      "width": 1920,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Salt and Pepper Hair Patch 30-40% White Hair",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/06/51D49664-4FB5-48F2-96E8-B8C9E809FE28-scaled.jpeg",
+      "width": 1920,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Salt and Pepper Hair Patch 10-20% White Hair",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/06/IMG-2989-scaled.jpg",
+      "width": 1920,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Salt and Pepper Hair Patch 10-20% White Hair",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/06/5B8CE099-EE0D-4F64-9692-5DA9E0AC9E0F-scaled.jpeg",
+      "width": 1920,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Salt and Pepper Hair Patch 10-20% White Hair",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/06/60ED1A84-09AD-4734-9CD9-4CF495DC6B11-scaled.jpeg",
+      "width": 1920,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Salt and Pepper Hair Patch 10-20% White Hair",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/06/3153F93A-7D82-4CC5-B9BC-08F407E30694-scaled.jpeg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Salt and Pepper Hair Patch 90% White Hair",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/06/unnamed.jpg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Salt and Pepper Hair Patch 90% White Hair",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/06/EF579AAE-3F16-428C-9B32-2BD109A56522-scaled.jpeg",
+      "width": 1920,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Salt and Pepper Hair Patch 90% White Hair",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/06/CF06C463-E9F0-4C6E-A345-4E8453BBFCF6-scaled.jpeg",
+      "width": 1920,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Salt and Pepper Hair Patch 90% White Hair",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/06/61HeFa4-JiS._SL1000_.jpg",
+      "width": 1000,
+      "height": 1000,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Blake Hair Patch for Men (Premium Monofilament Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/04/9EDF5B66-27E8-41B6-AEA9-9092E5D6D2D2-scaled.jpeg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Blake Hair Patch for Men (Premium Monofilament Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/04/Blake-1.jpg",
+      "width": 1500,
+      "height": 1500,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Blake Hair Patch for Men (Premium Monofilament Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/04/F22C4239-A5C1-40B7-8A5E-0DA02C5BF247-scaled.jpeg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Blake Hair Patch for Men (Premium Monofilament Series)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2023/04/blake-scaled.jpg",
+      "width": 2560,
+      "height": 1920,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Australian Mirage Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2022/09/E4B0B14E-7841-42A0-95FF-A61DFF1B2159-scaled.jpeg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Australian Mirage Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2022/09/Aus-Mirage.jpeg",
+      "width": 1170,
+      "height": 1170,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Australian Mirage Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2022/09/M2-scaled.jpeg",
+      "width": 2169,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Australian Mirage Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2022/09/E75525AC-5EF4-4934-B187-68E6FCAD3F75-scaled.jpeg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Australian Mirage Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2022/09/C75D1B2C-3C98-4D45-A1E2-74CBCEAAC2BC-scaled.jpeg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Australian Mirage Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2022/09/F4D91728-78B5-4CE3-A3F9-B0D577E388C2.jpeg",
+      "width": 1170,
+      "height": 1179,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full French Lace Hair Patch, Durable and Thicker",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2022/04/30946CE3-9B2A-40E6-B74D-3AAC33593DD8.jpg",
+      "width": 1170,
+      "height": 1177,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full French Lace Hair Patch, Durable and Thicker",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2021/09/Full-Lace.jpeg",
+      "width": 1170,
+      "height": 1170,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full French Lace Hair Patch, Durable and Thicker",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2022/09/2841E8F7-4DF4-4B7A-91CF-43B62FA3729A.jpeg",
+      "width": 1200,
+      "height": 1200,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full French Lace Hair Patch, Durable and Thicker",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2021/09/0Z7_4125.jpg",
+      "width": 2000,
+      "height": 2000,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full French Lace Hair Patch, Durable and Thicker",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2022/09/DF5BB1BD-3022-4680-ACC3-27590A0BD44F.jpeg",
+      "width": 1500,
+      "height": 993,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full French Lace Hair Patch, Durable and Thicker",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2021/09/E9584474-6A35-4333-9635-4B46E83DB6D0-1.jpeg",
+      "width": 1170,
+      "height": 1170,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Front Lace Mirage Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2022/04/CE958EF5-E8DD-4A3D-82D6-0B281A239098.jpeg",
+      "width": 1170,
+      "height": 1317,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Front Lace Mirage Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2021/09/FL-Mirage.jpeg",
+      "width": 1170,
+      "height": 1170,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Front Lace Mirage Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2022/09/New-Img-FL-Mirage-1.jpg",
+      "width": 1500,
+      "height": 1500,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Front Lace Mirage Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2022/09/New-Img-FL-Mirage-2.jpg",
+      "width": 1500,
+      "height": 993,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Premium Synthetic Hair Wig with Front Bangs (Matte Black)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/EFDC54CD-C7A5-4003-8B9A-C5448E4334B3.jpeg",
+      "width": 1500,
+      "height": 1500,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Premium Synthetic Hair Wig with Front Bangs (Matte Black)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/307FEE75-45F1-499D-8580-1493D79D699D.jpeg",
+      "width": 1500,
+      "height": 1500,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Premium Synthetic Hair Wig with Front Bangs (Matte Black)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/C71B7EB3-6B4B-4E1E-B934-0777CDD13845.jpeg",
+      "width": 1500,
+      "height": 1500,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Premium Synthetic Hair Wig with Front Bangs (Matte Black)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/71i4pE07SyL._SL1500_.jpg",
+      "width": 1500,
+      "height": 1500,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Premium Synthetic Hair Wig with Front Bangs (Matte Black)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/FB56E117-F238-4E5D-9606-13F65AF2606E.jpeg",
+      "width": 1170,
+      "height": 1170,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Matte Finish Premium Synthetic Hair Wig with Front Bangs (Brown with Maroon Highlights 4#33)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/full-head-wig-with-maroon-highlights2.jpg",
+      "width": 800,
+      "height": 1050,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Matte Finish Premium Synthetic Hair Wig with Front Bangs (Brown with Maroon Highlights 4#33)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/full-head-wig-with-maroon-highlights3.jpg",
+      "width": 800,
+      "height": 1050,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Matte Finish Premium Synthetic Hair Wig with Front Bangs (Brown with Golden Highlights 4#27)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/full-head-wig-with-golden-highlights4.jpg",
+      "width": 800,
+      "height": 1080,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Matte Finish Premium Synthetic Hair Wig with Front Bangs (Brown with Golden Highlights 4#27)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/full-head-wig-with-golden-highlights2.jpg",
+      "width": 800,
+      "height": 1080,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Matte Finish Premium Synthetic Hair Wig with Front Bangs (Brown with Golden Highlights 4#27)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/full-head-wig-with-golden-highlights1.jpg",
+      "width": 800,
+      "height": 1080,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Matte Finish Premium Synthetic Hair Wig with Front Bangs (Brown with Golden Highlights 4#27)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/full-head-wig-with-golden-highlights3.jpg",
+      "width": 800,
+      "height": 1080,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Matte Finish Premium Synthetic Short Hair Wig with Front Bangs (Brown 4 Number)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/1566E4BC-DF1C-4816-BE13-CA6C86416BB2-scaled.jpeg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Matte Finish Premium Synthetic Short Hair Wig with Front Bangs (Brown 4 Number)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/FEE7AEA0-3876-4CCB-92B0-42D3B3E43A0B-scaled.jpeg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Matte Finish Premium Synthetic Short Hair Wig with Front Bangs (Brown 4 Number)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/539DB088-6529-4F0F-AA63-D9A1A0A4FD01.jpeg",
+      "width": 1170,
+      "height": 1536,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Premium Synthetic Hair Wig with Front Bangs (Matte Brown 4 Number)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/911699DD-BD0F-40C8-A456-A8A428EEF277.jpeg",
+      "width": 1500,
+      "height": 1500,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Premium Synthetic Hair Wig with Front Bangs (Matte Brown 4 Number)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/770DEC9E-0BAF-4C3E-9DA9-3FFFD562D68B.jpeg",
+      "width": 1500,
+      "height": 1500,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Premium Synthetic Hair Wig with Front Bangs (Matte Brown 4 Number)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/1F409DAC-EB22-4D57-8EAC-FF84EFB165FB.jpeg",
+      "width": 1500,
+      "height": 1500,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Premium Synthetic Hair Wig with Front Bangs (Matte Brown 4 Number)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/6434C0C5-15B9-40EA-B26E-2D0EC7E8D752.jpeg",
+      "width": 1500,
+      "height": 1500,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "French Lace Octagon Hair Patch, Durable Base",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2022/04/F170C36A-40AE-4C80-9805-F7FDDFA2D1C8.jpg",
+      "width": 1170,
+      "height": 1249,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "French Lace Octagon Hair Patch, Durable Base",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/AB81DAFF-CF1B-4995-A445-FA4AA3C1B8FE.jpeg",
+      "width": 1170,
+      "height": 1170,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "French Lace Octagon Hair Patch, Durable Base",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/66FF0B06-5965-4C0F-9C0E-09658568F5B6.jpeg",
+      "width": 1200,
+      "height": 1200,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "French Lace Octagon Hair Patch, Durable Base",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/E7F3422A-3261-40BF-A88A-12506ACFBF6E.jpeg",
+      "width": 1200,
+      "height": 1200,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "French Lace Octagon Hair Patch, Durable Base",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/B5E0AB5A-F0DB-4A54-B7E4-81863D4A92C7.jpeg",
+      "width": 1200,
+      "height": 1200,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Fine R Mono Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/Complete-white.jpg",
+      "width": 1286,
+      "height": 1223,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Fine R Mono Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/new1.jpg",
+      "width": 1286,
+      "height": 1223,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Fine R Mono Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/DE366A3E-B0E9-402B-8555-72CB32F7890F.jpeg",
+      "width": 1170,
+      "height": 1170,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Australian PU Thin Front Line Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2022/04/88173FF7-CAC7-4D87-8C4B-5EF95342767A.jpeg",
+      "width": 1170,
+      "height": 1308,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Australian PU Thin Front Line Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/Australian.jpeg",
+      "width": 1170,
+      "height": 1170,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Australian PU Thin Front Line Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2022/09/New.jpg",
+      "width": 1170,
+      "height": 834,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Australian PU Thin Front Line Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/2.jpeg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Australian PU Thin Front Line Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/3.jpeg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Australian PU Thin Front Line Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/Infographic-image2.png",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG"
+    },
+    {
+      "product_name": "BLACK BASE Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/3B304B78-56DE-4C9E-B7C7-E65FC938874A-scaled.jpeg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "BLACK BASE Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/3DEBF818-1A85-4DA8-B522-2347D499ED0B.jpeg",
+      "width": 1170,
+      "height": 1170,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "BLACK BASE Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/3BC43F3A-E7DC-4973-A8CF-AB92BE91473C-scaled.jpeg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "BLACK BASE Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/6E88FA44-882E-4C43-80E0-90B01B3554CD-scaled.jpeg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "SUPER MONO Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/1.png",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG"
+    },
+    {
+      "product_name": "SUPER MONO Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/D08FFDF5-957B-4B47-923A-DC3ED8FB8CD8.jpeg",
+      "width": 1170,
+      "height": 1170,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "SUPER MONO Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/3.png",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG"
+    },
+    {
+      "product_name": "SUPER MONO Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/4.png",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG"
+    },
+    {
+      "product_name": "B.M.W Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2022/04/2B4C7882-7765-4557-8AA4-AED58EBC6E0E-scaled.jpeg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "B.M.W Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/B.M.W.jpeg",
+      "width": 1170,
+      "height": 1170,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "B.M.W Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/pu-australian-mono-base-hair-patch1-1.jpg",
+      "width": 800,
+      "height": 1050,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "B.M.W Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/pu-australian-mono-base-hair-patch3-1.jpg",
+      "width": 800,
+      "height": 1050,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "B.M.W Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/pu-australian-mono-base-hair-patchf-1.jpg",
+      "width": 800,
+      "height": 1050,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "PU Diamond Mirage Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2022/04/4654CBB4-56BF-4498-B72D-B6AD8ACBD5E1.jpg",
+      "width": 1170,
+      "height": 1173,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "PU Diamond Mirage Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/PU-Diamond-mirage.jpeg",
+      "width": 1170,
+      "height": 1170,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "PU Diamond Mirage Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2022/09/New-Img.jpg",
+      "width": 1281,
+      "height": 1161,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "PU Diamond Mirage Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/1-2.jpeg",
+      "width": 2052,
+      "height": 1812,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Silk Base Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2022/04/unnamed-scaled.jpg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Silk Base Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/Silk-base.jpeg",
+      "width": 1170,
+      "height": 1170,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Silk Base Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/new.jpg",
+      "width": 1170,
+      "height": 1536,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Silk Base Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/usa-silk-base-hair-patch3.jpg",
+      "width": 800,
+      "height": 1050,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Silk Base Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/E9584474-6A35-4333-9635-4B46E83DB6D0-1-1.jpeg",
+      "width": 1170,
+      "height": 1170,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "USA Super Mono Base Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2022/04/USA-Super-scaled.jpg",
+      "width": 2560,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "USA Super Mono Base Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/1BB42E89-47E2-4807-AC80-616740EBD234.jpeg",
+      "width": 1170,
+      "height": 1170,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Natural Frontline Lace Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/10/Image.jpg",
+      "width": 1170,
+      "height": 1182,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Natural Frontline Lace Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2022/09/83AF496C-ED59-466B-8E9C-2F76792CFD02.jpeg",
+      "width": 1170,
+      "height": 1170,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Premium Synthetic Bob Cut Hair Wig with Bangs (Matte Brown 4 Number)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/full-head-straight-short-hair-bob-cut-hair-wig-for-women1.jpg",
+      "width": 800,
+      "height": 1050,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Premium Synthetic Bob Cut Hair Wig with Bangs (Matte Brown 4 Number)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/full-head-straight-short-hair-bob-cut-hair-wig-for-women3.jpg",
+      "width": 800,
+      "height": 1050,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Premium Synthetic Bob Cut Hair Wig with Bangs (Matte Brown 4 Number)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/full-head-straight-short-hair-bob-cut-hair-wig-for-women5.jpg",
+      "width": 800,
+      "height": 1050,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Premium Synthetic Bob Cut Hair Wig with Bangs (Matte Brown 4 Number)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/full-head-straight-short-hair-bob-cut-hair-wig-for-women4.jpg",
+      "width": 800,
+      "height": 1050,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Full Head Premium Synthetic Bob Cut Hair Wig with Bangs (Matte Brown 4 Number)",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/11/full-head-straight-short-hair-bob-cut-hair-wig-for-women2.jpg",
+      "width": 800,
+      "height": 1050,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Swiss Lace Q6 Hair Patch, Finer Softer and Thiner",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2022/04/D81B5E3C-2E49-4990-BC8D-705EC4B5DE53.jpeg",
+      "width": 1170,
+      "height": 1455,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Swiss Lace Q6 Hair Patch, Finer Softer and Thiner",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/09/q6.jpeg",
+      "width": 1170,
+      "height": 1170,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Swiss Lace Q6 Hair Patch, Finer Softer and Thiner",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/09/65DB30C7-1E4D-4339-97AE-71D6DD4FCE4E.jpeg",
+      "width": 1170,
+      "height": 1536,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Swiss Lace Q6 Hair Patch, Finer Softer and Thiner",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/09/1F8650B7-5E3D-472F-B615-90DEEB931B48.jpeg",
+      "width": 1170,
+      "height": 1536,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Swiss Lace Q6 Hair Patch, Finer Softer and Thiner",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/09/3B71D684-3E7B-483D-A976-0B502F801AEB.jpeg",
+      "width": 1170,
+      "height": 1536,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Natural Frontline Double Layer Australian Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2022/04/E56A00B7-3E32-4683-9A75-E31600A3C86A.jpg",
+      "width": 1170,
+      "height": 1074,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Natural Frontline Double Layer Australian Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/09/2-Layer-Australian.jpeg",
+      "width": 1170,
+      "height": 1170,
+      "format": "JPEG"
+    },
+    {
+      "product_name": "Natural Frontline Double Layer Australian Hair Patch",
+      "url": "https://www.skyhairindia.com/wp-content/uploads/2020/09/New-Img.jpg",
+      "width": 1170,
+      "height": 1536,
+      "format": "JPEG"
+    }
+  ]
+}

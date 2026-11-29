@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import VirtualTryOn from '../components/VirtualTryOn';
+
+export const prerender = false;
+---
+
+<BaseLayout
+  title="Virtual Hair Patch Try-On | 100% Private Client-Side AI | Shamim Hair Wig Expert"
+  description="Experience our top French lace and miracle thin skin hair systems on your own face with our private, client-side camera try-on. Zero photos uploaded to any server."
+>
+  <div class="py-12 bg-ivory">
+    <div class="container mx-auto px-4 lg:px-8 space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-primary">Interactive Mirror</span>
+        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Virtual Hair Patch Try-On</h1>
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+          Test realistic hair systems on your own forehead in real-time. Powered 100% on your device with WebAssembly vision algorithms.
+        </p>
+      </div>
+
+      <!-- React Island Virtual Try On -->
+      <VirtualTryOn client:load />
+    </div>
+  </div>
+</BaseLayout>

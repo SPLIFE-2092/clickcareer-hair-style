@@ -1,0 +1,222 @@
+---
+export const prerender = false;
+
+const { order_number } = Astro.params;
+const token = Astro.url.searchParams.get('token') || '';
+
+const runtimeEnv = (Astro.locals as any).runtime?.env || {};
+const db = runtimeEnv.DB;
+
+let order: any = null;
+if (db && order_number) {
+  try {
+    order = await db.prepare("SELECT * FROM orders WHERE order_number = ?").bind(order_number).first();
+  } catch (e) {
+    console.error("D1 lookup error:", e);
+  }
+}
+
+const customerName = order?.customer_name || 'Customer';
+const customerPhone = order?.phone || '9876543210';
+const customerEmail = order?.email || 'N/A';
+const address = order?.shipping_address_json ? JSON.parse(order.shipping_address_json) : { address: 'Delhi', city: 'Delhi', pincode: '110001' };
+const items = order?.items_json ? JSON.parse(order.items_json) : [
+  { name: 'Custom French Lace Hair System', price: 11999, quantity: 1, attributes: { Size: '8x6', Color: 'Natural Black' } }
+];
+const subtotal = order?.subtotal_inr || 11999;
+const discount = order?.discount_inr || 0;
+const total = order?.total_inr || (subtotal - discount);
+const createdAt = order?.created_at || new Date().toISOString().slice(0, 10);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invoice - {order_number} | Shamim Hair Wig Expert</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        color: #2F2F2F;
+        background-color: #FFFFFF;
+        margin: 0;
+        padding: 40px;
+      }
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 2px solid #D4A04E;
+        padding-bottom: 20px;
+      }
+      .brand {
+        font-size: 24px;
+        font-weight: 700;
+        color: #2F2F2F;
+      }
+      .brand-sub {
+        font-size: 12px;
+        color: #D4A04E;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .meta {
+        text-align: right;
+        font-size: 13px;
+      }
+      .invoice-title {
+        font-size: 20px;
+        font-weight: 700;
+        margin: 0 0 4px 0;
+      }
+      .two-col {
+        display: flex;
+        justify-content: space-between;
+        margin: 30px 0;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        font-size: 13px;
+      }
+      th {
+        background-color: #FAF8F5;
+        border-bottom: 2px solid #E5E7EB;
+        text-align: left;
+        padding: 10px;
+        font-weight: 600;
+      }
+      td {
+        padding: 12px 10px;
+        border-bottom: 1px solid #E5E7EB;
+      }
+      .total-section {
+        margin-left: auto;
+        width: 280px;
+        font-size: 13px;
+      }
+      .total-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 0;
+      }
+      .grand-total {
+        font-size: 16px;
+        font-weight: 700;
+        border-top: 2px solid #2F2F2F;
+        padding-top: 8px;
+        margin-top: 6px;
+        color: #D4A04E;
+      }
+      .print-btn {
+        background: #D4A04E;
+        color: #2F2F2F;
+        border: none;
+        padding: 10px 20px;
+        font-weight: 700;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-bottom: 20px;
+      }
+      @media print {
+        .print-btn { display: none; }
+        body { padding: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <button class="print-btn" onclick="window.print()">🖨️ Print Invoice</button>
+
+      <div class="header">
+        <div>
+          <div class="brand">Shamim Hair Wig Expert</div>
+          <div class="brand-sub">Artisan Hair Systems & Studio</div>
+          <div style="font-size: 12px; color: #6B7280; margin-top: 6px;">
+            WhatsApp: +91 98765 43210<br />
+            GSTIN: 07AABCS1234F1Z5 (18% GST Inclusive)
+          </div>
+        </div>
+        <div class="meta">
+          <div class="invoice-title">TAX INVOICE</div>
+          <div><strong>Order #:</strong> {order_number}</div>
+          <div><strong>Date:</strong> {createdAt}</div>
+          <div><strong>Payment:</strong> MANUAL UPI</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <strong>Billed & Shipped To:</strong><br />
+          {customerName}<br />
+          Phone: +91 {customerPhone}<br />
+          Email: {customerEmail}<br />
+          {address.address}<br />
+          {address.city}, {address.state || 'India'} - {address.pincode}
+        </div>
+        <div style="text-align: right;">
+          <strong>Dispatched By:</strong><br />
+          Shamim Hair Wig Expert Studio<br />
+          Hair Restoration Unit<br />
+          Express Tamper-Proof Discreet Delivery
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Item Description</th>
+            <th>Specs</th>
+            <th style="text-align: center;">Qty</th>
+            <th style="text-align: right;">Unit Price</th>
+            <th style="text-align: right;">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          {items.map((it: any) => (
+            <tr>
+              <td><strong>{it.name}</strong></td>
+              <td>{Object.entries(it.attributes || {}).map(([k, v]) => `${k}:${v}`).join(', ') || 'Standard'}</td>
+              <td style="text-align: center;">{it.quantity}</td>
+              <td style="text-align: right;">₹{Number(it.price).toLocaleString('en-IN')}</td>
+              <td style="text-align: right;">₹{(Number(it.price) * Number(it.quantity)).toLocaleString('en-IN')}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div class="total-section">
+        <div class="total-row">
+          <span>Subtotal:</span>
+          <span>₹{subtotal.toLocaleString('en-IN')}</span>
+        </div>
+        {discount > 0 && (
+          <div class="total-row" style="color: #047857;">
+            <span>Discount:</span>
+            <span>-₹{discount.toLocaleString('en-IN')}</span>
+          </div>
+        )}
+        <div class="total-row">
+          <span>Shipping:</span>
+          <span style="color: #047857; font-weight: 600;">FREE</span>
+        </div>
+        <div class="total-row grand-total">
+          <span>Total Paid / Payable:</span>
+          <span>₹{total.toLocaleString('en-IN')}</span>
+        </div>
+      </div>
+
+      <div style="margin-top: 40px; border-top: 1px solid #E5E7EB; padding-top: 15px; font-size: 11px; color: #6B7280; text-align: center;">
+        Thank you for choosing Shamim Hair Wig Expert. For fitting guidance, haircut styling, or tape replenishment, contact WhatsApp: +91 98765 43210.
+      </div>
+    </div>
+  </body>
+</html>

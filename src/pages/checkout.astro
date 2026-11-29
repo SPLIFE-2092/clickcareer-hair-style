@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CheckoutForm from '../components/CheckoutForm';
+
+export const prerender = false;
+---
+
+<BaseLayout
+  title="Express Checkout | Shamim Hair Wig Expert"
+  description="Secure zero-login guest checkout with instant WhatsApp confirmation and UPI payment options."
+>
+  <div class="py-12 bg-ivory">
+    <div class="container mx-auto px-4 lg:px-8 space-y-8">
+      <!-- React Island Checkout Form -->
+      <CheckoutForm client:load />
+    </div>
+  </div>
+</BaseLayout>

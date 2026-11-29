@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProducts } from '../../lib/db';
+
+export const prerender = false;
+
+const runtimeEnv = (Astro.locals as any).runtime?.env || {};
+const allProducts = await getProducts(runtimeEnv.DB);
+
+const searchParams = Astro.url.searchParams;
+const categoryFilter = searchParams.get('category');
+
+const filtered = categoryFilter
+  ? allProducts.filter(p => p.base_type.toLowerCase() === categoryFilter.toLowerCase() || p.category.toLowerCase().includes(categoryFilter.toLowerCase()))
+  : allProducts;
+
+const categories = ['All', 'Lace', 'Skin', 'Monofilament', 'Wig', 'Accessory'];
+---
+
+<BaseLayout title="Hair Systems Catalog | Shamim Hair Wig Expert">
+  <div class="py-12 bg-ivory">
+    <div class="container mx-auto px-4 lg:px-8 space-y-8">
+      {/* Title & Filter Tabs */}
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-stone-200 pb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-primary">Catalog Collection</span>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-1">
+            {categoryFilter ? `${categoryFilter} Hair Systems` : 'All Hair Systems & Accessories'}
+          </h1>
+          <p class="text-xs text-stone-500 mt-1">Showing {filtered.length} products</p>
+        </div>
+
+        {/* Categories Bar */}
+        <div class="flex flex-wrap gap-2">
+          {categories.map((cat) => {
+            const isSelected = (!categoryFilter && cat === 'All') || (categoryFilter?.toLowerCase() === cat.toLowerCase());
+            const url = cat === 'All' ? '/products' : `/products?category=${cat}`;
+            return (
+              <a
+                href={url}
+                class={`px-4 py-2 rounded-xl text-xs font-bold transition ${
+                  isSelected
+                    ? 'bg-primary text-charcoal shadow-sm'
+                    : 'bg-white text-stone-600 hover:bg-stone-100 border border-stone-200'
+                }`}
+              >
+                {cat}
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Products Grid */}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {filtered.map((product) => (
+          <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between group">
+            <div class="relative overflow-hidden aspect-square bg-stone-100">
+              <img
+                src={product.images[0] || '/images/placeholder.webp'}
+                alt={product.name}
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-charcoal/80 text-white backdrop-blur text-[10px] font-semibold rounded-full uppercase tracking-wider">
+                {product.base_type}
+              </span>
+              {product.sale_price_inr && (
+                <span class="absolute top-3 right-3 px-2 py-0.5 bg-primary text-charcoal font-bold text-[10px] rounded">
+                  SALE
+                </span>
+              )}
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <span class="text-[11px] text-stone-500 font-medium">{product.category}</span>
+                <h3 class="font-serif font-bold text-charcoal text-base line-clamp-2 mt-0.5 group-hover:text-primary transition">
+                  <a href={`/products/${product.slug}`}>{product.name}</a>
+                </h3>
+              </div>
+
+              <div class="pt-3 border-t border-stone-100 flex items-center justify-between">
+                <div>
+                  <div class="text-sm font-bold text-charcoal">
+                    ₹{(product.sale_price_inr || product.price_inr).toLocaleString('en-IN')}
+                  </div>
+                  {product.sale_price_inr && (
+                    <div class="text-xs text-stone-400 line-through">
+                      ₹{product.price_inr.toLocaleString('en-IN')}
+                    </div>
+                  )}
+                </div>
+
+                <a
+                  href={`/products/${product.slug}`}
+                  class="px-3.5 py-2 bg-primary hover:bg-primary-hover text-charcoal font-bold text-xs rounded-lg transition"
+                >
+                  Configure
+                </a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
