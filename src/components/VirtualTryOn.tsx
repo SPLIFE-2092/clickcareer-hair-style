@@ -493,7 +493,7 @@ export default function VirtualTryOn() {
                   onClick={loadSamplePortrait}
                   className="px-5 py-3 bg-primary hover:bg-primary-hover text-charcoal font-bold text-sm rounded-lg shadow transition flex items-center justify-center space-x-2 cursor-pointer"
                 >
-                  <span>✨ Load Sample Face</span>
+                  <span>✨ See the Magic</span>
                 </button>
                 <button
                   type="button"
