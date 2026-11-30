@@ -1,0 +1,454 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+export const prerender = false;
+
+// 21-Point Checklist Items
+const checklist = [
+  { num: "01", title: "Hair Colour Match", desc: "Strand-to-strand precision to minimise visible colour mismatch." },
+  { num: "02", title: "Hair Strand Diameter", desc: "Fine, medium, or coarse strands matched to your natural texture." },
+  { num: "03", title: "Wave Type", desc: "Straight, soft wave, body wave, or defined curls." },
+  { num: "04", title: "Hairline Shape", desc: "Straight, M-curve, rounded, or slight recession." },
+  { num: "05", title: "Hairline Density", desc: "Low, medium, or high density, especially around the front inch." },
+  { num: "06", title: "Hairline Direction", desc: "Brush-back, left-right, or natural fall." },
+  { num: "07", title: "Whorl Area / Crown Design", desc: "Clockwise, anti-clockwise, or flat crown design." },
+  { num: "08", title: "Overall Hair Direction", desc: "Forward, sideways, or backward." },
+  { num: "09", title: "Knotting Technique at Root", desc: "V-loop, injected, single, or double knots, depending on the base." },
+  { num: "10", title: "Bleached Knots", desc: "Lightened knots for improved scalp realism where applicable." },
+  { num: "11", title: "Base Type", desc: "Swiss lace, PU, hybrid, mono, or lace-front PU-back." },
+  { num: "12", title: "Base Colour / Scalp Tint", desc: "Suitable base colour selection to complement your scalp." },
+  { num: "13", title: "Ventilation Technique", desc: "Flat, semi-lifted, or elevated hair placement to control volume." },
+  { num: "14", title: "Baby Hair Addition", desc: "Short, wispy strands to soften the frontal hairline." },
+  { num: "15", title: "Clip-On / Stick-On Selection", desc: "Attachment method suited to your lifestyle." },
+  { num: "16", title: "Scalp Mold Accuracy", desc: "POP mold or digital measurements for a more accurate fit." },
+  { num: "17", title: "Right Hairstyle", desc: "Quiff, pompadour, classic, messy, or another suitable style." },
+  { num: "18", title: "Right Haircut", desc: "Layering, tapering, fade, and texture blending." },
+  { num: "19", title: "Frontal Transition Zone", desc: "Gradual or slightly irregular transitions for a natural appearance." },
+  { num: "20", title: "Grey Hair Percentage", desc: "Light, scattered, or blended grey strands if required." },
+  { num: "21", title: "Fade Compatibility", desc: "Side and back blending to complement skin fades or temple fades." }
+];
+
+const comparisonData = [
+  { feature: "Base Thickness", local: "May be thick, synthetic & visible", custom: "Ultra-thin Swiss lace or 0.03mm skin" },
+  { feature: "Hairline", local: "Generic 'doll hair' straight line", custom: "Micro-bleached, graduated natural hairline" },
+  { feature: "Density / Texture", local: "Uniform heavy density (unnatural)", custom: "Customized to your age & temple density" },
+  { feature: "Scalp Fit", local: "Standard loose box sizing", custom: "Contour-measured to your unique head curvature" },
+  { feature: "Adhesive Quality", local: "Varying quality, prone to sliding", custom: "Genuine medical-grade Walker tapes & glues" },
+  { feature: "Hairstyle", local: "Rigid, limited styling choices", custom: "100% Remy hair: comb, part, or brush in any direction" },
+  { feature: "Hygiene & DIY", local: "Forced salon dependency for servicing", custom: "Easy DIY cleaning & re-taping at home (saves ₹3,000–₹5,000/mo)" },
+  { feature: "Overall Appearance", local: "Noticeable, artificial looking", custom: "Indistinguishable from real growing hair" }
+];
+
+const steps = [
+  {
+    num: "01",
+    title: "Book a Private Video Consultation",
+    desc: "Discuss your hair loss pattern, scalp sensitivity, preferred hairstyle, and lifestyle requirements with our master stylists in complete confidence."
+  },
+  {
+    num: "02",
+    title: "Receive Your Measuring Scale",
+    desc: "We send you an industry-grade contour measuring scale to help you take millimeter-precise measurements at home."
+  },
+  {
+    num: "03",
+    title: "Get Expert Measurement Guidance",
+    desc: "Our team guides you live over a video call to ensure your cranial contours and crown dimensions are captured without guesswork."
+  },
+  {
+    num: "04",
+    title: "Doorstep Delivery of Your Custom Unit",
+    desc: "Once your customised hair system is crafted and quality-inspected, we deliver it directly to your home in discreet, plain packaging."
+  }
+];
+
+const faqs = [
+  {
+    q: "What is a stick-on hair system?",
+    a: "A stick-on hair system is a non-surgical hair replacement solution bonded securely to the scalp using specialized medical-grade adhesive tapes (e.g. Walker Ultra Hold) or skin bonding glues (e.g. Ghost Bond). It provides continuous, undetectable coverage for 2 to 4 weeks at a time."
+  },
+  {
+    q: "Will the hair system come off with sweat or workouts?",
+    a: "No. High-performance acrylic tapes and breathable French lace bases are specifically engineered to withstand hot showers, intense gym workouts, heavy sweating, and humid Indian climates without slipping."
+  },
+  {
+    q: "Will it damage my scalp?",
+    a: "Not when applied and maintained with medical-grade products. High-quality hypoallergenic tapes and gentle citrus solvent removers (like C-22) protect skin health and maintain clean scalp hygiene."
+  },
+  {
+    q: "How often does the hair system require servicing?",
+    a: "Stick-on hair systems generally undergo routine cleaning and re-taping every 2 to 4 weeks. With our simple home guidance, you can complete this DIY routine in 30 minutes at home without paying salon fees."
+  },
+  {
+    q: "Can I style, wash, and comb my hair normally?",
+    a: "Yes. Our systems use 100% genuine virgin human hair. You can shampoo, condition, blow dry, apply hair wax or pomades, and style with a comb or brush just like natural hair."
+  },
+  {
+    q: "Will my partner or friends notice I am wearing a system?",
+    a: "No. With our micro-bleached knots, graduated frontal density, and ultra-thin translucent bases, the hair appears to grow directly from your scalp pores even upon close inspection."
+  },
+  {
+    q: "Do I need to visit your centre to order?",
+    a: "No. You can book a private video consultation, complete guided home measurements using our measuring scale, and receive your finished hair system at your doorstep."
+  },
+  {
+    q: "Do you deliver outside major cities?",
+    a: "Yes. We deliver across India with express insured courier delivery in tamper-proof, plain packaging with zero external branding."
+  }
+];
+---
+
+<BaseLayout
+  title="Stick-On Hair System for Men Without Surgery – Shamim Styles"
+  description="Get a customised stick-on hair system without visiting a salon. Shamim Styles offers private video consultations, home measurement guidance and doorstep delivery."
+>
+  <!-- Hero Section -->
+  <section class="relative bg-stone-900 text-white py-16 sm:py-24 overflow-hidden border-b-4 border-[#D4A04E]">
+    <div class="absolute inset-0 bg-radial-gradient from-stone-800/70 to-stone-950 pointer-events-none"></div>
+    <div class="container mx-auto px-4 lg:px-8 relative z-10">
+      <div class="max-w-3xl mx-auto text-center space-y-6">
+
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-xs sm:text-sm text-[#D4A04E] font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Non-Surgical Hair Replacement • 24/7 Continuous Wear</span>
+        </div>
+
+        <div class="text-xs sm:text-sm font-['Unbounded',sans-serif] font-bold text-stone-300 uppercase tracking-widest">
+          Stick-On Hair System
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white tracking-tight">
+          The Closest Thing to a Hair Transplant <span class="italic text-[#D4A04E]">– Without Surgery</span>
+        </h1>
+
+        <div class="text-sm sm:text-base font-bold text-amber-300 tracking-wide uppercase">
+          Invisible • Secure • Natural-Looking • Designed For Everyday Confidence
+        </div>
+
+        <p class="text-sm sm:text-base lg:text-lg text-stone-300 leading-relaxed font-normal">
+          Get an undetectable hairline and long-lasting hair coverage with a customised stick-on hair system. Bonded securely using medical-grade adhesive tapes or hypoallergenic glue, it offers a 24/7 natural fit without painful surgery or scars.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-3">
+          <a
+            href="https://wa.me/917903817049?text=Hello%20Shamim%20Styles%2C%20I%20am%20interested%20in%20the%20Stick-On%20Hair%20System%20(Transplant%20Alternative).%20Please%20guide%20me."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto px-8 py-3.5 bg-[#c12828] hover:bg-[#a01f1f] text-white font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-full shadow-lg transition flex items-center justify-center gap-2"
+          >
+            <i class="bi bi-whatsapp text-sm"></i>
+            <span>Consult on WhatsApp</span>
+          </a>
+          <a
+            href="/patch-finder"
+            class="w-full sm:w-auto px-8 py-3.5 bg-white/10 hover:bg-white hover:text-black border border-white/20 text-white font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-full transition"
+          >
+            Find My Solution
+          </a>
+        </div>
+
+        <!-- Reassurance list -->
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-6 text-xs text-stone-400">
+          <span class="flex items-center gap-1.5"><i class="bi bi-shield-check text-[#D4A04E]"></i> No Surgery or Scars</span>
+          <span class="flex items-center gap-1.5"><i class="bi bi-droplet-half text-[#D4A04E]"></i> Sweat & Shower Proof</span>
+          <span class="flex items-center gap-1.5"><i class="bi bi-truck text-[#D4A04E]"></i> Delivered to Your Door</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Cross-Link Banner: Clip-On vs Stick-On Decision Helper -->
+  <section class="bg-amber-500/10 border-b border-amber-500/20 py-3.5 px-4">
+    <div class="container mx-auto max-w-5xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
+      <div class="flex items-center gap-2 text-charcoal font-medium">
+        <span class="font-bold text-[#b47a18]">Not sure between Stick-On & Clip-On?</span>
+        <span class="text-stone-600 hidden md:inline">Stick-On is for 24/7 continuous bonding; Clip-On is for daily removal without shaving.</span>
+      </div>
+      <a
+        href="/clip-on-hair-system-for-men"
+        class="inline-flex items-center gap-1 font-bold text-[#b47a18] hover:underline whitespace-nowrap"
+      >
+        <span>Explore Clip-On Systems (No Shaving)</span>
+        <span>→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Why Most Local Hair Systems Fail -->
+  <section class="py-12 sm:py-16 bg-ivory border-b border-stone-200">
+    <div class="container mx-auto px-4 lg:px-8 max-w-4xl space-y-8">
+      <div class="text-center space-y-2">
+        <span class="text-xs font-bold text-primary uppercase tracking-widest">The Problem</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
+          Why Most Local Hair Systems Fail
+        </h2>
+        <p class="text-xs sm:text-sm text-stone-600">
+          Not every hair patch is designed to look natural. Many mass-market products compromise on critical parameters.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs space-y-2">
+          <div class="text-red-600 font-bold text-sm flex items-center gap-2">
+            <span class="text-base">✕</span> Thick Bulky Base
+          </div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            Rigid synthetic edges create an obvious ridge against the scalp that looks unnatural and feels heavy.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs space-y-2">
+          <div class="text-red-600 font-bold text-sm flex items-center gap-2">
+            <span class="text-base">✕</span> Uneven Hair Density
+          </div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            Excessive, wall-like factory density around the hairline immediately advertises that you are wearing a wig.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs space-y-2">
+          <div class="text-red-600 font-bold text-sm flex items-center gap-2">
+            <span class="text-base">✕</span> Unsuitable Adhesives
+          </div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            Cheap local glues break down quickly with scalp sweat, causing sticky residue and embarrassing edge lifting.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs space-y-2">
+          <div class="text-red-600 font-bold text-sm flex items-center gap-2">
+            <span class="text-base">✕</span> Generic Flat Hairlines
+          </div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            Straight ruler-sharp hairlines that disregard your facial symmetry, age, and natural forehead curvature.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs space-y-2">
+          <div class="text-red-600 font-bold text-sm flex items-center gap-2">
+            <span class="text-base">✕</span> Color & Texture Mismatch
+          </div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            Synthetic fibers or mis-tinted hair that shines unnaturally under sunlight and clashes with your temple hair.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs space-y-2">
+          <div class="text-red-600 font-bold text-sm flex items-center gap-2">
+            <span class="text-base">✕</span> Forced Salon Servicing
+          </div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            Trapping wearers into expensive monthly salon maintenance fees instead of empowering DIY care at home.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Personalised 5-Step Process -->
+  <section class="py-14 sm:py-20 bg-white border-b border-stone-200">
+    <div class="container mx-auto px-4 lg:px-8 max-w-4xl space-y-10">
+      <div class="text-center space-y-2">
+        <span class="text-xs font-bold text-primary uppercase tracking-widest">No One-Size-Fits-All</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
+          How We Customise Your Stick-On System
+        </h2>
+        <p class="text-xs sm:text-sm text-stone-600">
+          From private video assessment to millimeter home measurement and doorstep delivery.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        {steps.map((step) => (
+          <div class="p-5 sm:p-6 rounded-2xl bg-ivory border border-stone-200 flex flex-col sm:flex-row gap-5 items-start">
+            <div class="w-12 h-12 rounded-xl bg-charcoal text-[#D4A04E] font-bold text-lg flex items-center justify-center shrink-0 border border-primary/30">
+              {step.num}
+            </div>
+            <div class="space-y-1.5 flex-1">
+              <h3 class="font-serif text-base sm:text-lg font-bold text-charcoal">{step.title}</h3>
+              <p class="text-xs sm:text-sm text-stone-600 leading-relaxed font-normal">{step.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Natural Hairline Features -->
+  <section class="py-14 sm:py-20 bg-stone-50 border-b border-stone-200">
+    <div class="container mx-auto px-4 lg:px-8 max-w-5xl space-y-10">
+      <div class="text-center max-w-3xl mx-auto space-y-2">
+        <span class="text-xs font-bold text-primary uppercase tracking-widest">Frontal Realism</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
+          Our Signature Natural Hairline, Designed Around You
+        </h2>
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+          The hairline is where hair systems succeed or fail. We engineer your frontal edge with microscopic precision.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="p-6 rounded-2xl bg-white border border-stone-200 space-y-2 shadow-xs">
+          <div class="text-primary font-serif font-bold text-lg">Ultra-Thin Swiss Lace Fronts</div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            Featherlight translucent mesh that dissolves completely when bonded against scalp skin.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white border border-stone-200 space-y-2 shadow-xs">
+          <div class="text-primary font-serif font-bold text-lg">Micro-Bleached Invisible Knots</div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            Root knots are chemically lightened to eliminate black dots, giving the look of hairs emerging directly from your pores.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white border border-stone-200 space-y-2 shadow-xs">
+          <div class="text-primary font-serif font-bold text-lg">Graduated Frontal Density</div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            Soft, wispy transition strands at the leading edge that gradually build into full crown body.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white border border-stone-200 space-y-2 shadow-xs">
+          <div class="text-primary font-serif font-bold text-lg">Custom Hairline Curvature</div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            M-curve, subtle mature recession, or rounded hairlines matched to your age and bone structure.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white border border-stone-200 space-y-2 shadow-xs">
+          <div class="text-primary font-serif font-bold text-lg">Free-Style Growth Direction</div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            Comb back, side part, slick, or mess it up. Hair moves freely in all directions with natural sway.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white border border-stone-200 space-y-2 shadow-xs">
+          <div class="text-primary font-serif font-bold text-lg">Master Fade Blending</div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            Precision tapering and layering that bridges the system flawlessly with your side temples and back hair.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 21-Point Checklist -->
+  <section class="py-14 sm:py-20 bg-stone-900 text-white border-b border-stone-800">
+    <div class="container mx-auto px-4 lg:px-8 max-w-5xl space-y-10">
+      <div class="text-center max-w-3xl mx-auto space-y-3">
+        <span class="text-xs font-bold text-[#D4A04E] uppercase tracking-widest">Artisan Precision</span>
+        <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
+          Our 21-Point Checklist for a Perfect Hair System
+        </h2>
+        <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+          A perfect hair system is not about simply adding hair. It is about getting the details right.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        {checklist.map((item) => (
+          <div class="p-4 rounded-xl bg-stone-800/80 border border-stone-700/80 space-y-1.5 hover:border-[#D4A04E]/50 transition">
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-primary text-charcoal font-['Unbounded',sans-serif]">
+                {item.num}
+              </span>
+              <h4 class="font-serif font-bold text-white text-xs sm:text-sm truncate">{item.title}</h4>
+            </div>
+            <p class="text-[11px] text-stone-400 leading-snug">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Local Patches vs Customised Systems Comparison Table -->
+  <section class="py-14 sm:py-20 bg-white border-b border-stone-200">
+    <div class="container mx-auto px-4 lg:px-8 max-w-4xl space-y-8">
+      <div class="text-center space-y-2">
+        <span class="text-xs font-bold text-primary uppercase tracking-widest">Quality Comparison</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
+          Local Hair Patches vs Customised Hair Systems
+        </h2>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-charcoal text-white">
+                <th class="p-4 font-serif font-bold uppercase text-xs tracking-wider">Feature</th>
+                <th class="p-4 font-serif font-bold uppercase text-xs tracking-wider text-stone-300">Standard Local Patches</th>
+                <th class="p-4 font-serif font-bold uppercase text-xs tracking-wider text-[#D4A04E] bg-stone-900">Shamim Styles Custom System</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200">
+              {comparisonData.map((row) => (
+                <tr class="hover:bg-amber-50/40 transition">
+                  <td class="p-4 font-bold text-charcoal">{row.feature}</td>
+                  <td class="p-4 text-stone-600">{row.local}</td>
+                  <td class="p-4 text-charcoal font-semibold bg-amber-50/30 border-l border-amber-200">{row.custom}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section class="py-14 sm:py-20 bg-ivory border-b border-stone-200">
+    <div class="container mx-auto px-4 lg:px-8 max-w-4xl space-y-8">
+      <div class="text-center space-y-2">
+        <span class="text-xs font-bold text-primary uppercase tracking-widest">FAQ</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
+          Frequently Asked Questions About Stick-On Systems
+        </h2>
+      </div>
+
+      <div class="space-y-3.5">
+        {faqs.map((faq) => (
+          <div class="bg-white rounded-xl p-5 border border-stone-200 shadow-xs space-y-2">
+            <h3 class="font-serif text-sm sm:text-base font-bold text-charcoal">{faq.q}</h3>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed font-normal">{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-16 sm:py-20 bg-stone-900 text-white text-center">
+    <div class="container mx-auto px-4 lg:px-8 max-w-3xl space-y-6">
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">
+        Ready for a Natural-Looking Hairline?
+      </h2>
+      <p class="text-sm sm:text-base text-stone-300 leading-relaxed font-normal">
+        You don't need surgery to explore hair replacement. You don't need to visit a salon to begin. And you don't need to compromise on personalisation. Let our master stylists guide you through measurements and deliver your custom hair system to your door.
+      </p>
+      <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a
+          href="https://wa.me/917903817049?text=Hello%20Shamim%20Styles%2C%20I%20am%20ready%20to%20book%20my%20private%20video%20consultation%20for%20a%20Stick-On%20Hair%20System."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full sm:w-auto px-8 py-3.5 bg-[#c12828] hover:bg-[#a01f1f] text-white font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-full shadow-lg transition"
+        >
+          Book Private Video Consultation
+        </a>
+        <a
+          href="/products"
+          class="w-full sm:w-auto px-8 py-3.5 bg-white/10 hover:bg-white hover:text-black border border-white/20 text-white font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-full transition"
+        >
+          Explore All Hair Systems
+        </a>
+      </div>
+      <div class="text-xs text-stone-400 pt-2">
+        Shamim Styles – Customised Hair Systems, Delivered to Your Doorstep.
+      </div>
+    </div>
+  </section>
+</BaseLayout>
