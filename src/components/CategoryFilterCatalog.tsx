@@ -156,21 +156,17 @@ export default function CategoryFilterCatalog({
   return (
     <div className="space-y-8">
       {/* Category Header & Introduction - Clean Compact Banner */}
-      <div className="bg-white rounded-2xl p-5 sm:p-6 border border-stone-200/90 shadow-sm relative overflow-hidden">
+      <div className="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/90 shadow-sm relative overflow-hidden">
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h1 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal tracking-tight">
               Hair Patches, Wigs & Accessories
             </h1>
-            <p className="text-stone-600 text-xs sm:text-sm font-medium pt-1">
-              108 Products | 100% Genuine Human Hair
-            </p>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 font-semibold text-xs text-charcoal">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              {filteredProducts.length} Showing
+            <span className="font-semibold text-xs text-stone-600">
+              {filteredProducts.length} Systems
             </span>
           </div>
         </div>
