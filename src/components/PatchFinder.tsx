@@ -380,63 +380,20 @@ export default function PatchFinder() {
         </div>
       ) : (
         /* Recommendation Results Page */
-        <div className="p-6 lg:p-10 space-y-10">
-          {/* Top Recommendation Badge */}
-          <div className="bg-primary/10 border-2 border-primary rounded-2xl p-6 lg:p-8 space-y-6">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div>
-                <span className="px-3 py-1 bg-primary text-charcoal text-xs font-bold rounded-full uppercase tracking-wider">
-                  Recommended For Your Scalp
-                </span>
-                <h3 className="font-serif text-3xl font-bold text-charcoal mt-2">
-                  {recommendedBase} Hair System
-                </h3>
-              </div>
-              <div className="flex flex-wrap gap-3">
-                <div className="bg-white px-4 py-2 rounded-xl shadow-sm border border-stone-200 text-center">
-                  <div className="text-[10px] text-stone-500 uppercase font-semibold">Base Type</div>
-                  <div className="text-sm font-bold text-charcoal">{recommendedBase}</div>
-                </div>
-                <div className="bg-white px-4 py-2 rounded-xl shadow-sm border border-stone-200 text-center">
-                  <div className="text-[10px] text-stone-500 uppercase font-semibold">Suggested Size</div>
-                  <div className="text-sm font-bold text-charcoal">{recommendedSize}</div>
-                </div>
-                <div className="bg-white px-4 py-2 rounded-xl shadow-sm border border-stone-200 text-center">
-                  <div className="text-[10px] text-stone-500 uppercase font-semibold">Density</div>
-                  <div className="text-sm font-bold text-charcoal">{recommendedDensity}</div>
-                </div>
-              </div>
-            </div>
-
-            <p className="text-sm text-stone-700 leading-relaxed">
-              Based on your answers ({answers.pattern?.label} and {answers.sweat?.label}), a <strong>{recommendedBase}</strong> base will provide the optimal balance between featherlight natural breathability, sweat resistance, and seamless hairline blending.
-            </p>
-
-            {/* Direct Action Link to Product Category Page with Filters Pre-Applied */}
-            <div className="pt-2 border-t border-primary/20 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <span className="text-xs text-charcoal font-medium">
-                Want to see all systems matched to size <strong className="text-charcoal">{recommendedSize}</strong> and your preferences?
-              </span>
-              <a
-                href={filteredCategoryUrl}
-                className="w-full sm:w-auto px-5 py-2.5 bg-charcoal hover:bg-black text-white font-bold text-xs rounded-xl transition shadow-sm text-center flex items-center justify-center gap-1.5 shrink-0"
-              >
-                <span>View Filtered {recommendedBase} Collection</span>
-                <span>→</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Top 3 Matching Products */}
+        <div className="p-4 sm:p-6 lg:p-8 space-y-6">
+          {/* Top Matching Products */}
           <div>
             <div className="flex items-center justify-between mb-4">
-              <h4 className="font-serif text-xl font-bold text-charcoal">Top 3 Matching Hair Systems</h4>
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-primary block leading-none">Your Matched Recommendations</span>
+                <h3 className="font-serif text-xl sm:text-2xl font-bold text-charcoal mt-1">Recommended Hair Systems</h3>
+              </div>
               <button onClick={restart} className="text-xs text-primary font-bold hover:underline">
                 ↻ Retake Quiz
               </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {matchingProducts.map((p) => (
                 <div key={p.id} className="border border-stone-200 rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-md transition flex flex-col justify-between">
                   <img src={p.image} alt={p.name} className="w-full h-48 object-cover bg-stone-100" />
@@ -462,12 +419,12 @@ export default function PatchFinder() {
             </div>
 
             {/* Bottom Category Link button */}
-            <div className="mt-6 text-center">
+            <div className="mt-5 text-center">
               <a
                 href={filteredCategoryUrl}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-stone-100 hover:bg-stone-200 text-charcoal font-bold text-xs rounded-xl border border-stone-300 transition"
+                className="inline-flex items-center gap-2 px-6 py-2.5 bg-stone-100 hover:bg-stone-200 text-charcoal font-bold text-xs rounded-xl border border-stone-300 transition"
               >
-                <span>Explore All {recommendedBase} Systems with Your Filters ({recommendedSize})</span>
+                <span>Explore All {recommendedBase} Systems ({recommendedSize})</span>
                 <span>→</span>
               </a>
             </div>

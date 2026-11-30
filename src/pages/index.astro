@@ -35,7 +35,7 @@ const customer = session?.customer || null;
           </h1>
 
           <!-- Two Action Buttons -->
-          <div id="hero-ctas" class="flex flex-wrap items-center gap-3.5 mb-8">
+          <div id="hero-ctas" class="flex flex-wrap items-center gap-3.5 mb-2">
             <a
               href="/patch-finder"
               class="hero-cta-btn px-6 py-3 rounded-full border-2 border-white text-white font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wide hover:bg-white hover:text-black transition-all duration-300 shadow-md inline-flex items-center justify-center"
@@ -48,22 +48,6 @@ const customer = session?.customer || null;
             >
               Explore Systems
             </a>
-          </div>
-
-          <!-- Quick Highlights / Key Guarantees -->
-          <div id="hero-trust-indicators" class="grid grid-cols-3 gap-3 pt-6 border-t border-white/10 max-w-lg text-white/90">
-            <div class="hero-trust-item space-y-0.5">
-              <div class="text-[#D4A04E] font-bold text-sm sm:text-base">100%</div>
-              <div class="text-[10px] sm:text-xs text-white/60 font-medium">Virgin Human Hair</div>
-            </div>
-            <div class="hero-trust-item space-y-0.5">
-              <div class="text-[#D4A04E] font-bold text-sm sm:text-base">Zero Knots</div>
-              <div class="text-[10px] sm:text-xs text-white/60 font-medium">Invisible Scalp Base</div>
-            </div>
-            <div class="hero-trust-item space-y-0.5">
-              <div class="text-[#D4A04E] font-bold text-sm sm:text-base">3 Branches</div>
-              <div class="text-[10px] sm:text-xs text-white/60 font-medium">Kolkata Studios</div>
-            </div>
           </div>
 
         </div>
@@ -110,12 +94,6 @@ const customer = session?.customer || null;
                   Book Visit
                 </a>
               </div>
-            </div>
-
-            <!-- Floating Mini Trust Badge on top-right corner -->
-            <div id="hero-authentic-badge" class="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 bg-[#D4A04E] text-charcoal font-bold text-[10px] sm:text-[11px] px-3.5 py-1.5 rounded-full shadow-lg border-2 border-white flex items-center gap-1.5 font-['Unbounded',sans-serif]">
-              <span>★</span>
-              <span>Authentic Salon</span>
             </div>
 
           </div>
@@ -273,8 +251,6 @@ const customer = session?.customer || null;
           const shamimText = document.getElementById('hero-title-shamim');
           const stylesText = document.getElementById('hero-title-styles');
           const ctaButtons = document.querySelectorAll('.hero-cta-btn');
-          const trustItems = document.querySelectorAll('.hero-trust-item');
-          const authenticBadge = document.getElementById('hero-authentic-badge');
           const craftsmanshipCard = document.getElementById('hero-craftsmanship-card');
 
           // Set initial states safely within GSAP
@@ -288,8 +264,6 @@ const customer = session?.customer || null;
           if (shamimText) gsap.set(shamimText, { opacity: 0, y: 24 });
           if (stylesText) gsap.set(stylesText, { opacity: 0, y: 24 });
           if (ctaButtons.length) gsap.set(ctaButtons, { opacity: 0, y: 16 });
-          if (trustItems.length) gsap.set(trustItems, { opacity: 0, y: 14 });
-          if (authenticBadge) gsap.set(authenticBadge, { opacity: 0, scale: 0.8, y: -10 });
           if (craftsmanshipCard) gsap.set(craftsmanshipCard, { opacity: 0, y: 16 });
 
           // Coordinated Desktop timeline
@@ -352,33 +326,14 @@ const customer = session?.customer || null;
             }, 0.55);
           }
 
-          // 5. Reveal the three trust indicators with a stagger
-          if (trustItems.length) {
-            tl.to(trustItems, {
-              opacity: 1,
-              y: 0,
-              duration: 0.4,
-              stagger: 0.08
-            }, 0.65);
-          }
-
-          // 6. Reveal Authentic Salon badge and Live Craftsmanship overlay card
-          if (authenticBadge) {
-            tl.to(authenticBadge, {
-              opacity: 1,
-              scale: 1,
-              y: 0,
-              duration: 0.45,
-              ease: 'back.out(1.5)'
-            }, 0.75);
-          }
+          // 5. Reveal Live Craftsmanship overlay card
           if (craftsmanshipCard) {
             tl.to(craftsmanshipCard, {
               opacity: 1,
               y: 0,
               duration: 0.5,
               clearProps: 'transform,opacity'
-            }, 0.8);
+            }, 0.7);
           }
 
           return () => {
@@ -390,14 +345,12 @@ const customer = session?.customer || null;
         mm.add("(max-width: 767px)", () => {
           const headline = document.getElementById('hero-headline');
           const ctaButtons = document.querySelectorAll('.hero-cta-btn');
-          const trustItems = document.querySelectorAll('.hero-trust-item');
           const imageFrame = document.getElementById('hero-image-frame');
           const craftsmanshipCard = document.getElementById('hero-craftsmanship-card');
 
           // Initial mobile states
           if (headline) gsap.set(headline, { opacity: 0, y: 18 });
           if (ctaButtons.length) gsap.set(ctaButtons, { opacity: 0, y: 14 });
-          if (trustItems.length) gsap.set(trustItems, { opacity: 0, y: 12 });
           if (imageFrame) {
             gsap.set(imageFrame, {
               clipPath: 'polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)',
@@ -440,24 +393,14 @@ const customer = session?.customer || null;
             }, 0.25);
           }
 
-          // 4. Trust indicators
-          if (trustItems.length) {
-            tl.to(trustItems, {
-              opacity: 1,
-              y: 0,
-              duration: 0.4,
-              stagger: 0.06
-            }, 0.4);
-          }
-
-          // 5. Craftsmanship overlay card
+          // 4. Craftsmanship overlay card
           if (craftsmanshipCard) {
             tl.to(craftsmanshipCard, {
               opacity: 1,
               y: 0,
               duration: 0.45,
               clearProps: 'transform,opacity'
-            }, 0.6);
+            }, 0.5);
           }
 
           return () => {
