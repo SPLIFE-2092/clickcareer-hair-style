@@ -23,6 +23,7 @@ Let's understand what responsible hair patch use actually means.
 Think about wearing a cap regularly. Would you wear the same cap indefinitely without cleaning it? Of course not. Sweat, oil, dust and everyday dirt can accumulate, so regular cleaning is important.
 
 A hair patch also requires attention to hygiene:
+
 - Keeping your scalp clean.
 - Following the recommended cleaning and shampooing routine.
 - Using suitable hair-care products.
@@ -44,6 +45,7 @@ Your scalp still needs regular cleaning, and the hair system needs appropriate c
 ## 3. Regular Servicing Is Not Optional
 
 A hair system needs periodic servicing every 2 to 4 weeks:
+
 - Removing the system safely with solvent.
 - Cleaning the scalp and system base.
 - Checking the condition of the adhesive.
@@ -56,6 +58,7 @@ A hair system needs periodic servicing every 2 to 4 weeks:
 ## 4. What Should You Do If Your Scalp Feels Itchy?
 
 Mild and temporary itching may occasionally occur after heavy sweating in hot or humid climates. If you experience mild itching:
+
 1. Pay attention to when it occurs, particularly after sweating.
 2. Check whether your scalp and hair system need cleaning.
 3. Follow the recommended hygiene and drying routine.
@@ -70,6 +73,7 @@ Mild and temporary itching may occasionally occur after heavy sweating in hot or
 This is the most important safety instruction:
 
 If you notice redness, a rash, swelling, sores, unusual irritation or other concerning changes on your scalp:
+
 - **Stop wearing the hair system immediately.**
 - Do not continue using the same adhesive or attachment method.
 - **Consult a qualified dermatologist.**

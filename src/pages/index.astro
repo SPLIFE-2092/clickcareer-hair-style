@@ -30,9 +30,37 @@ const customer = session?.customer || null;
         <div class="lg:col-span-6 xl:col-span-6 flex flex-col justify-center text-left">
           
           <!-- Primary Headline -->
-          <h1 id="hero-headline" class="text-white font-['Unbounded',sans-serif] font-bold text-4xl sm:text-5xl lg:text-[54px] xl:text-[60px] leading-[1.08] mb-8 drop-shadow-md tracking-tight">
-            <span id="hero-title-shamim" class="inline-block">SHAMIM</span> <span id="hero-title-styles" class="inline-block font-normal italic text-[#D4A04E] ml-1">STYLES</span>
-          </h1>
+          <div class="mb-6 sm:mb-8">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D4A04E]/15 border border-[#D4A04E]/30 text-[#D4A04E] text-xs font-semibold uppercase tracking-wider mb-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#D4A04E] animate-pulse"></span>
+              At-Home Hair Replacement
+            </div>
+            <h1 id="hero-headline" class="text-white font-['Unbounded',sans-serif] font-bold text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] leading-[1.12] mb-3 drop-shadow-md tracking-tight">
+              <span id="hero-title-shamim" class="inline-block">SHAMIM</span> <span id="hero-title-styles" class="inline-block font-normal italic text-[#D4A04E] ml-1">STYLES</span>
+            </h1>
+            <p class="text-lg sm:text-xl lg:text-2xl font-serif text-white/95 font-medium mb-3">
+              Get Your Hair Patch Without Visiting a Salon.
+            </p>
+            <p class="text-xs sm:text-sm text-stone-300 font-light max-w-lg leading-relaxed mb-5">
+              <strong class="text-white font-semibold">Consult. Customise. Delivered.</strong> Experience discreet video consultation, precision guided sizing, and doorstep delivery of natural virgin human hair patches.
+            </p>
+
+            <!-- 3 Core Pillars -->
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs text-stone-300 mb-6">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black/40 border border-white/10">
+                <i class="bi bi-camera-video text-[#D4A04E]"></i>
+                <span>Private Video Consultation</span>
+              </div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black/40 border border-white/10">
+                <i class="bi bi-rulers text-[#22C1C3]"></i>
+                <span>Guided Measurement</span>
+              </div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black/40 border border-white/10">
+                <i class="bi bi-box-seam text-emerald-400"></i>
+                <span>Discreet Doorstep Delivery</span>
+              </div>
+            </div>
+          </div>
 
           <!-- Two Action Buttons -->
           <div id="hero-ctas" class="flex flex-wrap items-center gap-3.5 mb-2">
