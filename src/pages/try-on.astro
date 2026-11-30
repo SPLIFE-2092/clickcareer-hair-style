@@ -47,23 +47,23 @@ const shortsVideos = [
   title="Real Client Hair Transformations | Shamim Hair Wig Expert"
   description="Watch real before-and-after client hair patch transformations, styling sessions, and undetectable hairline results from Hair Stylish Shamim."
 >
-  <div class="py-12 bg-ivory min-h-screen">
-    <div class="container mx-auto px-4 lg:px-8 space-y-10">
+  <div class="pt-6 sm:pt-8 pb-12 bg-ivory min-h-screen">
+    <div class="container mx-auto px-4 lg:px-8">
       
-      {/* Header Section */}
-      <div class="text-center max-w-2xl mx-auto space-y-3">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#c12828]/10 text-[#c12828] text-xs font-bold uppercase tracking-wider">
+      {/* Header Section: Tightened vertical rhythm eliminating dead whitespace */}
+      <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#c12828]/10 text-[#c12828] text-[11px] font-bold uppercase tracking-wider mb-2">
           <span class="w-2 h-2 rounded-full bg-[#c12828] animate-pulse"></span>
           Real Client Transformations
         </span>
         <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Style Gallery</h1>
-        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mt-2 max-w-lg mx-auto">
           Watch real customer transformations, hairline blending, and finished styling sessions direct from Shamim Salon.
         </p>
       </div>
 
       {/* YouTube Shorts Grid */}
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 max-w-6xl mx-auto">
         {shortsVideos.map((video, idx) => (
           <div class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-lg transition duration-300 flex flex-col">
             <div class="relative w-full aspect-[9/16] bg-black">

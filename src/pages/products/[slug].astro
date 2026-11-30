@@ -19,9 +19,9 @@ const related = allProducts.filter(p => (p.category_slug === product.category_sl
 ---
 
 <BaseLayout title={`${product.name} | Shamim Hair Wig Expert`}>
-  <div class="py-12 bg-ivory">
-    <div class="container mx-auto px-4 lg:px-8 space-y-12">
-      <!-- Breadcrumbs -->
+  <div class="pt-4 sm:pt-6 pb-12 bg-ivory">
+    <div class="container mx-auto px-4 lg:px-8 space-y-4 sm:space-y-6">
+      <!-- Breadcrumbs: Compact height eliminating dead space -->
       <nav class="text-xs text-stone-500 flex flex-wrap items-center gap-1.5 sm:gap-2">
         <a href="/" class="hover:text-primary transition shrink-0">Home</a>
         <span class="text-stone-300">/</span>

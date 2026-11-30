@@ -18,27 +18,25 @@ const { Content } = await post.render();
   title={`${post.data.title} | Shamim Hair Wig Expert`}
   description={post.data.excerpt}
 >
-  <div class="py-12 bg-ivory">
-    <div class="container mx-auto px-4 max-w-3xl space-y-8">
+  <div class="pt-4 sm:pt-6 pb-12 bg-ivory">
+    <div class="container mx-auto px-4 max-w-3xl space-y-6">
       <!-- Breadcrumbs -->
       <nav class="text-xs text-stone-500 flex items-center space-x-2">
         <a href="/" class="hover:text-primary">Home</a>
         <span>/</span>
         <a href="/blog" class="hover:text-primary">Blog</a>
         <span>/</span>
-        <span class="text-charcoal font-semibold truncate">{post.data.title}</span>
+        <span class="text-charcoal font-semibold truncate" set:html={post.data.title} />
       </nav>
 
       <!-- Post Header -->
-      <header class="space-y-4 text-center border-b border-stone-200 pb-8">
+      <header class="space-y-3 text-center border-b border-stone-200 pb-6">
         <div class="inline-flex items-center space-x-2 text-xs font-semibold text-primary uppercase tracking-wider">
           <span>{post.data.date}</span>
           <span>•</span>
           <span>By {post.data.author}</span>
         </div>
-        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal leading-tight">
-          {post.data.title}
-        </h1>
+        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal leading-tight" set:html={post.data.title} />
       </header>
 
       <!-- Post Body -->

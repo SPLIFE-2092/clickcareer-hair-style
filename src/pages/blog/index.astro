@@ -12,17 +12,17 @@ const sortedPosts = posts.sort((a, b) => new Date(b.data.date).getTime() - new D
   title="Hair Care, Guides & Patch Education | Shamim Hair Wig Expert"
   description="Expert guides on hair systems, French lace care, DIY re-taping, hair patch vs transplant comparisons, and Indian climate maintenance."
 >
-  <div class="py-12 bg-ivory">
-    <div class="container mx-auto px-4 lg:px-8 space-y-10">
-      <div class="text-center max-w-2xl mx-auto space-y-3">
-        <span class="text-xs font-bold uppercase tracking-widest text-primary">Masterclass & Advice</span>
+  <div class="pt-6 sm:pt-8 pb-12 bg-ivory">
+    <div class="container mx-auto px-4 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-primary block mb-1.5">Masterclass & Advice</span>
         <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Hair System Guides & Care</h1>
-        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mt-2 max-w-lg mx-auto">
           Unfiltered advice and maintenance tips directly from Master Stylist Shamim.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
         {sortedPosts.map((post) => (
           <article class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between group">
             <div class="p-6 space-y-4">
@@ -32,7 +32,7 @@ const sortedPosts = posts.sort((a, b) => new Date(b.data.date).getTime() - new D
               </div>
 
               <h2 class="font-serif text-xl font-bold text-charcoal group-hover:text-primary transition leading-snug">
-                <a href={`/blog/${post.slug}`}>{post.data.title}</a>
+                <a href={`/blog/${post.slug}`} set:html={post.data.title} />
               </h2>
 
               {post.data.excerpt && (
