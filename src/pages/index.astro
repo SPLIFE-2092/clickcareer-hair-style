@@ -126,110 +126,74 @@ const customer = session?.customer || null;
   </section>
 
   <!-- Base Types Categories Section: Compact vertical padding and card heights -->
-  <section id="base-types-section" class="py-10 md:py-12 bg-white border-b border-stone-200">
+  <section id="base-types-section" class="py-8 md:py-10 bg-white border-b border-stone-200">
     <div class="container mx-auto px-4 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-8">
+      <div class="text-center max-w-2xl mx-auto mb-6">
         <h2 id="base-types-heading" class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Choose by Scalp Base Construction</h2>
       </div>
 
       <div id="base-types-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         <!-- Lace -->
-        <a href="/products?category=lace-hair-patches" class="base-type-card group p-4 sm:p-5 rounded-xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition flex flex-col justify-between">
+        <a href="/products?category=lace-hair-patches" class="base-type-card group p-3 sm:p-3.5 rounded-xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition flex flex-col justify-between">
           <div>
-            <!-- Dual Product Images: Base & Model -->
-            <div class="grid grid-cols-2 gap-2 mb-3.5">
-              <div class="relative aspect-square rounded-lg overflow-hidden bg-stone-100 border border-stone-200/80 group-hover:border-primary/40 transition">
+            <!-- Dual Product Images -->
+            <div class="grid grid-cols-2 gap-2 mb-2.5">
+              <div class="aspect-square rounded-lg overflow-hidden bg-stone-100 border border-stone-200/80 group-hover:border-primary/40 transition">
                 <img src="/images/categories/lace-base.webp" alt="Lace Base Construction" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" width="180" height="180" />
-                <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 bg-charcoal/80 backdrop-blur-xs text-white text-[10px] font-semibold rounded uppercase tracking-wider">Base</span>
               </div>
-              <div class="relative aspect-square rounded-lg overflow-hidden bg-stone-100 border border-stone-200/80 group-hover:border-primary/40 transition">
+              <div class="aspect-square rounded-lg overflow-hidden bg-stone-100 border border-stone-200/80 group-hover:border-primary/40 transition">
                 <img src="/images/categories/lace-model.webp" alt="Lace Styled Result" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" width="180" height="180" />
-                <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 bg-primary/95 text-charcoal text-[10px] font-bold rounded uppercase tracking-wider">Model</span>
               </div>
             </div>
-            <h3 class="font-serif text-base font-bold text-charcoal group-hover:text-primary transition">French & Swiss Lace</h3>
-            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
-              Featherlight & ultra-breathable. Maximum airflow for hot gym sessions and humid Indian summers. Bleached invisible knots.
-            </p>
-          </div>
-          <div class="mt-4 text-xs font-bold text-primary flex items-center space-x-1">
-            <span>Explore Lace Patches (8)</span>
-            <span>→</span>
+            <h3 class="font-serif text-base sm:text-lg font-bold text-charcoal group-hover:text-primary transition text-center">French & Swiss Lace</h3>
           </div>
         </a>
 
         <!-- Skin -->
-        <a href="/products?category=skin-base-hair-patches" class="base-type-card group p-4 sm:p-5 rounded-xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition flex flex-col justify-between">
+        <a href="/products?category=skin-base-hair-patches" class="base-type-card group p-3 sm:p-3.5 rounded-xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition flex flex-col justify-between">
           <div>
-            <!-- Dual Product Images: Base & Model -->
-            <div class="grid grid-cols-2 gap-2 mb-3.5">
-              <div class="relative aspect-square rounded-lg overflow-hidden bg-stone-100 border border-stone-200/80 group-hover:border-primary/40 transition">
+            <!-- Dual Product Images -->
+            <div class="grid grid-cols-2 gap-2 mb-2.5">
+              <div class="aspect-square rounded-lg overflow-hidden bg-stone-100 border border-stone-200/80 group-hover:border-primary/40 transition">
                 <img src="/images/categories/skin-base.webp" alt="PU Skin Base Construction" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" width="180" height="180" />
-                <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 bg-charcoal/80 backdrop-blur-xs text-white text-[10px] font-semibold rounded uppercase tracking-wider">Base</span>
               </div>
-              <div class="relative aspect-square rounded-lg overflow-hidden bg-stone-100 border border-stone-200/80 group-hover:border-primary/40 transition">
+              <div class="aspect-square rounded-lg overflow-hidden bg-stone-100 border border-stone-200/80 group-hover:border-primary/40 transition">
                 <img src="/images/categories/skin-model.webp" alt="PU Skin Styled Result" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" width="180" height="180" />
-                <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 bg-primary/95 text-charcoal text-[10px] font-bold rounded uppercase tracking-wider">Model</span>
               </div>
             </div>
-            <h3 class="font-serif text-base font-bold text-charcoal group-hover:text-primary transition">Miracle PU Skin</h3>
-            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
-              0.03mm translucent thin skin that suctions to your scalp. Looks like hair grows directly from your skin. Effortless tape cleanup.
-            </p>
-          </div>
-          <div class="mt-4 text-xs font-bold text-primary flex items-center space-x-1">
-            <span>Explore Skin Toupees (10)</span>
-            <span>→</span>
+            <h3 class="font-serif text-base sm:text-lg font-bold text-charcoal group-hover:text-primary transition text-center">Miracle PU Skin</h3>
           </div>
         </a>
 
         <!-- Monofilament -->
-        <a href="/products?category=monofilament-hair-patches" class="base-type-card group p-4 sm:p-5 rounded-xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition flex flex-col justify-between">
+        <a href="/products?category=monofilament-hair-patches" class="base-type-card group p-3 sm:p-3.5 rounded-xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition flex flex-col justify-between">
           <div>
-            <!-- Dual Product Images: Base & Model -->
-            <div class="grid grid-cols-2 gap-2 mb-3.5">
-              <div class="relative aspect-square rounded-lg overflow-hidden bg-stone-100 border border-stone-200/80 group-hover:border-primary/40 transition">
+            <!-- Dual Product Images -->
+            <div class="grid grid-cols-2 gap-2 mb-2.5">
+              <div class="aspect-square rounded-lg overflow-hidden bg-stone-100 border border-stone-200/80 group-hover:border-primary/40 transition">
                 <img src="/images/categories/mono-base.webp" alt="Monofilament Base Construction" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" width="180" height="180" />
-                <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 bg-charcoal/80 backdrop-blur-xs text-white text-[10px] font-semibold rounded uppercase tracking-wider">Base</span>
               </div>
-              <div class="relative aspect-square rounded-lg overflow-hidden bg-stone-100 border border-stone-200/80 group-hover:border-primary/40 transition">
+              <div class="aspect-square rounded-lg overflow-hidden bg-stone-100 border border-stone-200/80 group-hover:border-primary/40 transition">
                 <img src="/images/categories/mono-model.webp" alt="Monofilament Styled Result" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" width="180" height="180" />
-                <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 bg-primary/95 text-charcoal text-[10px] font-bold rounded uppercase tracking-wider">Model</span>
               </div>
             </div>
-            <h3 class="font-serif text-base font-bold text-charcoal group-hover:text-primary transition">Monofilament Mesh</h3>
-            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
-              The longest-lasting workhorse system. Withstands rough styling, bike helmets, and daily wear for 10–14 months.
-            </p>
-          </div>
-          <div class="mt-4 text-xs font-bold text-primary flex items-center space-x-1">
-            <span>Explore Mono Patches (20)</span>
-            <span>→</span>
+            <h3 class="font-serif text-base sm:text-lg font-bold text-charcoal group-hover:text-primary transition text-center">Monofilament Mesh</h3>
           </div>
         </a>
 
         <!-- Accessories -->
-        <a href="/products?category=hair-patch-tapes-glues-removers" class="base-type-card group p-4 sm:p-5 rounded-xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition flex flex-col justify-between">
+        <a href="/products?category=hair-patch-tapes-glues-removers" class="base-type-card group p-3 sm:p-3.5 rounded-xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition flex flex-col justify-between">
           <div>
-            <!-- Dual Product Images: Tape & Glue -->
-            <div class="grid grid-cols-2 gap-2 mb-3.5">
-              <div class="relative aspect-square rounded-lg overflow-hidden bg-stone-100 border border-stone-200/80 group-hover:border-primary/40 transition">
+            <!-- Dual Product Images -->
+            <div class="grid grid-cols-2 gap-2 mb-2.5">
+              <div class="aspect-square rounded-lg overflow-hidden bg-stone-100 border border-stone-200/80 group-hover:border-primary/40 transition">
                 <img src="/images/categories/tape-product.webp" alt="Walker Tape Hair Adhesive" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" width="180" height="180" />
-                <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 bg-charcoal/80 backdrop-blur-xs text-white text-[10px] font-semibold rounded uppercase tracking-wider">Tape</span>
               </div>
-              <div class="relative aspect-square rounded-lg overflow-hidden bg-stone-100 border border-stone-200/80 group-hover:border-primary/40 transition">
+              <div class="aspect-square rounded-lg overflow-hidden bg-stone-100 border border-stone-200/80 group-hover:border-primary/40 transition">
                 <img src="/images/categories/glue-product.webp" alt="Ghost Bond Hair Glue" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" width="180" height="180" />
-                <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 bg-primary/95 text-charcoal text-[10px] font-bold rounded uppercase tracking-wider">Glue</span>
               </div>
             </div>
-            <h3 class="font-serif text-base font-bold text-charcoal group-hover:text-primary transition">Tapes & Adhesives</h3>
-            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
-              Genuine Walker Ultra Hold Tapes, C-22 Solvents, Ghost Bond glues, and stands for 100% independent DIY maintenance at home.
-            </p>
-          </div>
-          <div class="mt-4 text-xs font-bold text-primary flex items-center space-x-1">
-            <span>Explore Tapes & Glues (22)</span>
-            <span>→</span>
+            <h3 class="font-serif text-base sm:text-lg font-bold text-charcoal group-hover:text-primary transition text-center">Tapes & Adhesives</h3>
           </div>
         </a>
       </div>
