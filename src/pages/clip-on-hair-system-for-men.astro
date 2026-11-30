@@ -1,0 +1,455 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+export const prerender = false;
+
+// 21-Point Checklist Items
+const checklist = [
+  { num: "01", title: "Hair Colour Match", desc: "Strand-to-strand colour matching to minimise visible differences." },
+  { num: "02", title: "Hair Strand Diameter", desc: "Fine, medium, or coarse strands matched to your natural hair texture." },
+  { num: "03", title: "Wave Type", desc: "Straight, soft wave, body wave, or defined curls." },
+  { num: "04", title: "Hairline Shape", desc: "Straight, M-curve, rounded, or slightly receded." },
+  { num: "05", title: "Hairline Density", desc: "Low, medium, or high density, especially around the frontal inch." },
+  { num: "06", title: "Hairline Direction", desc: "Brush-back, left-right, or natural-fall direction." },
+  { num: "07", title: "Whorl Area / Crown Design", desc: "Clockwise, anti-clockwise, or flat crown design." },
+  { num: "08", title: "Overall Hair Direction", desc: "Forward, sideways, or backward, depending on natural growth." },
+  { num: "09", title: "Knotting Technique at Root", desc: "V-loop, injected, single knots, or double knots, depending on base." },
+  { num: "10", title: "Bleached Knots", desc: "Lightened knots for improved scalp realism where applicable." },
+  { num: "11", title: "Base Type", desc: "Swiss lace, PU, hybrid, mono, or lace-front PU-back options." },
+  { num: "12", title: "Base Colour / Scalp Tint", desc: "Selection of a suitable base shade to complement your scalp." },
+  { num: "13", title: "Ventilation Technique", desc: "Flat, semi-lifted, or elevated hair placement to control volume." },
+  { num: "14", title: "Baby Hair Addition", desc: "Short, wispy strands to soften the frontal hairline." },
+  { num: "15", title: "Clip-On / Stick-On Selection", desc: "Attachment method selected according to your lifestyle." },
+  { num: "16", title: "Scalp Mold Accuracy", desc: "POP mold or precision digital measurements for a tailored fit." },
+  { num: "17", title: "Right Hairstyle", desc: "Quiff, pompadour, classic, messy, or another suitable cut." },
+  { num: "18", title: "Right Haircut", desc: "Layering, tapering, fade, and texture blending." },
+  { num: "19", title: "Frontal Transition Zone", desc: "Gradual or slightly irregular transitions for natural realism." },
+  { num: "20", title: "Grey Hair Percentage", desc: "Light, scattered, or blended grey strands where required." },
+  { num: "21", title: "Fade Compatibility", desc: "Side and back blending to complement skin fades or temple fades." }
+];
+
+const comparisonData = [
+  { feature: "Daily Wear", stickOn: "Generally worn continuously (2-4 weeks)", clipOn: "Can be removed daily in 10 seconds" },
+  { feature: "Monthly Servicing", stickOn: "Periodic salon adhesive re-bonding needed", clipOn: "No routine adhesive or salon servicing" },
+  { feature: "Shaving Needed", stickOn: "Requires shaving the crown/top attachment area", clipOn: "Zero shaving required — keep natural hair" },
+  { feature: "Attachment", stickOn: "Liquid adhesives, scalp glues, or tapes", clipOn: "Discreet micro-clips lock onto existing hair" },
+  { feature: "Application", stickOn: "May require professional salon assistance", clipOn: "Easy self-application at home before a mirror" },
+  { feature: "Removal", stickOn: "Requires citrus solvent and careful peeling", clipOn: "Simply click open clips and remove effortlessly" },
+  { feature: "Flexibility", stickOn: "Committed continuous 24/7 wear", clipOn: "Complete freedom: wear only when you want" }
+];
+
+const steps = [
+  {
+    num: "01",
+    title: "Discuss Your Requirements Over a Video Call",
+    desc: "Book a private one-to-one consultation with our experts. Discuss your hair loss pattern, preferred hairstyle, colour, density, and attachment preferences without feeling uncomfortable in a salon."
+  },
+  {
+    num: "02",
+    title: "Receive Our Industry-Grade Measuring Scale",
+    desc: "Getting the right size is essential. We send you our industry-grade measuring scale with instructions to measure the required area at home with live video call guidance."
+  },
+  {
+    num: "03",
+    title: "Customise Your Hair System",
+    desc: "From hairline contour and hair density to strand diameter, texture, wave pattern, and base selection, every detail from our 21-point checklist is tailored for you."
+  },
+  {
+    num: "04",
+    title: "Get Your Finished Product Delivered",
+    desc: "Once your hair system is ready, we deliver the finished unit directly to your doorstep in plain, tamper-proof, discreet packaging. Zero salon visits."
+  }
+];
+
+const faqs = [
+  {
+    q: "What is a clip-on hair system?",
+    a: "A clip-on hair system is a non-surgical hair replacement solution that uses small silicone-padded clips to attach securely to your existing natural hair. It allows you to cover thinning or bald crown areas without using glue or tape."
+  },
+  {
+    q: "Do I need to shave my head?",
+    a: "No! Clip-on systems are specifically designed to preserve and attach onto your existing natural hair. You do not need to shave any part of your scalp."
+  },
+  {
+    q: "Will my partner notice that I am wearing a hair system?",
+    a: "A properly customised clip-on hair system blends seamlessly. Accurate hairline graduation, density matching, strand diameter, and professional haircut blending make it undetectable in normal daily life."
+  },
+  {
+    q: "Can I wear it to the gym?",
+    a: "Yes. Clip-on hair systems are suitable for light-to-moderate everyday activities and workouts. For vigorous sports or heavy sweating, stick-on systems or hybrid tape methods may be recommended."
+  },
+  {
+    q: "Can I swim while wearing a clip-on system?",
+    a: "Clip-on systems are designed to be removable, so they are generally not recommended for swimming or diving. For swimming, an adhesive stick-on system is ideal."
+  },
+  {
+    q: "Will it damage my existing hair?",
+    a: "No, when sized correctly. Our clip-on units use soft silicone-coated micro-teeth clips that grip gently without pulling or stressing your natural hair follicles."
+  },
+  {
+    q: "Does it feel heavy or uncomfortable?",
+    a: "Not at all. We utilize featherlight breathable French lace or fine monofilament bases with genuine human hair, providing full airflow and natural lightness."
+  },
+  {
+    q: "Can I remove my hair system whenever I want?",
+    a: "Yes! That is the primary advantage of a clip-on system. You can wear it during work, meetings, or social events, and unclip it in 10 seconds before sleeping or relaxing."
+  },
+  {
+    q: "How do I get the correct size without visiting a salon?",
+    a: "We ship you our professional contour measuring scale and guide you live over a video consultation, ensuring 100% millimeter precision."
+  },
+  {
+    q: "Do you deliver outside major cities?",
+    a: "Yes, we ship across India with express insured courier delivery in tamper-proof, unbranded packaging."
+  }
+];
+---
+
+<BaseLayout
+  title="Clip-On Hair System for Men Without Shaving – Shamim Styles"
+  description="Get a natural-looking clip-on hair system without shaving your head. Shamim Styles offers private video consultations, guided home measurements and doorstep delivery."
+>
+  <!-- Hero Section -->
+  <section class="relative bg-stone-900 text-white py-16 sm:py-24 overflow-hidden border-b-4 border-[#D4A04E]">
+    <div class="absolute inset-0 bg-radial-gradient from-stone-800/70 to-stone-950 pointer-events-none"></div>
+    <div class="container mx-auto px-4 lg:px-8 relative z-10">
+      <div class="max-w-3xl mx-auto text-center space-y-6">
+
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-xs sm:text-sm text-[#D4A04E] font-semibold">
+          <span class="w-2 h-2 rounded-full bg-[#22C1C3] animate-pulse"></span>
+          <span>Zero Shaving Required • Removable in Seconds</span>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white tracking-tight">
+          Get Hair Loss Coverage <span class="italic text-[#D4A04E]">Without Shaving Your Head</span>
+        </h1>
+
+        <div class="text-sm sm:text-base font-bold text-amber-300 tracking-wide uppercase">
+          Invisible • Comfortable • Secure • Natural-Looking • No Glue • No Shaving
+        </div>
+
+        <p class="text-sm sm:text-base lg:text-lg text-stone-300 leading-relaxed font-normal">
+          What if you could cover thinning hair or crown baldness while keeping 100% of your existing natural hair? With the clip-on hair system from <strong>Shamim Styles</strong>, you enjoy the freedom to wear or remove your hair system whenever you want.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-3">
+          <a
+            href="https://wa.me/917903817049?text=Hello%20Shamim%20Styles%2C%20I%20am%20interested%20in%20the%20Clip-On%20Hair%20System%20(No%20Shaving).%20Please%20guide%20me."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto px-8 py-3.5 bg-[#c12828] hover:bg-[#a01f1f] text-white font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-full shadow-lg transition flex items-center justify-center gap-2"
+          >
+            <i class="bi bi-whatsapp text-sm"></i>
+            <span>Consult on WhatsApp</span>
+          </a>
+          <a
+            href="/patch-finder"
+            class="w-full sm:w-auto px-8 py-3.5 bg-white/10 hover:bg-white hover:text-black border border-white/20 text-white font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-full transition"
+          >
+            Find My Solution
+          </a>
+        </div>
+
+        <!-- Reassurance list -->
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-6 text-xs text-stone-400">
+          <span class="flex items-center gap-1.5"><i class="bi bi-check-circle-fill text-[#D4A04E]"></i> Keep Existing Hair</span>
+          <span class="flex items-center gap-1.5"><i class="bi bi-check-circle-fill text-[#D4A04E]"></i> Remove Daily</span>
+          <span class="flex items-center gap-1.5"><i class="bi bi-check-circle-fill text-[#D4A04E]"></i> Doorstep Delivery</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- The Real Fears Men Have -->
+  <section class="py-12 sm:py-16 bg-ivory border-b border-stone-200">
+    <div class="container mx-auto px-4 lg:px-8 max-w-4xl space-y-8">
+      <div class="text-center space-y-2">
+        <span class="text-xs font-bold text-primary uppercase tracking-widest">Empathy-First Hair Replacement</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
+          The Real Fears Men Have About Hair Replacement
+        </h2>
+        <p class="text-xs sm:text-sm text-stone-600">Every man considering hair replacement has concerns that deserve honest answers.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs space-y-2">
+          <div class="text-primary font-bold text-sm flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-xs">1</span>
+            "I don't want to shave my head"
+          </div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            You want to keep whatever natural hair you still have. Shaving your scalp feels like an irreversible commitment.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs space-y-2">
+          <div class="text-primary font-bold text-sm flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-xs">2</span>
+            "I want it to look 100% natural"
+          </div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            Nobody should be able to distinguish it from your biological hair, even under bright sunlight or close inspection.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs space-y-2">
+          <div class="text-primary font-bold text-sm flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-xs">3</span>
+            "It must stay completely secure"
+          </div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            You don't want to worry about wind, bike helmets, or active movement shifting or dislodging the system.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs space-y-2">
+          <div class="text-primary font-bold text-sm flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-xs">4</span>
+            "Comfort even when touched"
+          </div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            Even if a loved one runs their fingers through your hair, the base should feel featherlight, soft, and undetectable.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-amber-50 border-l-4 border-primary p-4 rounded-r-xl">
+        <p class="text-xs sm:text-sm text-charcoal font-semibold italic m-0">
+          At Shamim Styles, we understand these concerns deeply. Our clip-on hair systems offer a practical, dignified option without requiring you to shave your scalp or apply daily liquid chemical adhesives.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Things Every Man Wants -->
+  <section class="py-14 sm:py-20 bg-white border-b border-stone-200">
+    <div class="container mx-auto px-4 lg:px-8 max-w-5xl">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+        <span class="text-xs font-bold text-primary uppercase tracking-widest">Built For Real Life</span>
+        <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-charcoal">
+          A Clip-On Hair System Gives You Three Things Every Man Wants
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition space-y-3">
+          <div class="w-12 h-12 rounded-xl bg-charcoal text-[#D4A04E] flex items-center justify-center text-2xl font-serif">
+            1
+          </div>
+          <h3 class="font-serif text-lg font-bold text-charcoal">Natural Appearance</h3>
+          <p class="text-xs text-stone-600 leading-relaxed font-normal">
+            A well-designed hair system blends seamlessly into your existing hair. We match hair colour, density, graduated hairline, strand thickness, and growth direction for an undetectable finish.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition space-y-3">
+          <div class="w-12 h-12 rounded-xl bg-charcoal text-[#D4A04E] flex items-center justify-center text-2xl font-serif">
+            2
+          </div>
+          <h3 class="font-serif text-lg font-bold text-charcoal">Scalp-Friendly Comfort</h3>
+          <p class="text-xs text-stone-600 leading-relaxed font-normal">
+            The base material plays an important role in everyday comfort. We select lightweight, breathable French lace or monofilament bases suitable for Indian climate, gym heat, and sensitive scalps.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition space-y-3">
+          <div class="w-12 h-12 rounded-xl bg-charcoal text-[#D4A04E] flex items-center justify-center text-2xl font-serif">
+            3
+          </div>
+          <h3 class="font-serif text-lg font-bold text-charcoal">Secure Attachment</h3>
+          <p class="text-xs text-stone-600 leading-relaxed font-normal">
+            Clip-on systems use pressure-sensitive silicone micro-clips that lock gently onto your surrounding natural hair. Maximum security during the day, instant removal at night.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who is it for -->
+  <section class="py-12 sm:py-16 bg-stone-50 border-b border-stone-200">
+    <div class="container mx-auto px-4 lg:px-8 max-w-4xl space-y-8">
+      <div class="text-center space-y-2">
+        <span class="text-xs font-bold text-primary uppercase tracking-widest">Ideal Candidates</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
+          Clip-On Hair Systems Are Perfect for Men Who...
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-stone-800">
+        <div class="p-4 rounded-xl bg-white border border-stone-200 flex items-center gap-3">
+          <span class="text-emerald-600 font-bold text-base">✓</span>
+          <span>Have thinning hair around the crown or top of the head</span>
+        </div>
+        <div class="p-4 rounded-xl bg-white border border-stone-200 flex items-center gap-3">
+          <span class="text-emerald-600 font-bold text-base">✓</span>
+          <span>Want to retain their existing natural hair without shaving</span>
+        </div>
+        <div class="p-4 rounded-xl bg-white border border-stone-200 flex items-center gap-3">
+          <span class="text-emerald-600 font-bold text-base">✓</span>
+          <span>Are not ready to commit to continuous glue stick-on patches</span>
+        </div>
+        <div class="p-4 rounded-xl bg-white border border-stone-200 flex items-center gap-3">
+          <span class="text-emerald-600 font-bold text-base">✓</span>
+          <span>Prefer the freedom to wear and remove their system at will</span>
+        </div>
+        <div class="p-4 rounded-xl bg-white border border-stone-200 flex items-center gap-3">
+          <span class="text-emerald-600 font-bold text-base">✓</span>
+          <span>Want a 100% non-surgical hair replacement solution</span>
+        </div>
+        <div class="p-4 rounded-xl bg-white border border-stone-200 flex items-center gap-3">
+          <span class="text-emerald-600 font-bold text-base">✓</span>
+          <span>Want instant volume without undergoing expensive transplant surgery</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Step At-Home Service -->
+  <section class="py-14 sm:py-20 bg-white border-b border-stone-200">
+    <div class="container mx-auto px-4 lg:px-8 max-w-4xl space-y-10">
+      <div class="text-center space-y-2">
+        <span class="text-xs font-bold text-primary uppercase tracking-widest">Doorstep Service</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
+          Get Your Custom Clip-On System Without Visiting a Salon
+        </h2>
+        <p class="text-xs sm:text-sm text-stone-600">
+          Why travel to a hair studio when expert craftsmanship can come directly to your doorstep?
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        {steps.map((step) => (
+          <div class="p-5 sm:p-6 rounded-2xl bg-ivory border border-stone-200 flex flex-col sm:flex-row gap-5 items-start">
+            <div class="w-12 h-12 rounded-xl bg-charcoal text-[#D4A04E] font-bold text-lg flex items-center justify-center shrink-0 border border-primary/30">
+              {step.num}
+            </div>
+            <div class="space-y-1.5 flex-1">
+              <h3 class="font-serif text-base sm:text-lg font-bold text-charcoal">{step.title}</h3>
+              <p class="text-xs sm:text-sm text-stone-600 leading-relaxed font-normal">{step.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 21-Point Checklist -->
+  <section class="py-14 sm:py-20 bg-stone-900 text-white border-b border-stone-800">
+    <div class="container mx-auto px-4 lg:px-8 max-w-5xl space-y-10">
+      <div class="text-center max-w-3xl mx-auto space-y-3">
+        <span class="text-xs font-bold text-[#D4A04E] uppercase tracking-widest">Artisan Precision</span>
+        <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
+          Our 21-Point Checklist for a Perfect Hair System
+        </h2>
+        <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+          We don't believe that a natural-looking hair system is simply about attaching hair to a base. It is about getting the millimeter details right.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        {checklist.map((item) => (
+          <div class="p-4 rounded-xl bg-stone-800/80 border border-stone-700/80 space-y-1.5 hover:border-[#D4A04E]/50 transition">
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-primary text-charcoal font-['Unbounded',sans-serif]">
+                {item.num}
+              </span>
+              <h4 class="font-serif font-bold text-white text-xs sm:text-sm truncate">{item.title}</h4>
+            </div>
+            <p class="text-[11px] text-stone-400 leading-snug">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Clip-On vs Stick-On Comparison Table -->
+  <section class="py-14 sm:py-20 bg-white border-b border-stone-200">
+    <div class="container mx-auto px-4 lg:px-8 max-w-4xl space-y-8">
+      <div class="text-center space-y-2">
+        <span class="text-xs font-bold text-primary uppercase tracking-widest">Compare & Choose</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
+          Clip-On vs Stick-On Hair Systems
+        </h2>
+        <p class="text-xs sm:text-sm text-stone-600">Which attachment method matches your daily routine?</p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-charcoal text-white">
+                <th class="p-4 font-serif font-bold uppercase text-xs tracking-wider">Feature</th>
+                <th class="p-4 font-serif font-bold uppercase text-xs tracking-wider text-stone-300">Stick-On System</th>
+                <th class="p-4 font-serif font-bold uppercase text-xs tracking-wider text-[#D4A04E] bg-stone-900">Clip-On System (No Shaving)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200">
+              {comparisonData.map((row) => (
+                <tr class="hover:bg-amber-50/40 transition">
+                  <td class="p-4 font-bold text-charcoal">{row.feature}</td>
+                  <td class="p-4 text-stone-600">{row.stickOn}</td>
+                  <td class="p-4 text-charcoal font-semibold bg-amber-50/30 border-l border-amber-200">{row.clipOn}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section class="py-14 sm:py-20 bg-ivory border-b border-stone-200">
+    <div class="container mx-auto px-4 lg:px-8 max-w-4xl space-y-8">
+      <div class="text-center space-y-2">
+        <span class="text-xs font-bold text-primary uppercase tracking-widest">FAQ</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
+          Frequently Asked Questions About Clip-On Systems
+        </h2>
+      </div>
+
+      <div class="space-y-3.5">
+        {faqs.map((faq) => (
+          <div class="bg-white rounded-xl p-5 border border-stone-200 shadow-xs space-y-2">
+            <h3 class="font-serif text-sm sm:text-base font-bold text-charcoal">{faq.q}</h3>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed font-normal">{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-16 sm:py-20 bg-stone-900 text-white text-center">
+    <div class="container mx-auto px-4 lg:px-8 max-w-3xl space-y-6">
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">
+        Don't Just Hide Hair Loss. Choose a Solution That Fits Your Lifestyle.
+      </h2>
+      <p class="text-sm sm:text-base text-stone-300 leading-relaxed font-normal">
+        You don't have to shave your head, compromise your existing hair, or spend hours traveling to hair salons. Explore a customised clip-on hair system from Shamim Styles.
+      </p>
+      <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a
+          href="https://wa.me/917903817049?text=Hello%20Shamim%20Styles%2C%20I%20am%20ready%20to%20book%20my%20private%20consultation%20for%20a%20Clip-On%20Hair%20System."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full sm:w-auto px-8 py-3.5 bg-[#c12828] hover:bg-[#a01f1f] text-white font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-full shadow-lg transition"
+        >
+          Book Your Private Consultation
+        </a>
+        <a
+          href="/products"
+          class="w-full sm:w-auto px-8 py-3.5 bg-white/10 hover:bg-white hover:text-black border border-white/20 text-white font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-full transition"
+        >
+          Explore All Hair Systems
+        </a>
+      </div>
+      <div class="text-xs text-stone-400 pt-2">
+        Shamim Styles – Your Hair System, Customised for You and Delivered to Your Doorstep.
+      </div>
+    </div>
+  </section>
+</BaseLayout>
