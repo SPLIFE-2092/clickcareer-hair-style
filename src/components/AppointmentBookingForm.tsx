@@ -132,7 +132,7 @@ export default function AppointmentBookingForm() {
           ✓
         </div>
         <div className="space-y-2">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#d6a354]">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#D4A04E]">
             Request Received
           </span>
           <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
@@ -185,7 +185,7 @@ export default function AppointmentBookingForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white rounded-3xl p-6 sm:p-10 border border-stone-200 shadow-xl max-w-2xl mx-auto space-y-6">
+    <form onSubmit={handleSubmit} className="bg-white rounded-3xl p-6 sm:p-8 lg:p-9 border border-stone-200 shadow-xl max-w-xl mx-auto space-y-5">
       
       {error && (
         <div className="p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 font-medium flex items-center gap-2">
@@ -206,7 +206,7 @@ export default function AppointmentBookingForm() {
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="e.g. Rahul Sharma"
-            className="w-full px-4 py-2.5 rounded-xl border border-stone-200 text-xs font-medium text-charcoal focus:ring-2 focus:ring-[#d6a354] focus:border-transparent outline-none transition"
+            className="w-full h-12 px-4 rounded-xl border border-stone-200 text-xs font-medium text-charcoal focus:ring-2 focus:ring-[#D4A04E]/50 focus:border-[#D4A04E] outline-none transition"
           />
         </div>
 
@@ -224,7 +224,7 @@ export default function AppointmentBookingForm() {
               value={mobile}
               onChange={(e) => setMobile(e.target.value)}
               placeholder="98765 43210"
-              className="w-full pl-12 pr-4 py-2.5 rounded-xl border border-stone-200 text-xs font-medium text-charcoal focus:ring-2 focus:ring-[#d6a354] focus:border-transparent outline-none transition"
+              className="w-full h-12 pl-12 pr-4 rounded-xl border border-stone-200 text-xs font-medium text-charcoal focus:ring-2 focus:ring-[#D4A04E]/50 focus:border-[#D4A04E] outline-none transition"
             />
           </div>
         </div>
@@ -239,7 +239,7 @@ export default function AppointmentBookingForm() {
           <select
             value={visitTime}
             onChange={(e) => setVisitTime(e.target.value)}
-            className="w-full px-4 py-2.5 rounded-xl border border-stone-200 text-xs font-medium text-charcoal focus:ring-2 focus:ring-[#d6a354] focus:border-transparent outline-none transition bg-white"
+            className="w-full h-12 px-4 rounded-xl border border-stone-200 text-xs font-medium text-charcoal focus:ring-2 focus:ring-[#D4A04E]/50 focus:border-[#D4A04E] outline-none transition bg-white"
           >
             {TIME_OPTIONS.map((time) => (
               <option key={time} value={time}>
@@ -256,7 +256,7 @@ export default function AppointmentBookingForm() {
           <select
             value={branch}
             onChange={(e) => setBranch(e.target.value)}
-            className="w-full px-4 py-2.5 rounded-xl border border-stone-200 text-xs font-medium text-charcoal focus:ring-2 focus:ring-[#d6a354] focus:border-transparent outline-none transition bg-white"
+            className="w-full h-12 px-4 rounded-xl border border-stone-200 text-xs font-medium text-charcoal focus:ring-2 focus:ring-[#D4A04E]/50 focus:border-[#D4A04E] outline-none transition bg-white"
           >
             {BRANCHES.map((b) => (
               <option key={b} value={b}>
@@ -278,7 +278,7 @@ export default function AppointmentBookingForm() {
           min={today}
           value={visitDate}
           onChange={(e) => setVisitDate(e.target.value)}
-          className="w-full px-4 py-2.5 rounded-xl border border-stone-200 text-xs font-medium text-charcoal focus:ring-2 focus:ring-[#d6a354] focus:border-transparent outline-none transition bg-white"
+          className="w-full h-12 px-4 rounded-xl border border-stone-200 text-xs font-medium text-charcoal focus:ring-2 focus:ring-[#D4A04E]/50 focus:border-[#D4A04E] outline-none transition bg-white"
         />
       </div>
 
@@ -298,13 +298,13 @@ export default function AppointmentBookingForm() {
                 type="button"
                 key={bType}
                 onClick={() => toggleBaseType(bType)}
-                className={`py-2 px-3 rounded-xl text-xs font-semibold text-center transition border ${
+                className={`h-11 px-2.5 rounded-xl text-xs font-semibold text-center transition border flex items-center justify-center truncate ${
                   isSelected
                     ? 'bg-charcoal text-white border-charcoal shadow-xs ring-1 ring-charcoal'
                     : 'bg-stone-50 text-stone-700 border-stone-200 hover:border-stone-400'
                 }`}
               >
-                {bType}
+                <span className="truncate">{bType}</span>
               </button>
             );
           })}
@@ -321,7 +321,7 @@ export default function AppointmentBookingForm() {
           value={comments}
           onChange={(e) => setComments(e.target.value)}
           placeholder="Mention specific hair thinning area, scalp sensitivity, or questions for Hair Stylish Shamim..."
-          className="w-full px-4 py-2.5 rounded-xl border border-stone-200 text-xs font-medium text-charcoal focus:ring-2 focus:ring-[#d6a354] focus:border-transparent outline-none transition"
+          className="w-full p-3.5 rounded-xl border border-stone-200 text-xs font-medium text-charcoal focus:ring-2 focus:ring-[#D4A04E]/50 focus:border-[#D4A04E] outline-none transition"
         ></textarea>
       </div>
 

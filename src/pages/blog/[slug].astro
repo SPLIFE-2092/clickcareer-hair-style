@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getEntry } from 'astro:content';
+import { decodeHtmlEntities } from '../../lib/sanitize';
 
 export const prerender = false;
 
@@ -12,11 +13,12 @@ if (!post) {
 }
 
 const { Content } = await post.render();
+const cleanTitle = decodeHtmlEntities(post.data.title);
 ---
 
 <BaseLayout
-  title={`${post.data.title} | Shamim Hair Wig Expert`}
-  description={post.data.excerpt}
+  title={`${cleanTitle} | Shamim Hair Wig Expert`}
+  description={decodeHtmlEntities(post.data.excerpt || '')}
 >
   <div class="pt-4 sm:pt-6 pb-12 bg-ivory">
     <div class="container mx-auto px-4 max-w-3xl space-y-6">
@@ -26,7 +28,7 @@ const { Content } = await post.render();
         <span>/</span>
         <a href="/blog" class="hover:text-primary">Blog</a>
         <span>/</span>
-        <span class="text-charcoal font-semibold truncate" set:html={post.data.title} />
+        <span class="text-charcoal font-semibold truncate">{cleanTitle}</span>
       </nav>
 
       <!-- Post Header -->
@@ -36,7 +38,9 @@ const { Content } = await post.render();
           <span>•</span>
           <span>By {post.data.author}</span>
         </div>
-        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal leading-tight" set:html={post.data.title} />
+        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal leading-tight">
+          {cleanTitle}
+        </h1>
       </header>
 
       <!-- Post Body -->

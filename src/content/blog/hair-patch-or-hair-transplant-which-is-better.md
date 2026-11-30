@@ -1,5 +1,5 @@
 ---
-title: "Hair Patch or Hair Transplant &#8211; Which is Better?"
+title: "Hair Patch or Hair Transplant – Which is Better?"
 slug: "hair-patch-or-hair-transplant-which-is-better"
 date: "2022-02-11"
 excerpt: "Hair fall is now a common issue around the globe and is a raise of concern for people literally. Some causes for these issues are hereditary, while some are ..."

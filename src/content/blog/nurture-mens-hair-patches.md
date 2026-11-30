@@ -1,5 +1,5 @@
 ---
-title: "How to Nurture Men&#8217;s Hair Patches: Best Practices"
+title: "How to Nurture Men's Hair Patches: Best Practices"
 slug: "nurture-mens-hair-patches"
 date: "2022-02-11"
 excerpt: "Hair is one of the most sensitive parts of human beings that defines their strength psychologically. This strength scatters when one faces hair loss at an ea..."

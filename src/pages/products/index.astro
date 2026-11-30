@@ -72,25 +72,27 @@ if (activeBaseFilter) {
   <div class="pt-4 sm:pt-6 pb-10 bg-ivory min-h-screen">
     <div class="container mx-auto px-4 lg:px-8 space-y-4 sm:space-y-5">
       
-      {/* Main Base Construction / Category Pill Tabs Bar */}
-      <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-        {categoryTabs.map((cat) => {
-          const isSelected = activeBaseFilter 
-            ? cat.baseValue === activeBaseFilter 
-            : (!rawBase && activeCategorySlug === cat.slug);
-          return (
-            <a
-              href={cat.url}
-              class={`px-4 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap shrink-0 ${
-                isSelected
-                  ? 'bg-charcoal text-white shadow-sm ring-1 ring-charcoal'
-                  : 'bg-white text-stone-600 hover:bg-stone-100 hover:text-charcoal border border-stone-200'
-              }`}
-            >
-              {cat.label}
-            </a>
-          );
-        })}
+      {/* Main Base Construction / Category Pill Tabs Bar: Scrollable on mobile, wrapping cluster on desktop */}
+      <div class="relative w-full">
+        <div class="flex items-center gap-2 lg:gap-2.5 overflow-x-auto pb-2 scrollbar-none lg:flex-wrap lg:overflow-visible lg:pb-0">
+          {categoryTabs.map((cat) => {
+            const isSelected = activeBaseFilter 
+              ? cat.baseValue === activeBaseFilter 
+              : (!rawBase && activeCategorySlug === cat.slug);
+            return (
+              <a
+                href={cat.url}
+                class={`px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap shrink-0 ${
+                  isSelected
+                    ? 'bg-charcoal text-white shadow-sm ring-1 ring-charcoal'
+                    : 'bg-white text-stone-600 hover:bg-stone-100 hover:text-charcoal border border-stone-200'
+                }`}
+              >
+                {cat.label}
+              </a>
+            );
+          })}
+        </div>
       </div>
 
       {/* Interactive Two-Column Filter & Discovery Catalog */}

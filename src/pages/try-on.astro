@@ -55,29 +55,43 @@ const shortsVideos = [
         <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Style Gallery</h1>
       </div>
 
-      {/* YouTube Shorts Grid */}
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 max-w-6xl mx-auto">
+      {/* YouTube Shorts Grid: 2 cols on mobile, 3 on sm/md, 4 on lg with tighter 16px gap */}
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 max-w-6xl mx-auto">
         {shortsVideos.map((video, idx) => (
-          <div class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-lg transition duration-300 flex flex-col">
-            <div class="relative w-full aspect-[9/16] bg-black">
+          <div class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-lg transition duration-300 flex flex-col group">
+            {/* Aspect 9/16 Video Frame with warm dark charcoal skeleton pre-load placeholder */}
+            <div class="relative w-full aspect-[9/16] bg-[#1C1C1C] overflow-hidden">
+              <!-- Subtle Centered YouTube Shorts Play Skeleton Indicator -->
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-stone-500 pointer-events-none select-none z-0">
+                <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center backdrop-blur-xs mb-1.5 group-hover:scale-110 transition-transform">
+                  <svg class="w-6 h-6 text-red-500 fill-current ml-0.5" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </div>
+                <span class="text-[10px] font-semibold text-stone-400 tracking-wider uppercase">Loading Short</span>
+              </div>
+
               <iframe
                 src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0&modestbranding=1`}
                 title={`Shamim Hair Transformation ${idx + 1}`}
-                class="w-full h-full border-0"
+                class="relative z-10 w-full h-full border-0 bg-transparent"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowfullscreen
                 loading="lazy"
               ></iframe>
             </div>
-            <div class="p-4 flex items-center justify-between gap-2 border-t border-stone-100 bg-white">
-              <span class="text-xs font-bold text-charcoal">Client Story #{idx + 1}</span>
+
+            {/* Compact Header/Footer Padding: Reduced to p-2.5 */}
+            <div class="p-2.5 flex items-center justify-between gap-1.5 border-t border-stone-100 bg-white">
+              <span class="text-[11px] sm:text-xs font-bold text-charcoal truncate">Story #{idx + 1}</span>
               <a 
                 href={video.url} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                class="text-[11px] font-semibold text-[#c12828] hover:underline inline-flex items-center gap-1"
+                class="text-[10px] sm:text-[11px] font-semibold text-[#c12828] hover:underline inline-flex items-center gap-0.5 shrink-0"
               >
-                Watch on YouTube ↗
+                <span>YouTube</span>
+                <span>↗</span>
               </a>
             </div>
           </div>

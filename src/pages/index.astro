@@ -1,14 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import CartButton from '../components/CartButton';
-import { getFeaturedProducts, getReviews } from '../lib/db';
+import { getReviews } from '../lib/db';
 import { getCustomerSession } from '../lib/customer-auth';
 import { AUTHENTIC_REVIEWS } from '../data/reviews';
 
 export const prerender = false;
 
 const runtimeEnv = (Astro.locals as any).runtime?.env || {};
-const featured = await getFeaturedProducts(runtimeEnv.DB);
 const reviews = await getReviews(runtimeEnv.DB);
 
 const featuredReviews = AUTHENTIC_REVIEWS.filter(r => r.is_featured);
@@ -18,312 +16,112 @@ const session = await getCustomerSession(Astro.request, runtimeEnv.DB);
 const customer = session?.customer || null;
 ---
 
-<BaseLayout hideTopNav={true} hideFooter={true}>
-  <!-- Full Layout Wrapper: Fixed Gold Sidebar (260px) + Main Content (md:ml-[260px]) -->
-  <div class="relative w-full flex flex-col md:flex-row min-h-screen">
-    
-    <!-- Mobile Sticky Header (Visible on screens < md) -->
-    <div class="md:hidden sticky top-0 z-50 bg-[#d6a354] px-4 py-3.5 flex items-center justify-between border-b border-black/10 shadow-md">
-      <div class="flex items-center space-x-3.5">
-        <!-- Hamburger Menu Button -->
-        <button
-          type="button"
-          id="mobile-menu-open-btn"
-          class="p-2 text-black hover:text-white rounded-lg focus:outline-none transition"
-          aria-label="Open Navigation Menu"
-        >
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
+<BaseLayout>
+  <!-- HERO SECTION: Option B - Two-Column Framed Layout for Authentic Portrait Photography -->
+  <section id="hero-section" class="relative w-full bg-[#1C1C1C] overflow-hidden border-b-[6px] border-[#D4A04E] select-none py-10 lg:py-14">
+    <!-- Subtle warm ambient lighting -->
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-[#D4A04E]/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-[#c12828]/10 rounded-full blur-3xl pointer-events-none"></div>
 
-        <!-- Brand Logo: Enlarged for clear visibility -->
-        <a href="/" class="flex items-center space-x-2">
-          <img 
-            src="/images/shamim-ss-monogram.png" 
-            alt="Shamim Styles" 
-            class="h-10 sm:h-11 w-auto object-contain transition-transform hover:scale-105"
-          />
-        </a>
-      </div>
+    <div class="container mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        
+        <!-- Left Column (approx 52%): Headline, Value Propositions, CTAs -->
+        <div class="lg:col-span-6 xl:col-span-6 flex flex-col justify-center text-left">
+          
+          <!-- Primary Headline -->
+          <h1 id="hero-headline" class="text-white font-['Unbounded',sans-serif] font-bold text-4xl sm:text-5xl lg:text-[54px] xl:text-[60px] leading-[1.08] mb-8 drop-shadow-md tracking-tight">
+            <span id="hero-title-shamim" class="inline-block">SHAMIM</span> <span id="hero-title-styles" class="inline-block font-normal italic text-[#D4A04E] ml-1">STYLES</span>
+          </h1>
 
-      <div class="flex items-center space-x-3 sm:space-x-4">
-        <!-- Enlarged Book Now Button -->
-        <a 
-          href="/book-appointment" 
-          class="px-5 py-2 bg-[#c12828] hover:bg-[#a01f1f] text-white text-sm font-bold rounded-full shadow-md transition transform active:scale-95 inline-flex items-center justify-center font-['Unbounded',sans-serif]"
-        >
-          Book
-        </a>
-        <CartButton client:load />
-      </div>
-    </div>
-
-    <!-- Mobile Slide-out Drawer Menu -->
-    <div 
-      id="mobile-menu-drawer" 
-      class="fixed inset-0 z-50 md:hidden pointer-events-none opacity-0 transition-opacity duration-300"
-    >
-      <!-- Backdrop -->
-      <div 
-        id="mobile-menu-backdrop" 
-        class="absolute inset-0 bg-black/60 backdrop-blur-sm"
-      ></div>
-
-      <!-- Drawer Panel -->
-      <div 
-        id="mobile-menu-panel" 
-        class="absolute top-0 bottom-0 left-0 w-[280px] bg-[#d6a354] p-6 flex flex-col justify-between shadow-2xl transform -translate-x-full transition-transform duration-300 ease-out"
-      >
-        <div>
-          <!-- Header with Close Button -->
-          <div class="flex items-center justify-between pb-6 border-b border-black/10">
-            <img 
-              src="/images/shamim-ss-monogram.png" 
-              alt="Shamim Styles" 
-              class="w-14 h-auto object-contain"
-            />
-            <button 
-              type="button" 
-              id="mobile-menu-close-btn"
-              class="p-2 text-black hover:text-white rounded-lg transition"
-              aria-label="Close Navigation Menu"
+          <!-- Two Action Buttons -->
+          <div id="hero-ctas" class="flex flex-wrap items-center gap-3.5 mb-8">
+            <a
+              href="/patch-finder"
+              class="hero-cta-btn px-6 py-3 rounded-full border-2 border-white text-white font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wide hover:bg-white hover:text-black transition-all duration-300 shadow-md inline-flex items-center justify-center"
             >
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
+              Find My Solution
+            </a>
+            <a
+              href="/products"
+              class="hero-cta-btn px-6 py-3 rounded-full bg-[#c12828] hover:bg-[#D4A04E] hover:text-black text-white font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wide transition-all duration-300 shadow-md inline-flex items-center justify-center"
+            >
+              Explore Systems
+            </a>
           </div>
 
-          <!-- Navigation Links -->
-          <nav class="flex flex-col space-y-3 pt-6 font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider">
-            <a 
-              href="/products" 
-              class="py-2.5 px-3 text-black hover:bg-black hover:text-white rounded-xl transition"
-            >
-              All Hair Systems
-            </a>
-            <a 
-              href="/book-appointment" 
-              class="py-2.5 px-3 text-white bg-black/85 rounded-xl transition flex items-center justify-between"
-            >
-              <span>Book Now</span>
-              <span class="w-1.5 h-1.5 rounded-full bg-[#22C1C3] animate-pulse"></span>
-            </a>
-            <a 
-              href="/try-on" 
-              class="py-2.5 px-3 text-black hover:bg-black hover:text-white rounded-xl transition flex items-center gap-2"
-            >
-              <span class="px-1.5 py-0.5 text-[9px] bg-[#c12828] text-white rounded font-black">NEW</span>
-              <span>Style Gallery</span>
-            </a>
-            <a 
-              href="/blog" 
-              class="py-2.5 px-3 text-black hover:bg-black hover:text-white rounded-xl transition"
-            >
-              Hair Care & Guides
-            </a>
-            <a 
-              href={customer ? "/account?tab=wishlist" : "/account/login?return_to=/account?tab=wishlist"} 
-              class="py-2.5 px-3 text-black hover:bg-black hover:text-white rounded-xl transition flex items-center gap-2"
-            >
-              <i class="bi bi-heart text-sm"></i>
-              <span>My Wishlist</span>
-            </a>
-            <a 
-              href={customer ? "/account" : "/account/login"} 
-              class="py-2.5 px-3 text-black hover:bg-black hover:text-white rounded-xl transition flex items-center gap-2"
-            >
-              <i class="bi bi-person text-sm"></i>
-              <span>{customer ? "My Account" : "Sign In"}</span>
-            </a>
-          </nav>
-        </div>
-
-        <!-- Drawer Footer -->
-        <div class="pt-6 border-t border-black/15 text-center space-y-2">
-          <div class="text-[10px] font-semibold text-black/75 uppercase tracking-widest">
-            © 2026 Shamim Salon
+          <!-- Quick Highlights / Key Guarantees -->
+          <div id="hero-trust-indicators" class="grid grid-cols-3 gap-3 pt-6 border-t border-white/10 max-w-lg text-white/90">
+            <div class="hero-trust-item space-y-0.5">
+              <div class="text-[#D4A04E] font-bold text-sm sm:text-base">100%</div>
+              <div class="text-[10px] sm:text-xs text-white/60 font-medium">Virgin Human Hair</div>
+            </div>
+            <div class="hero-trust-item space-y-0.5">
+              <div class="text-[#D4A04E] font-bold text-sm sm:text-base">Zero Knots</div>
+              <div class="text-[10px] sm:text-xs text-white/60 font-medium">Invisible Scalp Base</div>
+            </div>
+            <div class="hero-trust-item space-y-0.5">
+              <div class="text-[#D4A04E] font-bold text-sm sm:text-base">3 Branches</div>
+              <div class="text-[10px] sm:text-xs text-white/60 font-medium">Kolkata Studios</div>
+            </div>
           </div>
+
         </div>
-      </div>
-    </div>
 
-    <!-- LEFT SIDEBAR: Exact 260px width matching 1920px & standard desktop ratio -->
-    <aside class="hidden md:flex md:w-[260px] bg-[#d6a354] flex-col items-center justify-between py-8 px-5 fixed top-0 bottom-0 left-0 z-40 border-r border-black/10 select-none shadow-xl">
-      <!-- Top Brand Logo: Scaled appropriately so it doesn't overpower navigation -->
-      <div class="flex flex-col items-center text-center pt-2">
-        <a href="/" class="block transition-transform hover:scale-105">
-          <img 
-            src="/images/shamim-ss-monogram.png" 
-            alt="Shamim Styles" 
-            class="w-[75px] h-auto object-contain mx-auto"
-          />
-        </a>
-      </div>
-
-      <!-- Navigation Links: Replaced with authentic SkyHair destinations matching user instruction -->
-      <nav class="my-auto py-4 w-full flex flex-col items-center space-y-3.5 px-1">
-        <a 
-          href="/products" 
-          class="w-full text-center py-2 px-3 text-black font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-xl transition-all hover:bg-black hover:text-white"
-        >
-          All Hair Systems
-        </a>
-        <a 
-          href="/book-appointment" 
-          class="w-full text-center py-2 px-3 text-white bg-black/90 font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-xl transition-all hover:bg-black shadow-[0_0_12px_rgba(0,0,0,0.3)] flex items-center justify-center gap-1.5 relative overflow-hidden group animate-bounce-subtle"
-        >
-          <span class="w-2 h-2 rounded-full bg-[#22C1C3] inline-block animate-ping"></span>
-          <span class="relative z-10">Book Now</span>
-        </a>
-        <a 
-          href="/try-on" 
-          class="w-full text-center py-2 px-3 text-black font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-xl transition-all hover:bg-black hover:text-white flex items-center justify-center gap-1.5"
-        >
-          <span class="px-1.5 py-0.5 text-[9px] bg-[#c12828] text-white rounded font-black">NEW</span>
-          <span>Style Gallery</span>
-        </a>
-        <a 
-          href="/blog" 
-          class="w-full text-center py-2 px-3 text-black font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-xl transition-all hover:bg-black hover:text-white"
-        >
-          Hair Care & Guides
-        </a>
-      </nav>
-
-      <!-- Sidebar Footer: Cart, Account & Copyright -->
-      <div class="w-full flex flex-col items-center space-y-2.5 pt-4 border-t border-black/15 text-center">
-        <div class="flex items-center space-x-4">
-          <a
-            href={customer ? "/account?tab=wishlist" : "/account/login?return_to=/account?tab=wishlist"}
-            class="p-1.5 text-black hover:text-white transition"
-            title="Wishlist"
-          >
-            <i class="bi bi-heart text-lg"></i>
-          </a>
-          <a
-            href={customer ? "/account" : "/account/login"}
-            class="p-1.5 text-black hover:text-white transition"
-            title="Account"
-          >
-            <i class="bi bi-person text-xl"></i>
-          </a>
-          <CartButton client:load />
-        </div>
-        <div class="text-[10px] font-semibold text-black/75 uppercase tracking-widest">
-          © 2026 Shamim Salon
-        </div>
-      </div>
-    </aside>
-
-    <!-- RIGHT / MAIN VIEWPORT (Strict md:ml-[260px] width matching sidebar) -->
-    <div class="flex-1 md:ml-[260px] w-full min-w-0">
-
-      <!-- HERO SECTION: Option B - Two-Column Framed Layout for Authentic Portrait Photography -->
-      <section class="relative w-full bg-[#18181b] overflow-hidden border-b-[6px] border-[#d6a354] select-none py-10 lg:py-14">
-        <!-- Subtle warm ambient lighting -->
-        <div class="absolute -top-32 -left-32 w-96 h-96 bg-[#d6a354]/15 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-[#c12828]/10 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="container mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Right Column (approx 48%): Elegant Framed Portrait Photo -->
+        <div class="lg:col-span-6 xl:col-span-6 flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-[420px] sm:max-w-[460px] lg:max-w-[480px]">
             
-            <!-- Left Column (approx 52%): Headline, Value Propositions, CTAs -->
-            <div class="lg:col-span-6 xl:col-span-6 flex flex-col justify-center text-left">
-              
-              <!-- Primary Headline -->
-              <h1 class="text-white font-['Unbounded',sans-serif] font-bold text-4xl sm:text-5xl lg:text-[54px] xl:text-[60px] leading-[1.08] mb-8 drop-shadow-md tracking-tight">
-                SHAMIM <span class="font-normal italic text-[#d6a354] ml-1">STYLES</span>
-              </h1>
+            <!-- Main Image Card Frame: Preserves full uncropped portrait photo with hair patch fitting -->
+            <div id="hero-image-frame" class="relative rounded-3xl overflow-hidden border-[4px] border-[#D4A04E]/40 shadow-2xl bg-black aspect-[3/4] group">
+              <img 
+                id="hero-salon-photo"
+                src="/images/shamim-hero-bg.jpg" 
+                alt="Master Stylist Shamim performing a precision hair patch fitting"
+                class="w-full h-full object-cover object-[center_20%] transition-transform duration-700 group-hover:scale-105"
+                loading="eager"
+              />
+              <!-- Subtle bottom vignette gradient to ground the image -->
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/10 pointer-events-none"></div>
 
-              <!-- Two Action Buttons -->
-              <div class="flex flex-wrap items-center gap-3.5 mb-8">
+              <!-- In-card Floating Authentic Story Pill -->
+              <div id="hero-craftsmanship-card" class="absolute bottom-4 left-4 right-4 bg-black/75 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 flex items-center justify-between text-white shadow-lg">
+                <div>
+                  <div class="text-[10px] font-bold text-[#D4A04E] uppercase tracking-wider">Live Craftsmanship</div>
+                  <div class="text-xs font-semibold text-white/95">Master Stylist Fitting</div>
+                </div>
                 <a
-                  href="/patch-finder"
-                  class="px-6 py-3 rounded-full border-2 border-white text-white font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wide hover:bg-white hover:text-black transition-all duration-300 shadow-md inline-flex items-center justify-center"
+                  href="/book-appointment"
+                  class="px-3.5 py-1.5 bg-[#c12828] hover:bg-[#D4A04E] hover:text-black text-white text-[10px] font-bold font-['Unbounded',sans-serif] uppercase rounded-full transition shadow-sm"
                 >
-                  Find My Solution
-                </a>
-                <a
-                  href="/products"
-                  class="px-6 py-3 rounded-full bg-[#c12828] hover:bg-[#d6a354] hover:text-black text-white font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wide transition-all duration-300 shadow-md inline-flex items-center justify-center"
-                >
-                  Explore Systems
+                  Book Visit
                 </a>
               </div>
-
-              <!-- Quick Highlights / Key Guarantees -->
-              <div class="grid grid-cols-3 gap-3 pt-6 border-t border-white/10 max-w-lg text-white/90">
-                <div class="space-y-0.5">
-                  <div class="text-[#d6a354] font-bold text-sm sm:text-base">100%</div>
-                  <div class="text-[10px] sm:text-xs text-white/60 font-medium">Virgin Human Hair</div>
-                </div>
-                <div class="space-y-0.5">
-                  <div class="text-[#d6a354] font-bold text-sm sm:text-base">Zero Knots</div>
-                  <div class="text-[10px] sm:text-xs text-white/60 font-medium">Invisible Scalp Base</div>
-                </div>
-                <div class="space-y-0.5">
-                  <div class="text-[#d6a354] font-bold text-sm sm:text-base">3 Branches</div>
-                  <div class="text-[10px] sm:text-xs text-white/60 font-medium">Kolkata Studios</div>
-                </div>
-              </div>
-
             </div>
 
-            <!-- Right Column (approx 48%): Elegant Framed Portrait Photo -->
-            <div class="lg:col-span-6 xl:col-span-6 flex justify-center lg:justify-end">
-              <div class="relative w-full max-w-[420px] sm:max-w-[460px] lg:max-w-[480px]">
-                
-                <!-- Main Image Card Frame: Preserves full uncropped portrait photo with hair patch fitting -->
-                <div class="relative rounded-3xl overflow-hidden border-[4px] border-[#d6a354]/40 shadow-2xl bg-black aspect-[3/4] group">
-                  <img 
-                    src="/images/shamim-hero-bg.jpg" 
-                    alt="Master Stylist Shamim performing a precision hair patch fitting"
-                    class="w-full h-full object-cover object-[center_20%] transition-transform duration-700 group-hover:scale-105"
-                    loading="eager"
-                  />
-                  <!-- Subtle bottom vignette gradient to ground the image -->
-                  <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/10 pointer-events-none"></div>
-
-                  <!-- In-card Floating Authentic Story Pill -->
-                  <div class="absolute bottom-4 left-4 right-4 bg-black/75 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 flex items-center justify-between text-white shadow-lg">
-                    <div>
-                      <div class="text-[10px] font-bold text-[#d6a354] uppercase tracking-wider">Live Craftsmanship</div>
-                      <div class="text-xs font-semibold text-white/95">Master Stylist Fitting</div>
-                    </div>
-                    <a
-                      href="/book-appointment"
-                      class="px-3.5 py-1.5 bg-[#c12828] hover:bg-[#d6a354] hover:text-black text-white text-[10px] font-bold font-['Unbounded',sans-serif] uppercase rounded-full transition shadow-sm"
-                    >
-                      Book Visit
-                    </a>
-                  </div>
-                </div>
-
-                <!-- Floating Mini Trust Badge on top-right corner -->
-                <div class="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 bg-[#d6a354] text-charcoal font-bold text-[10px] sm:text-[11px] px-3.5 py-1.5 rounded-full shadow-lg border-2 border-white flex items-center gap-1.5 font-['Unbounded',sans-serif]">
-                  <span>★</span>
-                  <span>Authentic Salon</span>
-                </div>
-
-              </div>
+            <!-- Floating Mini Trust Badge on top-right corner -->
+            <div id="hero-authentic-badge" class="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 bg-[#D4A04E] text-charcoal font-bold text-[10px] sm:text-[11px] px-3.5 py-1.5 rounded-full shadow-lg border-2 border-white flex items-center gap-1.5 font-['Unbounded',sans-serif]">
+              <span>★</span>
+              <span>Authentic Salon</span>
             </div>
 
           </div>
         </div>
-      </section>
+
+      </div>
+    </div>
+  </section>
 
   <!-- Base Types Categories Section: Compact vertical padding and card heights -->
-  <section class="py-10 md:py-12 bg-white border-b border-stone-200">
+  <section id="base-types-section" class="py-10 md:py-12 bg-white border-b border-stone-200">
     <div class="container mx-auto px-4 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-8">
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Choose by Scalp Base Construction</h2>
+        <h2 id="base-types-heading" class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Choose by Scalp Base Construction</h2>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      <div id="base-types-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         <!-- Lace -->
-        <a href="/products?category=lace-hair-patches" class="group p-5 rounded-xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition flex flex-col justify-between">
+        <a href="/products?category=lace-hair-patches" class="base-type-card group p-5 rounded-xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition flex flex-col justify-between">
           <div>
             <div class="w-10 h-10 rounded-lg bg-primary/20 text-charcoal flex items-center justify-center font-serif text-lg font-bold mb-3 group-hover:bg-primary transition">
               L
@@ -340,7 +138,7 @@ const customer = session?.customer || null;
         </a>
 
         <!-- Skin -->
-        <a href="/products?category=skin-base-hair-patches" class="group p-5 rounded-xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition flex flex-col justify-between">
+        <a href="/products?category=skin-base-hair-patches" class="base-type-card group p-5 rounded-xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition flex flex-col justify-between">
           <div>
             <div class="w-10 h-10 rounded-lg bg-primary/20 text-charcoal flex items-center justify-center font-serif text-lg font-bold mb-3 group-hover:bg-primary transition">
               S
@@ -357,7 +155,7 @@ const customer = session?.customer || null;
         </a>
 
         <!-- Monofilament -->
-        <a href="/products?category=monofilament-hair-patches" class="group p-5 rounded-xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition flex flex-col justify-between">
+        <a href="/products?category=monofilament-hair-patches" class="base-type-card group p-5 rounded-xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition flex flex-col justify-between">
           <div>
             <div class="w-10 h-10 rounded-lg bg-primary/20 text-charcoal flex items-center justify-center font-serif text-lg font-bold mb-3 group-hover:bg-primary transition">
               M
@@ -374,7 +172,7 @@ const customer = session?.customer || null;
         </a>
 
         <!-- Accessories -->
-        <a href="/products?category=hair-patch-tapes-glues-removers" class="group p-5 rounded-xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition flex flex-col justify-between">
+        <a href="/products?category=hair-patch-tapes-glues-removers" class="base-type-card group p-5 rounded-xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition flex flex-col justify-between">
           <div>
             <div class="w-10 h-10 rounded-lg bg-primary/20 text-charcoal flex items-center justify-center font-serif text-lg font-bold mb-3 group-hover:bg-primary transition">
               A
@@ -393,75 +191,8 @@ const customer = session?.customer || null;
     </div>
   </section>
 
-  <!-- Featured Products Grid: Optimized vertical card proportions -->
-  <section class="py-10 md:py-14 bg-ivory">
-    <div class="container mx-auto px-4 lg:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
-        <div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Featured Hair Systems</h2>
-        </div>
-        <a href="/products" class="mt-2 sm:mt-0 text-xs font-bold text-primary hover:underline flex items-center space-x-1">
-          <span>View All 108 Products</span>
-          <span>→</span>
-        </a>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
-        {featured.slice(0, 8).map((product) => (
-          <div class="bg-white rounded-xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between group">
-            <div class="relative overflow-hidden aspect-[4/3] bg-stone-100">
-              <img
-                src={product.images[0] || '/images/placeholder.webp'}
-                alt={product.name}
-                loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-              />
-              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-charcoal/80 text-white backdrop-blur text-[9px] font-semibold rounded-full uppercase tracking-wider">
-                {product.base_type}
-              </span>
-              {product.sale_price_inr && (
-                <span class="absolute top-2.5 right-2.5 px-1.5 py-0.5 bg-primary text-charcoal font-bold text-[9px] rounded">
-                  SALE
-                </span>
-              )}
-            </div>
-
-            <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between space-y-3">
-              <div>
-                <span class="text-[10px] text-stone-500 font-medium">{product.category}</span>
-                <h3 class="font-serif font-bold text-charcoal text-sm line-clamp-2 mt-0.5 group-hover:text-primary transition leading-snug">
-                  <a href={`/products/${product.slug}`}>{product.name}</a>
-                </h3>
-              </div>
-
-              <div class="pt-2.5 border-t border-stone-100 flex items-center justify-between">
-                <div>
-                  <div class="text-sm font-bold text-charcoal">
-                    ₹{(product.sale_price_inr || product.price_inr).toLocaleString('en-IN')}
-                  </div>
-                  {product.sale_price_inr && (
-                    <div class="text-[11px] text-stone-400 line-through">
-                      ₹{product.price_inr.toLocaleString('en-IN')}
-                    </div>
-                  )}
-                </div>
-
-                <a
-                  href={`/products/${product.slug}`}
-                  class="px-3 py-1.5 bg-primary hover:bg-primary-hover text-charcoal font-bold text-[11px] rounded-md transition"
-                >
-                  Configure
-                </a>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- Genuine Customer Reviews: Standardized vertical rhythm & padding -->
-  <section class="py-10 md:py-12 bg-stone-100/70 border-t border-stone-200">
+  <section class="py-12 md:py-16 bg-stone-100/70 border-t border-stone-200">
     <div class="container mx-auto px-6 lg:px-12">
       <div class="text-center max-w-2xl mx-auto mb-8">
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Customer Testimonials</h2>
@@ -502,128 +233,322 @@ const customer = session?.customer || null;
     </div>
   </section>
 
-  <!-- Luxury Footer: Resides inside the main container, preventing any sidebar overlap -->
-  <footer class="bg-charcoal text-stone-300 pt-16 pb-12 border-t-4 border-[#d6a354]">
-    <div class="max-w-7xl mx-auto px-6 lg:px-12">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
-        <!-- Col 1: Brand & Craftsmanship -->
-        <div class="space-y-4">
-          <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-charcoal font-serif font-bold text-lg shadow-sm">
-              SS
-            </div>
-            <div class="font-serif text-lg font-bold text-white tracking-wide">
-              Shamim Hair Wig
-            </div>
-          </div>
-          <p class="text-xs text-stone-400 leading-relaxed font-normal">
-            India's premier artisan human hair patch and toupee studio. Specializing in undetectable French lace hairline blending, ultra-thin miracle skin, and zero-maintenance monofilament systems.
-          </p>
-          <div class="text-[11px] text-[#d6a354] font-semibold tracking-wider uppercase">
-            Handcrafted Quality • Undetectable Hairline
-          </div>
-        </div>
+  <script>
+    import { gsap } from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-        <!-- Col 2: Product Offerings -->
-        <div>
-          <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-4 pb-1 border-b border-stone-800">Our Offerings</h4>
-          <ul class="space-y-2 text-xs">
-            <li><a href="/products" class="hover:text-primary transition font-semibold text-white">All Products</a></li>
-            <li><a href="/products?base=Accessory" class="hover:text-primary transition">Accessory</a></li>
-            <li><a href="/products?base=French+Lace" class="hover:text-primary transition">French Lace</a></li>
-            <li><a href="/products?base=Monofilament" class="hover:text-primary transition">Monofilament</a></li>
-            <li><a href="/products?base=Monofilament+Mesh" class="hover:text-primary transition">Monofilament Mesh</a></li>
-            <li><a href="/products?base=Polyurethane+(PU)" class="hover:text-primary transition">Polyurethane (PU)</a></li>
-            <li><a href="/products?base=Silk+Base" class="hover:text-primary transition">Silk Base</a></li>
-            <li><a href="/products?base=Swiss+Lace" class="hover:text-primary transition">Swiss Lace</a></li>
-            <li><a href="/products?base=Thin+Skin" class="hover:text-primary transition">Thin Skin</a></li>
-            <li><a href="/products?base=Wig" class="hover:text-primary transition">Wig</a></li>
-          </ul>
-        </div>
+    // Register ScrollTrigger plugin once safely
+    gsap.registerPlugin(ScrollTrigger);
 
-        <!-- Col 3: Studio Services & Guides -->
-        <div>
-          <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-4 pb-1 border-b border-stone-800">Quick Links</h4>
-          <ul class="space-y-2 text-xs">
-            <li><a href="/patch-finder" class="hover:text-primary transition font-medium text-white flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#22C1C3]"></span> Find My Solution</a></li>
-            <li><a href="/try-on" class="hover:text-primary transition">Hairstyle Transformation Gallery</a></li>
-            <li><a href="/blog" class="hover:text-primary transition">Maintenance & Care Guide</a></li>
-          </ul>
-        </div>
+    // Ensure DOM is ready and handle animations
+    const initPageAnimations = () => {
+      // Respect prefers-reduced-motion
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) {
+        return;
+      }
 
-        <!-- Col 4: Direct Studio Contact -->
-        <div>
-          <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-4 pb-1 border-b border-stone-800">Direct Studio Contact</h4>
-          <p class="text-xs text-stone-400 leading-relaxed mb-3">
-            Speak directly with Hair Stylish Shamim for custom template sizing and consultation.
-          </p>
-          <div class="space-y-2 text-xs">
-            <div class="text-white font-semibold">WhatsApp: <a href="https://wa.me/917903817049" class="text-[#d6a354] hover:underline">+91 79038 17049</a></div>
-            <div class="text-stone-400">Hours: Mon - Sun, 10:00 AM - 8:00 PM IST</div>
-            <div class="text-stone-400">All India Express Courier Delivery</div>
-          </div>
-        </div>
-      </div>
+      // Check for hero section before animating hero
+      const heroSection = document.getElementById('hero-section');
+      const mm = gsap.matchMedia();
 
-      <!-- Bottom Copyright Row -->
-      <div class="mt-12 pt-6 border-t border-stone-800 text-xs text-stone-400 flex flex-col sm:flex-row items-center justify-between gap-3">
-        <p>© 2026 Shamim Hair Wig Expert. All Rights Reserved.</p>
-        <p class="text-stone-500">Private & Confidential • Dispatched in Plain Packaging</p>
-      </div>
-    </div>
-  </footer>
-  </div>
-</div>
+      // ==========================================
+      // 1. HERO ENTRANCE ANIMATION
+      // ==========================================
+      if (heroSection) {
+        // Desktop hero animation: screens >= 768px (md breakpoint where sidebar is visible)
+        mm.add("(min-width: 768px)", () => {
+          const imageFrame = document.getElementById('hero-image-frame');
+          const sidebarLogo = document.getElementById('sidebar-logo');
+          const sidebarNavItems = document.querySelectorAll('#sidebar-nav > a');
+          const shamimText = document.getElementById('hero-title-shamim');
+          const stylesText = document.getElementById('hero-title-styles');
+          const ctaButtons = document.querySelectorAll('.hero-cta-btn');
+          const trustItems = document.querySelectorAll('.hero-trust-item');
+          const authenticBadge = document.getElementById('hero-authentic-badge');
+          const craftsmanshipCard = document.getElementById('hero-craftsmanship-card');
 
-<script>
-  function setupMobileMenu() {
-    const openBtn = document.getElementById('mobile-menu-open-btn');
-    const closeBtn = document.getElementById('mobile-menu-close-btn');
-    const drawer = document.getElementById('mobile-menu-drawer');
-    const backdrop = document.getElementById('mobile-menu-backdrop');
-    const panel = document.getElementById('mobile-menu-panel');
+          // Set initial states safely within GSAP
+          gsap.set(imageFrame, {
+            clipPath: 'polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)',
+            opacity: 0,
+            scale: 0.98
+          });
+          if (sidebarLogo) gsap.set(sidebarLogo, { opacity: 0, y: -10 });
+          if (sidebarNavItems.length) gsap.set(sidebarNavItems, { opacity: 0, x: -10 });
+          if (shamimText) gsap.set(shamimText, { opacity: 0, y: 24 });
+          if (stylesText) gsap.set(stylesText, { opacity: 0, y: 24 });
+          if (ctaButtons.length) gsap.set(ctaButtons, { opacity: 0, y: 16 });
+          if (trustItems.length) gsap.set(trustItems, { opacity: 0, y: 14 });
+          if (authenticBadge) gsap.set(authenticBadge, { opacity: 0, scale: 0.8, y: -10 });
+          if (craftsmanshipCard) gsap.set(craftsmanshipCard, { opacity: 0, y: 16 });
 
-    if (!openBtn || !closeBtn || !drawer || !backdrop || !panel) return;
+          // Coordinated Desktop timeline
+          const tl = gsap.timeline({
+            defaults: { ease: 'power3.out' }
+          });
 
-    function openMenu() {
-      drawer?.classList.remove('pointer-events-none', 'opacity-0');
-      drawer?.classList.add('pointer-events-auto', 'opacity-100');
-      panel?.classList.remove('-translate-x-full');
-      panel?.classList.add('translate-x-0');
-      document.body.style.overflow = 'hidden';
+          // 1. Reveal main salon photo with clip-path mask & subtle zoom
+          if (imageFrame) {
+            tl.to(imageFrame, {
+              clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
+              opacity: 1,
+              scale: 1,
+              duration: 0.9,
+              ease: 'power3.inOut'
+            }, 0.05);
+          }
+
+          // 2. Fade in SS logo and sidebar navigation
+          if (sidebarLogo) {
+            tl.to(sidebarLogo, {
+              opacity: 1,
+              y: 0,
+              duration: 0.5
+            }, 0.2);
+          }
+          if (sidebarNavItems.length) {
+            tl.to(sidebarNavItems, {
+              opacity: 1,
+              x: 0,
+              duration: 0.45,
+              stagger: 0.06
+            }, 0.25);
+          }
+
+          // 3. Reveal SHAMIM and STYLES separately with subtle upward movement
+          if (shamimText) {
+            tl.to(shamimText, {
+              opacity: 1,
+              y: 0,
+              duration: 0.55
+            }, 0.35);
+          }
+          if (stylesText) {
+            tl.to(stylesText, {
+              opacity: 1,
+              y: 0,
+              duration: 0.55
+            }, 0.45);
+          }
+
+          // 4. Reveal both CTA buttons with a short stagger
+          if (ctaButtons.length) {
+            tl.to(ctaButtons, {
+              opacity: 1,
+              y: 0,
+              duration: 0.45,
+              stagger: 0.1,
+              clearProps: 'transform,opacity'
+            }, 0.55);
+          }
+
+          // 5. Reveal the three trust indicators with a stagger
+          if (trustItems.length) {
+            tl.to(trustItems, {
+              opacity: 1,
+              y: 0,
+              duration: 0.4,
+              stagger: 0.08
+            }, 0.65);
+          }
+
+          // 6. Reveal Authentic Salon badge and Live Craftsmanship overlay card
+          if (authenticBadge) {
+            tl.to(authenticBadge, {
+              opacity: 1,
+              scale: 1,
+              y: 0,
+              duration: 0.45,
+              ease: 'back.out(1.5)'
+            }, 0.75);
+          }
+          if (craftsmanshipCard) {
+            tl.to(craftsmanshipCard, {
+              opacity: 1,
+              y: 0,
+              duration: 0.5,
+              clearProps: 'transform,opacity'
+            }, 0.8);
+          }
+
+          return () => {
+            tl.kill();
+          };
+        });
+
+        // Mobile hero animation: screens < 768px (text above image layout preserved)
+        mm.add("(max-width: 767px)", () => {
+          const headline = document.getElementById('hero-headline');
+          const ctaButtons = document.querySelectorAll('.hero-cta-btn');
+          const trustItems = document.querySelectorAll('.hero-trust-item');
+          const imageFrame = document.getElementById('hero-image-frame');
+          const craftsmanshipCard = document.getElementById('hero-craftsmanship-card');
+
+          // Initial mobile states
+          if (headline) gsap.set(headline, { opacity: 0, y: 18 });
+          if (ctaButtons.length) gsap.set(ctaButtons, { opacity: 0, y: 14 });
+          if (trustItems.length) gsap.set(trustItems, { opacity: 0, y: 12 });
+          if (imageFrame) {
+            gsap.set(imageFrame, {
+              clipPath: 'polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)',
+              opacity: 0
+            });
+          }
+          if (craftsmanshipCard) gsap.set(craftsmanshipCard, { opacity: 0, y: 12 });
+
+          const tl = gsap.timeline({
+            defaults: { ease: 'power3.out' }
+          });
+
+          // 1. Headline
+          if (headline) {
+            tl.to(headline, {
+              opacity: 1,
+              y: 0,
+              duration: 0.55
+            }, 0.05);
+          }
+
+          // 2. CTA buttons
+          if (ctaButtons.length) {
+            tl.to(ctaButtons, {
+              opacity: 1,
+              y: 0,
+              duration: 0.45,
+              stagger: 0.08,
+              clearProps: 'transform,opacity'
+            }, 0.25);
+          }
+
+          // 3. Trust indicators
+          if (trustItems.length) {
+            tl.to(trustItems, {
+              opacity: 1,
+              y: 0,
+              duration: 0.4,
+              stagger: 0.06
+            }, 0.4);
+          }
+
+          // 4. Full-width salon photograph below the text
+          if (imageFrame) {
+            tl.to(imageFrame, {
+              clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
+              opacity: 1,
+              duration: 0.75,
+              ease: 'power3.inOut'
+            }, 0.55);
+          }
+
+          // 5. Craftsmanship overlay card
+          if (craftsmanshipCard) {
+            tl.to(craftsmanshipCard, {
+              opacity: 1,
+              y: 0,
+              duration: 0.45,
+              clearProps: 'transform,opacity'
+            }, 0.8);
+          }
+
+          return () => {
+            tl.kill();
+          };
+        });
+      }
+
+      // ==========================================
+      // 2. CHOOSE BY SCALP BASE CONSTRUCTION SECTION
+      // ==========================================
+      const baseTypesSection = document.getElementById('base-types-section');
+      if (baseTypesSection) {
+        // Desktop: Stagger all four cards upon section entering viewport
+        mm.add("(min-width: 768px)", () => {
+          const heading = document.getElementById('base-types-heading');
+          const cards = document.querySelectorAll('.base-type-card');
+
+          // Initial states
+          if (heading) gsap.set(heading, { opacity: 0, y: 20 });
+          if (cards.length) gsap.set(cards, { opacity: 0, y: 28 });
+
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: baseTypesSection,
+              start: 'top 82%',
+              once: true
+            },
+            defaults: { ease: 'power2.out' }
+          });
+
+          // 1. Reveal heading with subtle fade-up
+          if (heading) {
+            tl.to(heading, {
+              opacity: 1,
+              y: 0,
+              duration: 0.5
+            });
+          }
+
+          // 2. Reveal all 4 category cards with a 28px fade-up and staggered timing
+          if (cards.length) {
+            tl.to(cards, {
+              opacity: 1,
+              y: 0,
+              duration: 0.55,
+              stagger: 0.1,
+              clearProps: 'transform,opacity' // Ensure hover effects and pointer events are pristine
+            }, '-=0.2');
+          }
+
+          return () => {
+            tl.kill();
+          };
+        });
+
+        // Mobile: Reveal heading and cards as they enter the viewport
+        mm.add("(max-width: 767px)", () => {
+          const heading = document.getElementById('base-types-heading');
+          const cards = document.querySelectorAll('.base-type-card');
+
+          if (heading) {
+            gsap.set(heading, { opacity: 0, y: 18 });
+            gsap.to(heading, {
+              opacity: 1,
+              y: 0,
+              duration: 0.5,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: heading,
+                start: 'top 88%',
+                once: true
+              }
+            });
+          }
+
+          // In mobile, trigger cards individually or in pairs as they scroll into view
+          cards.forEach((card) => {
+            gsap.set(card, { opacity: 0, y: 26 });
+            gsap.to(card, {
+              opacity: 1,
+              y: 0,
+              duration: 0.5,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 88%',
+                once: true
+              }
+            });
+          });
+        });
+      }
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPageAnimations);
+    } else {
+      initPageAnimations();
     }
-
-    function closeMenu() {
-      panel?.classList.remove('translate-x-0');
-      panel?.classList.add('-translate-x-full');
-      drawer?.classList.remove('pointer-events-auto', 'opacity-100');
-      drawer?.classList.add('pointer-events-none', 'opacity-0');
-      document.body.style.overflow = '';
-    }
-
-    openBtn.addEventListener('click', openMenu);
-    closeBtn.addEventListener('click', closeMenu);
-    backdrop.addEventListener('click', closeMenu);
-  }
-
-  // Setup on initial page load and after Astro page transitions
-  setupMobileMenu();
-  document.addEventListener('astro:page-load', setupMobileMenu);
-</script>
-
-<style>
-  @keyframes bounceSubtle {
-    0%, 100% {
-      transform: translateY(0);
-      box-shadow: 0 0 10px rgba(34, 193, 195, 0.4);
-    }
-    50% {
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 0 18px rgba(34, 193, 195, 0.7);
-    }
-  }
-  .animate-bounce-subtle {
-    animation: bounceSubtle 2.2s infinite ease-in-out;
-  }
-</style>
+  </script>
 </BaseLayout>

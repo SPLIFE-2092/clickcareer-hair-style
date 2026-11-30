@@ -19,19 +19,19 @@ export default function CartDrawer() {
         onClick={closeCart}
       />
 
-      <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-        <div className="w-screen max-w-md bg-white shadow-2xl flex flex-col">
+      <div className="fixed inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
+        <div className="w-screen max-w-md bg-white shadow-2xl flex flex-col pt-[env(safe-area-inset-top,0px)] pb-[env(safe-area-inset-bottom,0px)]">
           {/* Header */}
-          <div className="p-6 border-b border-stone-200 flex items-center justify-between bg-ivory">
+          <div className="px-5 py-4 sm:p-6 border-b border-stone-200 flex items-center justify-between bg-ivory">
             <div className="flex items-center space-x-2">
-              <span className="font-serif text-xl font-bold text-charcoal">Your Shopping Bag</span>
+              <span className="font-serif text-lg sm:text-xl font-bold text-charcoal">Your Shopping Bag</span>
               <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-primary/20 text-charcoal">
                 {items.reduce((s, i) => s + i.quantity, 0)}
               </span>
             </div>
             <button 
               onClick={closeCart}
-              className="p-2 text-stone-500 hover:text-charcoal rounded-full hover:bg-stone-100"
+              className="w-11 h-11 flex items-center justify-center text-stone-500 hover:text-charcoal rounded-full hover:bg-stone-200/60 active:scale-95 transition shrink-0"
               aria-label="Close cart"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

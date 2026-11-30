@@ -235,7 +235,7 @@ export default function PatchFinder() {
 
           {/* Image-card layout for question 1; text-only layout for other questions */}
           {QUESTIONS[currentStep].imageCards ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
               {QUESTIONS[currentStep].options.map((opt) => {
                 const isSelected = answers[QUESTIONS[currentStep].id]?.id === opt.id;
                 return (
@@ -245,9 +245,9 @@ export default function PatchFinder() {
                     onClick={() => handleSelectOption(opt)}
                     aria-pressed={isSelected}
                     className={[
-                      'relative text-left rounded-xl overflow-hidden border-2 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 group bg-white shadow-sm hover:shadow-md flex flex-row sm:flex-col',
+                      'relative text-left rounded-xl overflow-hidden border-2 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 group bg-white shadow-sm hover:shadow-md flex flex-row sm:flex-col min-h-[52px]',
                       isSelected
-                        ? 'border-primary ring-1 ring-primary/40 shadow-md'
+                        ? 'border-primary ring-2 ring-primary bg-primary/10 shadow-md'
                         : 'border-stone-200 hover:border-primary/60'
                     ].join(' ')}
                   >
@@ -283,15 +283,15 @@ export default function PatchFinder() {
                     </div>
 
                     {/* Text content */}
-                    <div className="p-2 sm:p-2.5 flex items-start justify-between gap-2 bg-white flex-1 min-w-0">
+                    <div className="p-3 sm:p-3.5 flex items-start justify-between gap-2 flex-1 min-w-0">
                       <div className="flex-1 min-w-0">
                         <div className={[
                           'font-bold text-xs sm:text-[13px] leading-tight transition',
-                          isSelected ? 'text-primary' : 'text-charcoal group-hover:text-primary'
+                          isSelected ? 'text-charcoal' : 'text-charcoal group-hover:text-primary'
                         ].join(' ')}>
                           {opt.label}
                         </div>
-                        <div className="text-[11px] text-stone-500 mt-0.5 leading-snug line-clamp-2">
+                        <div className="text-[11px] text-stone-500 mt-1 leading-snug line-clamp-2">
                           {opt.desc}
                         </div>
                       </div>
@@ -317,28 +317,35 @@ export default function PatchFinder() {
               })}
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {QUESTIONS[currentStep].options.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => handleSelectOption(opt)}
-                  className="p-5 text-left rounded-xl border border-stone-200 hover:border-primary hover:bg-primary/5 transition duration-150 group flex flex-col justify-between space-y-2 bg-white"
-                >
-                  <div>
-                    <div className="font-bold text-charcoal group-hover:text-primary transition">
-                      {opt.label}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+              {QUESTIONS[currentStep].options.map((opt) => {
+                const isSelected = answers[QUESTIONS[currentStep].id]?.id === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => handleSelectOption(opt)}
+                    className={`min-h-[52px] p-3.5 sm:p-4 text-left rounded-xl border-2 transition duration-150 group flex flex-col justify-between space-y-2 bg-white ${
+                      isSelected
+                        ? 'border-primary ring-2 ring-primary bg-primary/10 shadow-sm'
+                        : 'border-stone-200 hover:border-primary/60 hover:bg-stone-50/80 shadow-xs'
+                    }`}
+                  >
+                    <div>
+                      <div className="font-bold text-sm text-charcoal group-hover:text-primary transition">
+                        {opt.label}
+                      </div>
+                      <div className="text-xs text-stone-500 mt-1 leading-relaxed">
+                        {opt.desc}
+                      </div>
                     </div>
-                    <div className="text-xs text-stone-500 mt-1">
-                      {opt.desc}
+                    <div className="text-xs font-semibold text-primary flex items-center space-x-1 pt-1.5">
+                      <span>{isSelected ? 'Selected' : 'Select'}</span>
+                      <span>→</span>
                     </div>
-                  </div>
-                  <div className="text-xs font-semibold text-primary flex items-center space-x-1 pt-2">
-                    <span>Select</span>
-                    <span>→</span>
-                  </div>
-                </button>
-              ))}
+                  </button>
+                );
+              })}
             </div>
           )}
 

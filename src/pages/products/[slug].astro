@@ -19,7 +19,7 @@ const related = allProducts.filter(p => (p.category_slug === product.category_sl
 ---
 
 <BaseLayout title={`${product.name} | Shamim Hair Wig Expert`}>
-  <div class="pt-4 sm:pt-6 pb-12 bg-ivory">
+  <div class="pt-4 sm:pt-6 pb-20 md:pb-12 bg-ivory">
     <div class="container mx-auto px-4 lg:px-8 space-y-4 sm:space-y-6">
       <!-- Breadcrumbs: Compact height eliminating dead space -->
       <nav class="text-xs text-stone-500 flex flex-wrap items-center gap-1.5 sm:gap-2">
@@ -37,24 +37,40 @@ const related = allProducts.filter(p => (p.category_slug === product.category_sl
       <!-- Main Product View: Desktop 42% gallery / 58% info split -->
       <div class="bg-white rounded-3xl p-6 lg:p-10 border border-stone-200 shadow-sm flex flex-col lg:flex-row gap-8 lg:gap-10 items-start">
         <!-- Left: Image Gallery (Approx. 42% width on desktop) -->
-        <div class="w-full lg:w-[42%] lg:max-w-[42%] shrink-0 space-y-4">
-          <div class="w-full max-h-[420px] sm:max-h-[460px] aspect-[4/3] sm:aspect-square bg-stone-50 rounded-2xl overflow-hidden border border-stone-200 shadow-inner flex items-center justify-center p-3 sm:p-4 group relative">
+        <div class="w-full lg:w-[42%] lg:max-w-[42%] shrink-0 space-y-3 sm:space-y-4">
+          <div class="w-full h-[280px] sm:h-[360px] lg:h-auto lg:max-h-[420px] aspect-square bg-stone-50 rounded-2xl overflow-hidden border border-stone-200 shadow-inner flex items-center justify-center p-3 sm:p-4 group relative">
             <img
-              src={product.images[0] || '/images/placeholder.webp'}
+              src={product.images[0] || '/images/placeholder.svg'}
               alt={product.name}
               id="main-product-image"
-              class="w-full h-full max-h-[390px] object-contain transition-transform duration-300 group-hover:scale-105 cursor-zoom-in"
+              onerror="if (this.src !== window.location.origin + '/images/placeholder.svg') this.src = '/images/placeholder.svg';"
+              class="w-full h-full max-h-[260px] sm:max-h-[340px] lg:max-h-[390px] object-contain transition-transform duration-300 group-hover:scale-105 cursor-zoom-in"
               onclick="this.classList.toggle('scale-125');"
             />
           </div>
 
           {product.images.length > 1 && (
-            <div class="flex gap-2.5 overflow-x-auto pb-1.5 scrollbar-thin">
+            <div class="flex gap-2.5 overflow-x-auto pb-1.5 scrollbar-thin" id="product-thumbnails-container">
               {product.images.map((img, i) => (
                 <button
                   type="button"
-                  onclick={`const main = document.getElementById('main-product-image'); if (main) { main.src = '${img}'; main.classList.remove('scale-125'); }`}
-                  class="w-16 h-16 sm:w-18 sm:h-18 rounded-xl overflow-hidden border-2 border-stone-200 hover:border-primary focus:border-primary transition shrink-0 bg-stone-50 p-1 flex items-center justify-center"
+                  data-thumb-index={i}
+                  data-img-src={img}
+                  onclick={`
+                    const main = document.getElementById('main-product-image');
+                    if (main) { main.src = '${img}'; main.classList.remove('scale-125'); }
+                    document.querySelectorAll('.gallery-thumb-btn').forEach(btn => {
+                      btn.classList.remove('ring-2', 'ring-[#D4A04E]', 'border-[#D4A04E]', 'border-primary');
+                      btn.classList.add('border-stone-200');
+                    });
+                    this.classList.remove('border-stone-200');
+                    this.classList.add('ring-2', 'ring-[#D4A04E]', 'border-[#D4A04E]');
+                  `}
+                  class={`gallery-thumb-btn w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border-2 transition shrink-0 bg-stone-50 p-1 flex items-center justify-center ${
+                    i === 0
+                      ? 'ring-2 ring-[#D4A04E] border-[#D4A04E]'
+                      : 'border-stone-200 hover:border-primary'
+                  }`}
                 >
                   <img src={img} alt={`${product.name} view ${i + 1}`} class="w-full h-full object-contain" />
                 </button>

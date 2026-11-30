@@ -172,10 +172,10 @@ export default function CategoryFilterCatalog({
         </div>
       </div>
 
-      {/* Main Two-Column Discovery Workspace */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Desktop Sidebar Filters */}
-        <aside className="hidden lg:block lg:col-span-3 space-y-6 bg-white p-6 rounded-2xl border border-stone-200 shadow-sm sticky top-24">
+      {/* Main Two-Column Discovery Workspace: 240px Filter Sidebar (w-60) + Responsive Product Grid */}
+      <div className="flex flex-col lg:flex-row gap-6 items-start">
+        {/* Desktop Sidebar Filters: Set to w-60 (240px) */}
+        <aside className="hidden lg:block w-60 shrink-0 space-y-6 bg-white p-5 rounded-2xl border border-stone-200 shadow-sm sticky top-24">
           <div className="flex items-center justify-between pb-4 border-b border-stone-100">
             <h2 className="font-serif font-bold text-lg text-charcoal flex items-center gap-2">
               <svg className="w-4 h-4 text-primary-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -295,7 +295,7 @@ export default function CategoryFilterCatalog({
         </aside>
 
         {/* Right Section: Controls Bar & Product Grid */}
-        <main className="lg:col-span-9 space-y-4">
+        <main className="flex-1 w-full min-w-0 space-y-4">
           {/* Top Controls: Mobile Filter Button & Right-Aligned Sort Dropdown */}
           <div className="flex items-center justify-between gap-4">
             <button
@@ -405,7 +405,7 @@ export default function CategoryFilterCatalog({
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
               {filteredProducts.map(product => {
                 const currentPrice = product.sale_price_inr || product.price_inr;
                 const discount = product.sale_price_inr && product.price_inr > product.sale_price_inr
@@ -415,28 +415,34 @@ export default function CategoryFilterCatalog({
                 return (
                   <div
                     key={product.id}
-                    className="bg-white rounded-lg border border-stone-200 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col justify-between group"
+                    className="bg-white rounded-xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col justify-between group min-w-0"
                   >
-                    {/* Image Area: Compact square ratio for tighter card height */}
-                    <div className="relative overflow-hidden aspect-square bg-stone-100">
+                    {/* Strict Aspect-Square Wrapper with Stone Background & Fallback */}
+                    <div className="relative aspect-square w-full bg-stone-100 rounded-t-xl overflow-hidden shrink-0">
                       <a href={`/products/${product.slug}`} className="block w-full h-full">
                         <img
-                          src={product.images[0] || '/images/placeholder.webp'}
+                          src={product.images[0] || '/images/placeholder.svg'}
                           alt={product.name}
                           loading="lazy"
+                          onError={(e) => {
+                            const target = e.currentTarget;
+                            if (target.src !== window.location.origin + '/images/placeholder.svg') {
+                              target.src = '/images/placeholder.svg';
+                            }
+                          }}
                           className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
                         />
                       </a>
 
                       {/* Explicit Category Tag Badge */}
-                      <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 bg-charcoal/85 text-white backdrop-blur text-[8px] font-semibold rounded uppercase tracking-wider">
+                      <span className="absolute top-2 left-2 px-2 py-0.5 bg-charcoal/85 text-white backdrop-blur text-[9px] font-semibold rounded uppercase tracking-wider">
                         {product.base_construction || product.base_type}
                       </span>
 
                       {/* Top Right: Wishlist Like Button & Discount */}
-                      <div className="absolute top-1.5 right-1.5 flex items-center gap-1 z-10">
+                      <div className="absolute top-2 right-2 flex items-center gap-1.5 z-10">
                         {discount > 0 && (
-                          <span className="px-1 py-0.5 bg-primary text-charcoal font-bold text-[8px] rounded shadow-xs">
+                          <span className="px-1.5 py-0.5 bg-primary text-charcoal font-bold text-[9px] rounded shadow-xs">
                             {discount}% OFF
                           </span>
                         )}

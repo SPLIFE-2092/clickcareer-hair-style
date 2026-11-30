@@ -2,10 +2,35 @@
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
 
+:root {
+  /* Core Design Tokens */
+  --color-brand-gold: #D4A04E;
+  --color-brand-gold-hover: #B88636;
+  --color-brand-ivory: #FAF8F5;
+  --color-brand-charcoal: #1C1C1C;
+  --color-brand-stone: #2F2F2F;
+  --color-brand-crimson: #C12828;
+
+  /* Spacing Tokens */
+  --space-section-sm: 24px;   /* py-6 */
+  --space-section-md: 48px;   /* py-12 */
+  --space-section-lg: 64px;   /* py-16 */
+  --space-card-pad: 20px;     /* p-5 */
+
+  /* Elevation & Radius */
+  --radius-control: 12px;     /* rounded-xl */
+  --radius-card: 16px;        /* rounded-2xl */
+  --radius-dialog: 20px;      /* rounded-3xl */
+
+  /* Layout Max Widths */
+  --container-max: 1280px;    /* max-w-7xl */
+  --content-text-max: 680px;  /* max-w-2xl */
+}
+
 @layer base {
   body {
-    background-color: #FAF8F5;
-    color: #2F2F2F;
+    background-color: var(--color-brand-ivory);
+    color: var(--color-brand-stone);
     font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
@@ -16,9 +41,9 @@
 }
 
 .gold-gradient {
-  background: linear-gradient(135deg, #D4A04E 0%, #B88636 100%);
+  background: linear-gradient(135deg, var(--color-brand-gold) 0%, var(--color-brand-gold-hover) 100%);
 }
 
 .gold-border {
-  border-color: #D4A04E;
+  border-color: var(--color-brand-gold);
 }

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import { decodeHtmlEntities } from '../../lib/sanitize';
 
 export const prerender = false;
 
@@ -16,39 +17,66 @@ const sortedPosts = posts.sort((a, b) => new Date(b.data.date).getTime() - new D
     <div class="container mx-auto px-4 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
         <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Hair System Guides & Care</h1>
+        <p class="text-xs sm:text-sm text-stone-600 mt-2">
+          Practical maintenance advice, attachment tutorials, and styling guides curated by Hair Stylish Shamim.
+        </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-        {sortedPosts.map((post) => (
-          <article class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between group">
-            <div class="p-6 space-y-4">
-              <div class="flex items-center justify-between text-xs text-stone-400">
-                <span>{post.data.date}</span>
-                <span class="text-primary font-semibold">{post.data.author}</span>
+        {sortedPosts.map((post) => {
+          const cleanTitle = decodeHtmlEntities(post.data.title);
+          const cleanExcerpt = decodeHtmlEntities(post.data.excerpt || '');
+          
+          return (
+            <article class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between group">
+              <div>
+                {/* Visual Header Banner */}
+                <div class="h-36 sm:h-40 bg-gradient-to-br from-stone-900 via-charcoal to-stone-800 p-5 flex flex-col justify-between relative overflow-hidden">
+                  <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-[#D4A04E]/15 rounded-full blur-2xl pointer-events-none"></div>
+                  
+                  <div class="flex items-center justify-between z-10">
+                    <span class="px-2.5 py-1 bg-white/10 backdrop-blur-md text-[#D4A04E] text-[10px] font-bold uppercase tracking-wider rounded-md border border-white/10">
+                      Expert Guide
+                    </span>
+                    <span class="text-[11px] text-stone-300 font-medium">{post.data.date}</span>
+                  </div>
+
+                  <div class="z-10 flex items-center space-x-2">
+                    <div class="w-6 h-6 rounded-full bg-[#D4A04E] text-charcoal flex items-center justify-center font-serif font-bold text-xs">
+                      SS
+                    </div>
+                    <span class="text-xs text-stone-200 font-semibold">{post.data.author}</span>
+                  </div>
+                </div>
+
+                {/* Article Body */}
+                <div class="p-6 space-y-3">
+                  <h2 class="font-serif text-lg sm:text-xl font-bold text-charcoal group-hover:text-primary transition leading-snug">
+                    <a href={`/blog/${post.slug}`}>
+                      {cleanTitle}
+                    </a>
+                  </h2>
+
+                  {cleanExcerpt && (
+                    <p class="text-xs text-stone-600 leading-relaxed line-clamp-3 font-normal">
+                      {cleanExcerpt}
+                    </p>
+                  )}
+                </div>
               </div>
 
-              <h2 class="font-serif text-xl font-bold text-charcoal group-hover:text-primary transition leading-snug">
-                <a href={`/blog/${post.slug}`} set:html={post.data.title} />
-              </h2>
-
-              {post.data.excerpt && (
-                <p class="text-xs text-stone-600 leading-relaxed line-clamp-3">
-                  {post.data.excerpt}
-                </p>
-              )}
-            </div>
-
-            <div class="p-6 pt-0">
-              <a
-                href={`/blog/${post.slug}`}
-                class="text-xs font-bold text-primary group-hover:text-primary-hover flex items-center space-x-1"
-              >
-                <span>Read Full Article</span>
-                <span>→</span>
-              </a>
-            </div>
-          </article>
-        ))}
+              <div class="p-6 pt-0">
+                <a
+                  href={`/blog/${post.slug}`}
+                  class="text-xs font-bold text-primary group-hover:text-primary-hover flex items-center space-x-1.5 transition-transform group-hover:translate-x-1"
+                >
+                  <span>Read Full Article</span>
+                  <span>→</span>
+                </a>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </div>
   </div>

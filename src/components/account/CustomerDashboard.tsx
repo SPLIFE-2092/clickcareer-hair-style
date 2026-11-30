@@ -632,18 +632,99 @@ export default function CustomerDashboard({ initialCustomer }: { initialCustomer
             </div>
 
             {wishlist.length === 0 ? (
-              <div className="bg-white rounded-2xl p-12 text-center border border-stone-200 space-y-4">
-                <Heart className="w-12 h-12 mx-auto text-stone-300" />
-                <h4 className="font-serif font-bold text-lg text-charcoal">Your Wishlist is Empty</h4>
-                <p className="text-xs text-stone-500 max-w-sm mx-auto">
-                  Browse our natural human hair systems and tap the heart icon to save items here.
-                </p>
-                <a
-                  href="/products"
-                  className="inline-block px-6 py-2.5 bg-primary hover:bg-primary-hover text-charcoal font-bold rounded-xl text-xs transition"
-                >
-                  Explore Catalog
-                </a>
+              <div className="space-y-8">
+                <div className="bg-white rounded-2xl p-8 sm:p-10 text-center border border-stone-200 space-y-4">
+                  <div className="w-14 h-14 mx-auto rounded-full bg-red-50 flex items-center justify-center text-red-400">
+                    <Heart className="w-7 h-7" />
+                  </div>
+                  <h4 className="font-serif font-bold text-lg text-charcoal">Your Wishlist is Empty</h4>
+                  <p className="text-xs text-stone-500 max-w-sm mx-auto leading-relaxed">
+                    Browse our natural human hair systems and tap the heart icon to save favorite units here.
+                  </p>
+                  <a
+                    href="/products"
+                    className="inline-block px-6 py-2.5 bg-primary hover:bg-primary-hover text-charcoal font-bold rounded-xl text-xs transition shadow-sm"
+                  >
+                    Explore Full Catalog
+                  </a>
+                </div>
+
+                {/* 3 Featured Quick-Add Recommendations */}
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-serif font-bold text-base text-charcoal flex items-center gap-2">
+                      <span>✨</span>
+                      <span>Recommended Hair Systems</span>
+                    </h3>
+                    <a href="/products" className="text-xs font-bold text-primary hover:underline">View All →</a>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    {[
+                      {
+                        id: 3142,
+                        name: 'French Lace Hair Patch for Men',
+                        slug: 'french-lace-hair-patch-for-men',
+                        price: 11999,
+                        base: 'French Lace',
+                        image: '/images/products/french-lace-hair-patch-for-men.webp'
+                      },
+                      {
+                        id: 3180,
+                        name: 'Miracle 0.04mm Thin Skin Hair Patch',
+                        slug: 'miracle-pu-thin-skin-patch',
+                        price: 12999,
+                        base: 'Thin Skin',
+                        image: '/images/products/miracle-pu-thin-skin-patch.webp'
+                      },
+                      {
+                        id: 3160,
+                        name: 'Silk Base Front Lace Hair System',
+                        slug: 'silk-base-front-lace-hair-system',
+                        price: 15999,
+                        base: 'Silk Base',
+                        image: '/images/products/silk-base-front-lace-hair-system.webp'
+                      }
+                    ].map(rec => (
+                      <div key={rec.id} className="bg-white rounded-xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col justify-between group">
+                        <div className="relative aspect-square bg-stone-100 overflow-hidden">
+                          <img
+                            src={rec.image}
+                            alt={rec.name}
+                            onError={(e) => {
+                              const target = e.currentTarget;
+                              if (target.src !== window.location.origin + '/images/placeholder.svg') {
+                                target.src = '/images/placeholder.svg';
+                              }
+                            }}
+                            className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                          />
+                          <span className="absolute top-2 left-2 px-2 py-0.5 bg-charcoal/85 text-white backdrop-blur text-[9px] font-semibold rounded uppercase tracking-wider">
+                            {rec.base}
+                          </span>
+                        </div>
+                        <div className="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
+                          <div>
+                            <h4 className="font-serif font-bold text-charcoal text-xs line-clamp-1 group-hover:text-primary transition">
+                              <a href={`/products/${rec.slug}`}>{rec.name}</a>
+                            </h4>
+                            <div className="text-xs font-bold text-charcoal mt-1">
+                              ₹{rec.price.toLocaleString('en-IN')}
+                            </div>
+                          </div>
+                          <div className="pt-2 border-t border-stone-100 flex items-center justify-between gap-2">
+                            <a
+                              href={`/products/${rec.slug}`}
+                              className="w-full text-center py-1.5 px-3 bg-charcoal hover:bg-stone-800 text-white rounded-lg text-[11px] font-bold transition"
+                            >
+                              View System
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
