@@ -3,8 +3,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 export const prerender = false;
 
-// YouTube Shorts provided by user
-const shortsVideos = [
+export interface StyleGalleryItem {
+  id?: string;
+  title: string;
+  url: string;
+  thumbnail?: string;
+  sourceType?: 'youtube' | 'direct';
+}
+
+// Preserve existing video records, order, and titles
+const rawVideos: StyleGalleryItem[] = [
   {
     id: 'Qm85LZ48wVs',
     title: 'Customer Hair Transformation 1',
@@ -41,6 +49,40 @@ const shortsVideos = [
     url: 'https://www.youtube.com/shorts/LQL3icPVMRQ'
   }
 ];
+
+// Helper to extract YouTube ID from shorts, watch URLs, youtu.be, or existing ID
+function extractYouTubeId(item: StyleGalleryItem): string | null {
+  if (item.id && /^[a-zA-Z0-9_-]{11}$/.test(item.id)) {
+    return item.id;
+  }
+  if (!item.url) return null;
+  const match = item.url.match(/(?:shorts\/|v=|youtu\.be\/|\/embed\/)([a-zA-Z0-9_-]{11})/);
+  return match ? match[1] : null;
+}
+
+// Process videos to derive thumbnail URLs and player configuration
+const galleryVideos = rawVideos.map((video, index) => {
+  const youtubeId = extractYouTubeId(video);
+  const isYouTube = !!youtubeId;
+  const thumbnail = isYouTube 
+    ? `https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`
+    : (video.thumbnail || '/images/placeholder.svg');
+  const fallbackThumbnail = isYouTube
+    ? `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`
+    : '/images/placeholder.svg';
+
+  return {
+    ...video,
+    index,
+    isYouTube,
+    youtubeId,
+    thumbnail,
+    fallbackThumbnail,
+    embedUrl: isYouTube
+      ? `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`
+      : video.url
+  };
+});
 ---
 
 <BaseLayout
@@ -55,35 +97,62 @@ const shortsVideos = [
         <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Style Gallery</h1>
       </div>
 
-      {/* YouTube Shorts Grid: 2 cols on mobile, 3 on sm/md, 4 on lg with tighter 16px gap */}
+      {/* YouTube Shorts Grid: 2 cols on mobile, 3 on sm/md, 4 on lg */}
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 max-w-6xl mx-auto">
-        {shortsVideos.map((video, idx) => (
+        {galleryVideos.map((video) => (
           <div class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-lg transition duration-300 flex flex-col group">
-            {/* Aspect 9/16 Video Frame with warm dark charcoal skeleton pre-load placeholder */}
-            <div class="relative w-full aspect-[9/16] bg-[#1C1C1C] overflow-hidden">
-              <!-- Subtle Centered YouTube Shorts Play Skeleton Indicator -->
-              <div class="absolute inset-0 flex flex-col items-center justify-center text-stone-500 pointer-events-none select-none z-0">
-                <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center backdrop-blur-xs mb-1.5 group-hover:scale-110 transition-transform">
-                  <svg class="w-6 h-6 text-red-500 fill-current ml-0.5" viewBox="0 0 24 24">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
+            
+            {/* Aspect 9/16 Thumbnail-first Click-to-Play Video Card */}
+            <div 
+              class="video-card-container relative w-full aspect-[9/16] bg-black overflow-hidden cursor-pointer select-none"
+              data-youtube-id={video.youtubeId || ''}
+              data-embed-url={video.embedUrl}
+              data-is-youtube={video.isYouTube ? 'true' : 'false'}
+              data-title={video.title}
+              role="button"
+              tabindex="0"
+              aria-label={`Play ${video.title}`}
+            >
+              <!-- Static Content Area (will be replaced or augmented with iframe on click) -->
+              <div class="video-preview-wrapper absolute inset-0 w-full h-full">
+                {/* Thumbnail Image with fallback handler */}
+                <img
+                  src={video.thumbnail}
+                  alt={video.title}
+                  loading="lazy"
+                  class="video-thumbnail w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  onerror={`if (this.src !== '${video.fallbackThumbnail}') { this.src = '${video.fallbackThumbnail}'; } else if (this.src !== '/images/placeholder.svg') { this.src = '/images/placeholder.svg'; }`}
+                />
+
+                {/* Gradient Vignette Overlay for readable contrast */}
+                <div class="video-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/30 pointer-events-none transition-opacity duration-300 group-hover:opacity-80"></div>
+
+                {/* Central Play Button Overlay */}
+                <div class="video-play-btn absolute inset-0 flex flex-col items-center justify-center pointer-events-none transition-transform duration-300 group-hover:scale-110">
+                  <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-red-600/90 text-white shadow-2xl flex items-center justify-center backdrop-blur-xs border-2 border-white/30">
+                    <svg class="w-7 h-7 sm:w-8 sm:h-8 fill-current ml-1" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </div>
+                  <span class="mt-2 text-[11px] font-bold text-white tracking-wide uppercase drop-shadow-md">
+                    Watch Story
+                  </span>
                 </div>
-                <span class="text-[10px] font-semibold text-stone-400 tracking-wider uppercase">Loading Short</span>
+
+                {/* Top YouTube/Shorts indicator badge */}
+                <div class="video-badge absolute top-3 left-3 px-2 py-1 bg-black/60 backdrop-blur-md rounded-md text-[10px] font-semibold text-white/90 border border-white/10 flex items-center gap-1">
+                  <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                  <span>{video.isYouTube ? 'YouTube Short' : 'Video Story'}</span>
+                </div>
               </div>
 
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0&modestbranding=1`}
-                title={`Shamim Hair Transformation ${idx + 1}`}
-                class="relative z-10 w-full h-full border-0 bg-transparent"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen
-                loading="lazy"
-              ></iframe>
+              <!-- Mount container for video player -->
+              <div class="video-player-slot absolute inset-0 w-full h-full hidden z-20"></div>
             </div>
 
-            {/* Compact Header/Footer Padding: Reduced to p-2.5 */}
+            {/* Compact Card Footer */}
             <div class="p-2.5 flex items-center justify-between gap-1.5 border-t border-stone-100 bg-white">
-              <span class="text-[11px] sm:text-xs font-bold text-charcoal truncate">Story #{idx + 1}</span>
+              <span class="text-[11px] sm:text-xs font-bold text-charcoal truncate">Story #{video.index + 1}</span>
               <a 
                 href={video.url} 
                 target="_blank" 
@@ -94,6 +163,7 @@ const shortsVideos = [
                 <span>↗</span>
               </a>
             </div>
+
           </div>
         ))}
       </div>
@@ -124,4 +194,65 @@ const shortsVideos = [
 
     </div>
   </div>
+
+  {/* Client script for zero-overhead Click-to-Play video loading */}
+  <script>
+    function initClickToPlayGallery() {
+      const cards = document.querySelectorAll<HTMLElement>('.video-card-container');
+
+      cards.forEach((card) => {
+        const handlePlay = (e: Event) => {
+          e.preventDefault();
+          e.stopPropagation();
+
+          const slot = card.querySelector<HTMLElement>('.video-player-slot');
+          const preview = card.querySelector<HTMLElement>('.video-preview-wrapper');
+          if (!slot || slot.querySelector('iframe') || slot.querySelector('video')) return;
+
+          const embedUrl = card.dataset.embedUrl;
+          const isYouTube = card.getAttribute('data-is-youtube') === 'true' || card.dataset.isYoutube === 'true';
+          const title = card.dataset.title || 'Video';
+
+          if (!embedUrl) return;
+
+          if (isYouTube) {
+            const iframe = document.createElement('iframe');
+            iframe.src = embedUrl;
+            iframe.title = title;
+            iframe.className = 'w-full h-full border-0';
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            iframe.allowFullscreen = true;
+
+            slot.appendChild(iframe);
+            slot.classList.remove('hidden');
+            if (preview) preview.classList.add('hidden');
+          } else {
+            const videoElem = document.createElement('video');
+            videoElem.src = embedUrl;
+            videoElem.controls = true;
+            videoElem.autoplay = true;
+            videoElem.playsInline = true;
+            videoElem.className = 'w-full h-full object-cover';
+
+            slot.appendChild(videoElem);
+            slot.classList.remove('hidden');
+            if (preview) preview.classList.add('hidden');
+          }
+        };
+
+        card.addEventListener('click', handlePlay);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            handlePlay(e);
+          }
+        });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initClickToPlayGallery);
+    } else {
+      initClickToPlayGallery();
+    }
+  </script>
 </BaseLayout>
