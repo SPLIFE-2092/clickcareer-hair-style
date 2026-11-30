@@ -11,6 +11,11 @@ const BASE_TYPES = [
   'Wig'
 ];
 
+const CONSULTATION_MODES = [
+  { id: 'online', name: 'Online Video Consultation (At Home)', desc: 'Private 1-on-1 video call & guided measurements from your home', icon: '📹' },
+  { id: 'studio', name: 'In-Studio Visit (Kolkata)', desc: 'In-person consultation & scalp inspection at our branches', icon: '🏬' }
+];
+
 const BRANCHES = [
   'Ripon Street',
   'Eliot Road',
@@ -31,6 +36,7 @@ const TIME_OPTIONS = [
 export default function AppointmentBookingForm() {
   const [fullName, setFullName] = useState('');
   const [mobile, setMobile] = useState('');
+  const [consultationMode, setConsultationMode] = useState<'online' | 'studio'>('online');
   const [visitDate, setVisitDate] = useState('');
   const [visitTime, setVisitTime] = useState('06:30 PM');
   const [selectedBases, setSelectedBases] = useState<string[]>([]);
@@ -51,6 +57,10 @@ export default function AppointmentBookingForm() {
         : [...prev, type]
     );
   };
+
+  const selectedDestination = consultationMode === 'online' 
+    ? 'Online Video Consultation (At Home)'
+    : branch;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -73,16 +83,16 @@ export default function AppointmentBookingForm() {
     }
 
     if (!visitDate) {
-      setError('Please select your preferred visit date.');
+      setError('Please select your preferred consultation date.');
       return;
     }
 
     if (!visitTime) {
-      setError('Please select your preferred visit time.');
+      setError('Please select your preferred consultation time.');
       return;
     }
 
-    if (!branch) {
+    if (consultationMode === 'studio' && !branch) {
       setError('Please select a studio branch.');
       return;
     }
@@ -99,7 +109,7 @@ export default function AppointmentBookingForm() {
           visitDate,
           visitTime,
           baseTypes: selectedBases,
-          branch,
+          branch: selectedDestination,
           comments
         })
       });
@@ -149,12 +159,14 @@ export default function AppointmentBookingForm() {
             <span className="font-mono font-bold text-charcoal">{successData.appointmentNumber}</span>
           </div>
           <div className="flex justify-between border-b border-stone-200/60 pb-2">
-            <span className="text-stone-500 font-medium">Scheduled Date & Time:</span>
+            <span className="text-stone-500 font-medium">Scheduled Date & Consultation Time:</span>
             <span className="font-semibold text-charcoal">{visitDate} at {visitTime}</span>
           </div>
           <div className="flex justify-between border-b border-stone-200/60 pb-2">
-            <span className="text-stone-500 font-medium">Selected Branch:</span>
-            <span className="font-semibold text-charcoal">{branch} Studio</span>
+            <span className="text-stone-500 font-medium">Consultation Type:</span>
+            <span className="font-semibold text-charcoal">
+              {consultationMode === 'online' ? '📹 Online Video Consultation (At Home)' : `🏬 In-Studio (${branch} Branch)`}
+            </span>
           </div>
           <div className="flex justify-between pt-1">
             <span className="text-stone-500 font-medium">Current Status:</span>
@@ -172,7 +184,7 @@ export default function AppointmentBookingForm() {
             Back to Home
           </a>
           <a
-            href={`https://wa.me/917903817049?text=${encodeURIComponent(`Hello Shamim Salon, I just requested an appointment (${successData.appointmentNumber}) for ${visitDate} at ${branch}.`)}`}
+            href={`https://wa.me/917903817049?text=${encodeURIComponent(`Hello Shamim Styles, I just requested a consultation (${successData.appointmentNumber}) for ${visitDate} at ${visitTime} (${selectedDestination}).`)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#c12828] text-xs font-bold text-white hover:bg-[#a01f1f] transition shadow-md"
@@ -193,6 +205,43 @@ export default function AppointmentBookingForm() {
           <span>{error}</span>
         </div>
       )}
+
+      {/* Consultation Mode Selection (Online vs In-Studio) */}
+      <div>
+        <label className="block text-xs font-bold uppercase tracking-wider text-charcoal mb-2">
+          Consultation Format <span className="text-red-500">*</span>
+        </label>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {CONSULTATION_MODES.map((mode) => {
+            const isSelected = consultationMode === mode.id;
+            return (
+              <button
+                type="button"
+                key={mode.id}
+                onClick={() => setConsultationMode(mode.id as 'online' | 'studio')}
+                className={`p-3.5 rounded-2xl text-left border transition relative flex items-start gap-3 ${
+                  isSelected
+                    ? 'border-[#D4A04E] bg-stone-900 text-white shadow-md ring-2 ring-[#D4A04E]/50'
+                    : 'border-stone-200 bg-stone-50/70 text-charcoal hover:border-stone-300'
+                }`}
+              >
+                <span className="text-2xl mt-0.5">{mode.icon}</span>
+                <div className="flex-1">
+                  <div className={`text-xs font-bold ${isSelected ? 'text-white' : 'text-charcoal'}`}>
+                    {mode.id === 'online' ? 'Online Video Consultation' : 'In-Studio Visit'}
+                  </div>
+                  <div className={`text-[11px] leading-tight mt-1 ${isSelected ? 'text-stone-300' : 'text-stone-500'}`}>
+                    {mode.desc}
+                  </div>
+                </div>
+                {isSelected && (
+                  <span className="w-2 h-2 rounded-full bg-[#D4A04E] mt-1.5 shrink-0 animate-pulse"></span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
       {/* Row 1: Full Name & Mobile */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -230,11 +279,11 @@ export default function AppointmentBookingForm() {
         </div>
       </div>
 
-      {/* Row 2: Preferred Visit Time & Select Branch */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {/* Row 2: Consultation Time & Optional Studio Branch */}
+      <div className={`grid grid-cols-1 ${consultationMode === 'studio' ? 'sm:grid-cols-2' : ''} gap-4`}>
         <div>
           <label className="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">
-            Preferred Visit Time <span className="text-red-500">*</span>
+            Consultation Time <span className="text-red-500">*</span>
           </label>
           <select
             value={visitTime}
@@ -249,28 +298,30 @@ export default function AppointmentBookingForm() {
           </select>
         </div>
 
-        <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">
-            Select Branch <span className="text-red-500">*</span>
-          </label>
-          <select
-            value={branch}
-            onChange={(e) => setBranch(e.target.value)}
-            className="w-full h-12 px-4 rounded-xl border border-stone-200 text-xs font-medium text-charcoal focus:ring-2 focus:ring-[#D4A04E]/50 focus:border-[#D4A04E] outline-none transition bg-white"
-          >
-            {BRANCHES.map((b) => (
-              <option key={b} value={b}>
-                {b}
-              </option>
-            ))}
-          </select>
-        </div>
+        {consultationMode === 'studio' && (
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">
+              Select Studio Branch <span className="text-red-500">*</span>
+            </label>
+            <select
+              value={branch}
+              onChange={(e) => setBranch(e.target.value)}
+              className="w-full h-12 px-4 rounded-xl border border-stone-200 text-xs font-medium text-charcoal focus:ring-2 focus:ring-[#D4A04E]/50 focus:border-[#D4A04E] outline-none transition bg-white"
+            >
+              {BRANCHES.map((b) => (
+                <option key={b} value={b}>
+                  {b} Studio (Kolkata)
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
       </div>
 
-      {/* Row 3: Preferred Visit Date */}
+      {/* Row 3: Consultation Date */}
       <div>
         <label className="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">
-          Preferred Visit Date <span className="text-red-500">*</span>
+          {consultationMode === 'online' ? 'Preferred Video Call Date' : 'Preferred Visit Date'} <span className="text-red-500">*</span>
         </label>
         <input
           type="date"
@@ -286,7 +337,7 @@ export default function AppointmentBookingForm() {
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <label className="text-xs font-bold uppercase tracking-wider text-charcoal">
-            Hair System / Base Type
+            Hair System / Base Type of Interest
           </label>
           <span className="text-[10px] text-stone-500 font-medium">Select all that apply</span>
         </div>
@@ -320,14 +371,21 @@ export default function AppointmentBookingForm() {
           rows={3}
           value={comments}
           onChange={(e) => setComments(e.target.value)}
-          placeholder="Mention specific hair thinning area, scalp sensitivity, or questions for Hair Stylish Shamim..."
+          placeholder={
+            consultationMode === 'online'
+              ? "Tell us about your hair goals, hairline preferences, or preferred video platform (WhatsApp / Google Meet)..."
+              : "Mention specific hair thinning area, scalp sensitivity, or questions for Hair Stylish Shamim..."
+          }
           className="w-full p-3.5 rounded-xl border border-stone-200 text-xs font-medium text-charcoal focus:ring-2 focus:ring-[#D4A04E]/50 focus:border-[#D4A04E] outline-none transition"
         ></textarea>
       </div>
 
       {/* Notice Banner */}
       <div className="p-3 bg-stone-50 rounded-xl border border-stone-200/80 text-[11px] text-stone-500 leading-relaxed">
-        <strong>Studio Note:</strong> Submitting this form requests your preferred slot. Our Hair Stylish will reach out via call or WhatsApp to confirm time and stylist availability.
+        <strong>{consultationMode === 'online' ? 'Online Consultation Note:' : 'Studio Note:'}</strong>{' '}
+        {consultationMode === 'online'
+          ? 'Submitting this form reserves your preferred online slot. Master Stylist Shamim will connect with you via WhatsApp or phone call with video consultation link and measuring guidance.'
+          : 'Submitting this form requests your preferred studio slot. Our Hair Stylish will reach out via call or WhatsApp to confirm time and stylist availability.'}
       </div>
 
       {/* Submit Button */}
@@ -342,7 +400,7 @@ export default function AppointmentBookingForm() {
             <span>Recording Request...</span>
           </>
         ) : (
-          <span>Request Appointment</span>
+          <span>{consultationMode === 'online' ? 'Request Online Consultation' : 'Request Studio Appointment'}</span>
         )}
       </button>
 

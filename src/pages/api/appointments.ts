@@ -15,8 +15,9 @@ const VALID_BASE_TYPES = [
   'Wig'
 ];
 
-// Allowed Branches
+// Allowed Branches / Consultation Types
 const VALID_BRANCHES = [
+  'Online Video Consultation (At Home)',
   'Ripon Street',
   'Eliot Road',
   'Park Street'
@@ -90,7 +91,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     if (!visitTime || typeof visitTime !== 'string' || visitTime.trim().length === 0) {
       return new Response(JSON.stringify({
         success: false,
-        error: 'Please select a preferred visit time.'
+        error: 'Please select a preferred consultation time.'
       }), {
         status: 400,
         headers: { 'Content-Type': 'application/json' }
@@ -101,7 +102,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     if (!branch || !VALID_BRANCHES.includes(branch)) {
       return new Response(JSON.stringify({
         success: false,
-        error: 'Please select an authorized studio branch (Ripon Street, Eliot Road, or Park Street).'
+        error: 'Please select an authorized consultation type or studio branch.'
       }), {
         status: 400,
         headers: { 'Content-Type': 'application/json' }
