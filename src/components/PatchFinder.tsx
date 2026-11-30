@@ -221,11 +221,11 @@ export default function PatchFinder() {
 
   return (
     <div className="bg-white rounded-2xl shadow-lg border border-stone-200 overflow-hidden max-w-4xl mx-auto">
-      {/* Header bar - Compacted to ~18-20px vertical padding */}
+      {/* Header bar - Clean progress tracking */}
       <div className="bg-ivory border-b border-stone-200 px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between">
         <div>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-primary block leading-none">60-Second Consultation</span>
-          <h2 className="font-serif text-base sm:text-lg font-bold text-charcoal leading-tight mt-0.5">Find Your Ideal Hair System</h2>
+          <span className="text-[10px] font-bold uppercase tracking-wider text-primary block leading-none">Personalized Consultation</span>
+          <h2 className="font-serif text-base sm:text-lg font-bold text-charcoal leading-tight mt-0.5">Find Your Hair Solution</h2>
         </div>
         <div className="text-right">
           <div className="flex items-center justify-end gap-1.5">
