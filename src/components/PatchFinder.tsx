@@ -191,8 +191,9 @@ export default function PatchFinder() {
       const size = newAnswers.pattern?.baseScore?.size || '8x6';
       const density = newAnswers.density?.density || 'Medium (120%)';
       const pattern = newAnswers.pattern?.label || '';
+      const budget = newAnswers.budget?.label || '';
       
-      const onboardingUrl = `/book-appointment?base=${encodeURIComponent(base)}&size=${encodeURIComponent(size)}&density=${encodeURIComponent(density)}&pattern=${encodeURIComponent(pattern)}`;
+      const onboardingUrl = `/book-appointment?base=${encodeURIComponent(base)}&size=${encodeURIComponent(size)}&density=${encodeURIComponent(density)}&pattern=${encodeURIComponent(pattern)}&budget=${encodeURIComponent(budget)}`;
       
       if (typeof window !== 'undefined') {
         window.location.href = onboardingUrl;
@@ -217,8 +218,9 @@ export default function PatchFinder() {
   const recommendedSize = answers.pattern?.baseScore?.size || '8x6';
   const recommendedDensity = answers.density?.density || 'Medium (120%)';
   const matchingProducts = CATALOG_MATCHES[recommendedBase] || CATALOG_MATCHES['Lace'];
+  const recommendedBudget = answers.budget?.label || '';
 
-  const customerOnboardingUrl = `/book-appointment?base=${encodeURIComponent(recommendedBase)}&size=${encodeURIComponent(recommendedSize)}&density=${encodeURIComponent(recommendedDensity)}&pattern=${encodeURIComponent(answers.pattern?.label || '')}`;
+  const customerOnboardingUrl = `/book-appointment?base=${encodeURIComponent(recommendedBase)}&size=${encodeURIComponent(recommendedSize)}&density=${encodeURIComponent(recommendedDensity)}&pattern=${encodeURIComponent(answers.pattern?.label || '')}&budget=${encodeURIComponent(recommendedBudget)}`;
 
   // Map recommended base to official category slug
   const categorySlugMap: Record<string, string> = {

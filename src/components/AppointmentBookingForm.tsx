@@ -42,6 +42,13 @@ export default function AppointmentBookingForm() {
   const [selectedBases, setSelectedBases] = useState<string[]>([]);
   const [branch, setBranch] = useState('Ripon Street');
   const [comments, setComments] = useState('');
+  const [diagnosticsSummary, setDiagnosticsSummary] = useState<{
+    pattern?: string;
+    base?: string;
+    size?: string;
+    density?: string;
+    budget?: string;
+  } | null>(null);
   
   // Read query params from URL (e.g. from Patch Finder)
   React.useEffect(() => {
@@ -51,6 +58,7 @@ export default function AppointmentBookingForm() {
       const paramSize = params.get('size');
       const paramDensity = params.get('density');
       const paramPattern = params.get('pattern');
+      const paramBudget = params.get('budget');
 
       if (paramBase) {
         // Map to valid base type if matching
@@ -64,17 +72,26 @@ export default function AppointmentBookingForm() {
         }
       }
 
-      if (paramSize || paramDensity || paramPattern) {
-        const diagnosticNote = [
-          paramPattern ? `Pattern: ${paramPattern}` : null,
-          paramBase ? `Base: ${paramBase}` : null,
-          paramSize ? `Size: ${paramSize}` : null,
-          paramDensity ? `Density: ${paramDensity}` : null
-        ].filter(Boolean).join(' | ');
+      if (paramSize || paramDensity || paramPattern || paramBase || paramBudget) {
+        setDiagnosticsSummary({
+          pattern: paramPattern || undefined,
+          base: paramBase || undefined,
+          size: paramSize || undefined,
+          density: paramDensity || undefined,
+          budget: paramBudget || undefined
+        });
 
-        if (diagnosticNote) {
-          setComments(`[Patch Finder Diagnostics] ${diagnosticNote}`);
-        }
+        // Format as clean, human-readable separate horizontal lines
+        const readableLines = [
+          "My Diagnostic Preferences:",
+          paramPattern ? `• Hair Loss Pattern: ${paramPattern}` : null,
+          paramBase ? `• Recommended Base: ${paramBase}` : null,
+          paramSize ? `• Suggested Size: ${paramSize}` : null,
+          paramDensity ? `• Hair Density: ${paramDensity}` : null,
+          paramBudget ? `• Preferred Budget: ${paramBudget}` : null
+        ].filter(Boolean).join('\n');
+
+        setComments(readableLines);
       }
     }
   }, []);
@@ -398,13 +415,63 @@ export default function AppointmentBookingForm() {
         </div>
       </div>
 
+      {/* Diagnostics Summary Card (Shown when coming from Patch Finder) */}
+      {diagnosticsSummary && (
+        <div className="bg-amber-50/70 border border-[#D4A04E]/40 rounded-2xl p-4 sm:p-5 shadow-xs space-y-3">
+          <div className="flex items-center justify-between border-b border-[#D4A04E]/20 pb-2">
+            <div className="flex items-center gap-2">
+              <span className="text-base">✨</span>
+              <span className="font-bold text-xs uppercase tracking-wider text-charcoal">
+                Your Diagnostic Choices
+              </span>
+            </div>
+            <span className="text-[10px] font-bold text-[#b47a18] bg-[#D4A04E]/15 px-2 py-0.5 rounded-full">
+              Pre-filled from Quiz
+            </span>
+          </div>
+
+          <div className="space-y-1.5 text-xs text-charcoal">
+            {diagnosticsSummary.pattern && (
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between py-1 border-b border-stone-200/50">
+                <span className="text-stone-500 font-medium">Hair Loss Pattern:</span>
+                <span className="font-semibold text-charcoal">{diagnosticsSummary.pattern}</span>
+              </div>
+            )}
+            {diagnosticsSummary.base && (
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between py-1 border-b border-stone-200/50">
+                <span className="text-stone-500 font-medium">Recommended Base:</span>
+                <span className="font-bold text-[#b47a18]">{diagnosticsSummary.base} Construction</span>
+              </div>
+            )}
+            {diagnosticsSummary.size && (
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between py-1 border-b border-stone-200/50">
+                <span className="text-stone-500 font-medium">Suggested Size:</span>
+                <span className="font-semibold text-charcoal">{diagnosticsSummary.size}</span>
+              </div>
+            )}
+            {diagnosticsSummary.density && (
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between py-1 border-b border-stone-200/50">
+                <span className="text-stone-500 font-medium">Desired Density:</span>
+                <span className="font-semibold text-charcoal">{diagnosticsSummary.density}</span>
+              </div>
+            )}
+            {diagnosticsSummary.budget && (
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between py-1">
+                <span className="text-stone-500 font-medium">Preferred Budget:</span>
+                <span className="font-bold text-emerald-700">{diagnosticsSummary.budget}</span>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* Additional Comments */}
       <div>
         <label className="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">
-          Comment (Optional)
+          Notes & Diagnostic Details
         </label>
         <textarea
-          rows={3}
+          rows={5}
           value={comments}
           onChange={(e) => setComments(e.target.value)}
           placeholder={
@@ -412,7 +479,7 @@ export default function AppointmentBookingForm() {
               ? "Tell us about your hair goals, hairline preferences, or preferred video platform (WhatsApp / Google Meet)..."
               : "Mention specific hair thinning area, scalp sensitivity, or questions for Hair Stylish Shamim..."
           }
-          className="w-full p-3.5 rounded-xl border border-stone-200 text-xs font-medium text-charcoal focus:ring-2 focus:ring-[#D4A04E]/50 focus:border-[#D4A04E] outline-none transition"
+          className="w-full p-3.5 rounded-xl border border-stone-200 text-xs font-medium text-charcoal focus:ring-2 focus:ring-[#D4A04E]/50 focus:border-[#D4A04E] outline-none transition leading-relaxed"
         ></textarea>
       </div>
 
