@@ -74,93 +74,93 @@ const QUESTIONS = [
   }
 ];
 
-// Recommended Catalog Matches
+// Recommended Catalog Matches from real studio inventory
 const CATALOG_MATCHES: Record<string, any[]> = {
   Lace: [
     {
-      id: 3142,
-      name: 'French Lace Hair Patch for Men',
+      id: 13411,
+      name: 'Lace Frontal Hair Piece for Natural Front Hairline',
       base: 'Lace',
-      price: 11999,
-      slug: 'french-lace-hair-patch-for-men',
-      image: 'https://www.skyhairindia.com/wp-content/uploads/2024/04/1-1.png',
-      why: 'Maximum breathability for Indian weather with bleached invisible knots.'
+      price: 9499,
+      slug: 'lace-frontal-hair-piece-for-natural-front-hairline-receding-hairline',
+      image: 'https://pub-cdc5eadba4b94456b09df7989db8f135.r2.dev/products/2026/01/1.png',
+      why: 'Featherlight undetectable front hairline design ideal for receding temples and hot weather.'
     },
     {
-      id: 3175,
-      name: 'Q6 Swiss Lace Hair Patch with PU Perimeter',
-      base: 'Lace',
-      price: 13999,
-      slug: 'q6-swiss-lace-hair-patch',
-      image: 'https://www.skyhairindia.com/wp-content/uploads/2026/04/2.png',
-      why: 'Best of both worlds: breathable lace top with easy tape cleaning poly border.'
-    },
-    {
-      id: 5956,
-      name: 'Full French Lace High Breathability Patch',
+      id: 4079,
+      name: 'Full French Lace Hair Patch, Durable and Thicker',
       base: 'Lace',
       price: 14999,
-      slug: 'full-french-lace-patch',
-      image: 'https://www.skyhairindia.com/wp-content/uploads/2024/04/2.png',
-      why: 'Featherlight 40g construction for athletes and humid climates.'
+      slug: 'full-french-lace-hair-patch-durable-and-thicker',
+      image: 'https://pub-cdc5eadba4b94456b09df7989db8f135.r2.dev/products/2022/04/30946CE3-9B2A-40E6-B74D-3AAC33593DD8.jpg',
+      why: 'Maximum breathability for Indian weather with reinforced honeycomb French lace mesh.'
+    },
+    {
+      id: 3063,
+      name: 'Swiss Lace Q6 Hair Patch, Finer Softer & Thinner',
+      base: 'Lace',
+      price: 14999,
+      slug: 'swiss-lace-q6-hair-patch-finer-softer-and-thiner',
+      image: 'https://pub-cdc5eadba4b94456b09df7989db8f135.r2.dev/products/2022/04/D81B5E3C-2E49-4990-BC8D-705EC4B5DE53.jpeg',
+      why: 'Best of both worlds: ultra-fine Swiss lace top with easy tape cleaning PU perimeter.'
     }
   ],
   Skin: [
     {
-      id: 3180,
-      name: 'Miracle 0.04mm Thin Skin Hair Patch',
+      id: 3175,
+      name: 'Australian PU Thin Front Line Hair Patch',
       base: 'Skin',
       price: 12999,
-      slug: 'miracle-pu-thin-skin-patch',
-      image: 'https://www.skyhairindia.com/wp-content/uploads/2024/04/3.png',
-      why: 'Skin appears as if hair is growing directly out of your scalp.'
+      slug: 'australian-pu-thin-front-line-hair-patch',
+      image: 'https://pub-cdc5eadba4b94456b09df7989db8f135.r2.dev/products/2022/04/88173FF7-CAC7-4D87-8C4B-5EF95342767A.jpeg',
+      why: 'Translucent skin membrane suctions securely to scalp with natural front hairline definition.'
     },
     {
-      id: 4775,
-      name: 'Poly Skin Natural Scalp Hair System',
+      id: 4129,
+      name: 'Skin or Polyurethane (PU) Base 0.08mm',
       base: 'Skin',
-      price: 10999,
-      slug: 'poly-skin-natural-scalp-patch',
-      image: 'https://www.skyhairindia.com/wp-content/uploads/2024/04/4.png',
-      why: 'Easiest to clean and re-tape at home with Walker glue.'
+      price: 17999,
+      slug: 'polyfuse-hair-patch-skin-hair-system-0-08mm',
+      image: 'https://pub-cdc5eadba4b94456b09df7989db8f135.r2.dev/products/2022/04/61j2T0uVtYL._SL1000_.jpg',
+      why: '0.08mm durable skin base for athletes, swimmers, and quick home tape cleaning.'
     },
     {
-      id: 5937,
-      name: 'Ultra Thin Injected Skin Toupee',
+      id: 8579,
+      name: 'Paper Thin Poly or Skin Base Unit 0.03 mm',
       base: 'Skin',
-      price: 15499,
-      slug: 'ultra-thin-injected-skin-toupee',
-      image: 'https://www.skyhairindia.com/wp-content/uploads/2026/04/1.png',
-      why: 'Zero knots visible under direct sunlight.'
+      price: 24999,
+      slug: 'paper-thin-poly-or-skin-base-unit-0-03-mm',
+      image: 'https://pub-cdc5eadba4b94456b09df7989db8f135.r2.dev/products/2024/06/unnamed-2.jpg',
+      why: '0.03mm ultra-thin skin melts into your scalp with zero visible edges.'
     }
   ],
   Monofilament: [
     {
-      id: 13944,
-      name: 'Monofilament Durable Comfort Human Hair Patch',
-      base: 'Monofilament',
-      price: 12499,
-      slug: 'monofilament-durable-comfort-hair-patch',
-      image: 'https://www.skyhairindia.com/wp-content/uploads/2026/04/1.png',
-      why: 'Toughest mesh construction. Withstands daily brushing, helmet friction, and 12+ months wear.'
-    },
-    {
-      id: 3168,
-      name: 'Fine Mono with Scalloped Lace Front',
-      base: 'Monofilament',
-      price: 13499,
-      slug: 'fine-mono-lace-front-patch',
-      image: 'https://www.skyhairindia.com/wp-content/uploads/2024/04/1-1.png',
-      why: 'Heavy-duty center with undetectable natural hairline.'
-    },
-    {
       id: 8450,
-      name: 'German Mono Classic Hair System',
+      name: 'Golden Hair Mono Hair Patch (Premium Series)',
       base: 'Monofilament',
-      price: 9999,
-      slug: 'german-mono-classic-system',
-      image: 'https://www.skyhairindia.com/wp-content/uploads/2024/04/2.png',
-      why: 'Cost-effective high durability system with 130% density.'
+      price: 7999,
+      slug: 'golden-hair-mono-hair-patch',
+      image: 'https://pub-cdc5eadba4b94456b09df7989db8f135.r2.dev/products/2024/05/09E3316D-FE88-4614-B90F-9D6E0230A152-scaled.jpeg',
+      why: 'High-durability monofilament mesh engineered for active routines and daily wear longevity.'
+    },
+    {
+      id: 7258,
+      name: 'Black Rose Hair Patch for Men (Monofilament Series)',
+      base: 'Monofilament',
+      price: 8999,
+      slug: 'black-rose-hair-patch',
+      image: 'https://pub-cdc5eadba4b94456b09df7989db8f135.r2.dev/products/2023/09/unnamed-scaled.jpg',
+      why: 'Toughest mesh construction. Withstands daily brushing, helmet friction, and 10–14 months wear.'
+    },
+    {
+      id: 3142,
+      name: 'B.M.W Hair Patch (Premium Monofilament)',
+      base: 'Monofilament',
+      price: 11999,
+      slug: 'b-m-w-hair-patch',
+      image: 'https://pub-cdc5eadba4b94456b09df7989db8f135.r2.dev/products/2022/04/2B4C7882-7765-4557-8AA4-AED58EBC6E0E-scaled.jpeg',
+      why: 'Heavy-duty center mesh with polyurethane border for robust adhesive hold.'
     }
   ]
 };
@@ -188,7 +188,7 @@ export default function PatchFinder() {
     setIsCompleted(false);
   };
 
-  // Determine Recommendation
+  // Determine Recommendation with smart weighted scoring
   let recommendedBase: 'Lace' | 'Skin' | 'Monofilament' = 'Lace';
   if (answers.sweat?.baseScore?.base) {
     recommendedBase = answers.sweat.baseScore.base;
@@ -196,9 +196,28 @@ export default function PatchFinder() {
     recommendedBase = answers.pattern.baseScore.base;
   }
 
-  const recommendedSize = answers.pattern?.baseScore?.size || '8x6 inches';
+  const recommendedSize = answers.pattern?.baseScore?.size || '8x6';
   const recommendedDensity = answers.density?.density || 'Medium (120%)';
   const matchingProducts = CATALOG_MATCHES[recommendedBase] || CATALOG_MATCHES['Lace'];
+
+  // Map recommended base to official category slug
+  const categorySlugMap: Record<string, string> = {
+    Lace: 'lace-hair-patches',
+    Skin: 'skin-base-hair-patches',
+    Monofilament: 'monofilament-hair-patches'
+  };
+  const targetCategorySlug = categorySlugMap[recommendedBase] || 'lace-hair-patches';
+
+  // Extract budget max price if selected
+  let maxPriceParam = '';
+  if (answers.budget?.id === 'value') {
+    maxPriceParam = '&max_price=10000';
+  } else if (answers.budget?.id === 'premium') {
+    maxPriceParam = '&max_price=17000';
+  }
+
+  // Construct precise filtered URL to category page
+  const filteredCategoryUrl = `/products?category=${targetCategorySlug}&size=${encodeURIComponent(recommendedSize)}${maxPriceParam}`;
 
   return (
     <div className="bg-white rounded-2xl shadow-lg border border-stone-200 overflow-hidden max-w-4xl mx-auto">
@@ -392,6 +411,20 @@ export default function PatchFinder() {
             <p className="text-sm text-stone-700 leading-relaxed">
               Based on your answers ({answers.pattern?.label} and {answers.sweat?.label}), a <strong>{recommendedBase}</strong> base will provide the optimal balance between featherlight natural breathability, sweat resistance, and seamless hairline blending.
             </p>
+
+            {/* Direct Action Link to Product Category Page with Filters Pre-Applied */}
+            <div className="pt-2 border-t border-primary/20 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <span className="text-xs text-charcoal font-medium">
+                Want to see all systems matched to size <strong className="text-charcoal">{recommendedSize}</strong> and your preferences?
+              </span>
+              <a
+                href={filteredCategoryUrl}
+                className="w-full sm:w-auto px-5 py-2.5 bg-charcoal hover:bg-black text-white font-bold text-xs rounded-xl transition shadow-sm text-center flex items-center justify-center gap-1.5 shrink-0"
+              >
+                <span>View Filtered {recommendedBase} Collection</span>
+                <span>→</span>
+              </a>
+            </div>
           </div>
 
           {/* Top 3 Matching Products */}
@@ -426,6 +459,17 @@ export default function PatchFinder() {
                   </div>
                 </div>
               ))}
+            </div>
+
+            {/* Bottom Category Link button */}
+            <div className="mt-6 text-center">
+              <a
+                href={filteredCategoryUrl}
+                className="inline-flex items-center gap-2 px-6 py-3 bg-stone-100 hover:bg-stone-200 text-charcoal font-bold text-xs rounded-xl border border-stone-300 transition"
+              >
+                <span>Explore All {recommendedBase} Systems with Your Filters ({recommendedSize})</span>
+                <span>→</span>
+              </a>
             </div>
           </div>
 
@@ -465,7 +509,7 @@ export default function PatchFinder() {
                 Save ₹3,000–₹5,000 every month compared to recurring salon servicing fees.
               </p>
               <a
-                href="/products?category=Accessory"
+                href="/products?category=hair-patch-tapes-glues-removers"
                 className="px-4 py-2 bg-charcoal hover:bg-charcoal-dark text-white rounded-lg text-xs font-semibold whitespace-nowrap transition"
               >
                 Browse Maintenance Kits

@@ -46,16 +46,59 @@ export default function CategoryFilterCatalog({
   availableFilters,
   educationalGuide
 }: CategoryFilterCatalogProps) {
-  // Filter states
-  const [selectedColors, setSelectedColors] = useState<string[]>([]);
-  const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
-  const [selectedBases, setSelectedBases] = useState<string[]>([]);
-  const [selectedRating, setSelectedRating] = useState<number>(0);
+  // Filter states with URL search parameters hydration
+  const [selectedColors, setSelectedColors] = useState<string[]>(() => {
+    if (typeof window !== 'undefined') {
+      const p = new URLSearchParams(window.location.search).get('color');
+      return p ? p.split(',').map(s => s.trim()).filter(Boolean) : [];
+    }
+    return [];
+  });
+
+  const [selectedSizes, setSelectedSizes] = useState<string[]>(() => {
+    if (typeof window !== 'undefined') {
+      const p = new URLSearchParams(window.location.search).get('size');
+      return p ? p.split(',').map(s => s.trim()).filter(Boolean) : [];
+    }
+    return [];
+  });
+
+  const [selectedBases, setSelectedBases] = useState<string[]>(() => {
+    if (typeof window !== 'undefined') {
+      const p = new URLSearchParams(window.location.search).get('base_type');
+      return p ? p.split(',').map(s => s.trim()).filter(Boolean) : [];
+    }
+    return [];
+  });
+
+  const [selectedRating, setSelectedRating] = useState<number>(() => {
+    if (typeof window !== 'undefined') {
+      const p = new URLSearchParams(window.location.search).get('rating');
+      return p ? parseInt(p, 10) || 0 : 0;
+    }
+    return 0;
+  });
+
   const [maxPrice, setMaxPrice] = useState<number>(() => {
     const highest = initialProducts.reduce((max, p) => Math.max(max, p.sale_price_inr || p.price_inr), 0);
-    return highest > 0 ? highest : 35000;
+    const defaultMax = highest > 0 ? highest : 35000;
+    if (typeof window !== 'undefined') {
+      const p = new URLSearchParams(window.location.search).get('max_price');
+      if (p) {
+        const parsed = parseInt(p, 10);
+        if (!isNaN(parsed) && parsed > 0) return Math.min(parsed, defaultMax);
+      }
+    }
+    return defaultMax;
   });
-  const [sortBy, setSortBy] = useState<string>('popularity');
+
+  const [sortBy, setSortBy] = useState<string>(() => {
+    if (typeof window !== 'undefined') {
+      return new URLSearchParams(window.location.search).get('sort') || 'popularity';
+    }
+    return 'popularity';
+  });
+
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState<boolean>(false);
 
   // Extract distinct filter options present in current product set
