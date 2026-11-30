@@ -104,4 +104,4 @@ At the same time, confidence should never come at the cost of your comfort or sc
 
 [**Read our full Dedicated Safety & Scalp Care Guide →**](/is-wearing-a-hair-patch-safe)
 
-Have questions about choosing a breathable system? [**Connect with Shamim Styles on WhatsApp →**](https://wa.me/917903817049?text=Hello%20Shamim%20Styles%2C%20I%20have%20questions%20about%20hair%20patch%20safety.)
+Have questions about choosing a breathable system? [**Book a Consultation with Shamim Styles →**](/book-appointment)

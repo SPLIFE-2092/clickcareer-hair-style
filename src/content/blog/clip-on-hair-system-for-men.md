@@ -104,6 +104,6 @@ A natural-looking hair system is created by getting multiple details right:
 
 You don't have to shave your head, compromise your existing hair, or spend hours visiting hair replacement salons.
 
-[**Book Your Free Consultation on WhatsApp →**](https://wa.me/917903817049?text=Hello%20Shamim%20Styles%2C%20I%20am%20ready%20to%20consult%20for%20a%20Clip-On%20Hair%20System.)
+[**Book Your Free Consultation Today →**](/book-appointment)
 
 Explore our full dedicated [**Clip-On Hair System Service Page →**](/clip-on-hair-system-for-men)

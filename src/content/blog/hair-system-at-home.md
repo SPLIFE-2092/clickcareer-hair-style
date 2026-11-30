@@ -101,6 +101,6 @@ You don't need to visit a salon, explain your concerns repeatedly, or feel uncom
 
 Start with a private video consultation. Let our master stylists guide you through the measurements and customisation process. Receive your finished hair system right at your doorstep.
 
-[**Book Your Free Consultation on WhatsApp →**](https://wa.me/917903817049?text=Hello%20Shamim%20Style%2C%20I%20want%20to%20book%20a%20private%20consultation%20for%20Hair%20System%20at%20Home.)
+[**Book Your Free Consultation Today →**](/book-appointment)
 
 Explore our full dedicated [**Hair System at Home Service Page →**](/hair-system-at-home)

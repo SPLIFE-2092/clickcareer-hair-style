@@ -97,6 +97,6 @@ Explore our [**Clip-On Hair Systems for Men →**](/clip-on-hair-system-for-men)
 
 Start with a private video consultation. Let our master stylists guide you through measurements. Receive your finished hair system directly at your doorstep.
 
-[**Book Your Private Consultation on WhatsApp →**](https://wa.me/917903817049?text=Hello%20Shamim%20Styles%2C%20I%20want%20to%20consult%20for%20a%20Stick-On%20Hair%20System.)
+[**Book Your Private Consultation Today →**](/book-appointment)
 
 Explore our full dedicated [**Stick-On Hair System Service Page →**](/stick-on-hair-system-for-men)
