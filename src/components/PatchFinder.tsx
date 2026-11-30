@@ -178,7 +178,25 @@ export default function PatchFinder() {
     if (currentStep < QUESTIONS.length - 1) {
       setCurrentStep(currentStep + 1);
     } else {
+      // Completed the 4-step diagnostic!
+      // Forward user straight to Customer Onboarding (/book-appointment) with their diagnostic parameters
       setIsCompleted(true);
+      
+      let base = 'Lace';
+      if (newAnswers.sweat?.baseScore?.base) {
+        base = newAnswers.sweat.baseScore.base;
+      } else if (newAnswers.pattern?.baseScore?.base) {
+        base = newAnswers.pattern.baseScore.base;
+      }
+      const size = newAnswers.pattern?.baseScore?.size || '8x6';
+      const density = newAnswers.density?.density || 'Medium (120%)';
+      const pattern = newAnswers.pattern?.label || '';
+      
+      const onboardingUrl = `/book-appointment?base=${encodeURIComponent(base)}&size=${encodeURIComponent(size)}&density=${encodeURIComponent(density)}&pattern=${encodeURIComponent(pattern)}`;
+      
+      if (typeof window !== 'undefined') {
+        window.location.href = onboardingUrl;
+      }
     }
   };
 
@@ -199,6 +217,8 @@ export default function PatchFinder() {
   const recommendedSize = answers.pattern?.baseScore?.size || '8x6';
   const recommendedDensity = answers.density?.density || 'Medium (120%)';
   const matchingProducts = CATALOG_MATCHES[recommendedBase] || CATALOG_MATCHES['Lace'];
+
+  const customerOnboardingUrl = `/book-appointment?base=${encodeURIComponent(recommendedBase)}&size=${encodeURIComponent(recommendedSize)}&density=${encodeURIComponent(recommendedDensity)}&pattern=${encodeURIComponent(answers.pattern?.label || '')}`;
 
   // Map recommended base to official category slug
   const categorySlugMap: Record<string, string> = {
@@ -418,11 +438,18 @@ export default function PatchFinder() {
               ))}
             </div>
 
-            {/* Bottom Category Link button */}
-            <div className="mt-5 text-center">
+            {/* Bottom Actions: Book Consultation & Explore Category */}
+            <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+              <a
+                href={customerOnboardingUrl}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#c12828] hover:bg-[#a01f1f] text-white font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-xl transition shadow-lg"
+              >
+                <span>Proceed to Free Consultation</span>
+                <span>→</span>
+              </a>
               <a
                 href={filteredCategoryUrl}
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-stone-100 hover:bg-stone-200 text-charcoal font-bold text-xs rounded-xl border border-stone-300 transition"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-stone-100 hover:bg-stone-200 text-charcoal font-bold text-xs rounded-xl border border-stone-300 transition"
               >
                 <span>Explore All {recommendedBase} Systems ({recommendedSize})</span>
                 <span>→</span>

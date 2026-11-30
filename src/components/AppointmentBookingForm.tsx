@@ -43,6 +43,42 @@ export default function AppointmentBookingForm() {
   const [branch, setBranch] = useState('Ripon Street');
   const [comments, setComments] = useState('');
   
+  // Read query params from URL (e.g. from Patch Finder)
+  React.useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const paramBase = params.get('base');
+      const paramSize = params.get('size');
+      const paramDensity = params.get('density');
+      const paramPattern = params.get('pattern');
+
+      if (paramBase) {
+        // Map to valid base type if matching
+        const matchedBase = BASE_TYPES.find(b => b.toLowerCase().includes(paramBase.toLowerCase()));
+        if (matchedBase) {
+          setSelectedBases([matchedBase]);
+        } else if (paramBase === 'Lace') {
+          setSelectedBases(['French Lace']);
+        } else if (paramBase === 'Skin') {
+          setSelectedBases(['Thin Skin']);
+        }
+      }
+
+      if (paramSize || paramDensity || paramPattern) {
+        const diagnosticNote = [
+          paramPattern ? `Pattern: ${paramPattern}` : null,
+          paramBase ? `Base: ${paramBase}` : null,
+          paramSize ? `Size: ${paramSize}` : null,
+          paramDensity ? `Density: ${paramDensity}` : null
+        ].filter(Boolean).join(' | ');
+
+        if (diagnosticNote) {
+          setComments(`[Patch Finder Diagnostics] ${diagnosticNote}`);
+        }
+      }
+    }
+  }, []);
+
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successData, setSuccessData] = useState<{
