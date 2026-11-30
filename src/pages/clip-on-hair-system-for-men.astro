@@ -3,29 +3,57 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 export const prerender = false;
 
-// 21-Point Checklist Items
-const checklist = [
-  { num: "01", title: "Hair Colour Match", desc: "Strand-to-strand colour matching to minimise visible differences." },
-  { num: "02", title: "Hair Strand Diameter", desc: "Fine, medium, or coarse strands matched to your natural hair texture." },
-  { num: "03", title: "Wave Type", desc: "Straight, soft wave, body wave, or defined curls." },
-  { num: "04", title: "Hairline Shape", desc: "Straight, M-curve, rounded, or slightly receded." },
-  { num: "05", title: "Hairline Density", desc: "Low, medium, or high density, especially around the frontal inch." },
-  { num: "06", title: "Hairline Direction", desc: "Brush-back, left-right, or natural-fall direction." },
-  { num: "07", title: "Whorl Area / Crown Design", desc: "Clockwise, anti-clockwise, or flat crown design." },
-  { num: "08", title: "Overall Hair Direction", desc: "Forward, sideways, or backward, depending on natural growth." },
-  { num: "09", title: "Knotting Technique at Root", desc: "V-loop, injected, single knots, or double knots, depending on base." },
-  { num: "10", title: "Bleached Knots", desc: "Lightened knots for improved scalp realism where applicable." },
-  { num: "11", title: "Base Type", desc: "Swiss lace, PU, hybrid, mono, or lace-front PU-back options." },
-  { num: "12", title: "Base Colour / Scalp Tint", desc: "Selection of a suitable base shade to complement your scalp." },
-  { num: "13", title: "Ventilation Technique", desc: "Flat, semi-lifted, or elevated hair placement to control volume." },
-  { num: "14", title: "Baby Hair Addition", desc: "Short, wispy strands to soften the frontal hairline." },
-  { num: "15", title: "Clip-On / Stick-On Selection", desc: "Attachment method selected according to your lifestyle." },
-  { num: "16", title: "Scalp Mold Accuracy", desc: "POP mold or precision digital measurements for a tailored fit." },
-  { num: "17", title: "Right Hairstyle", desc: "Quiff, pompadour, classic, messy, or another suitable cut." },
-  { num: "18", title: "Right Haircut", desc: "Layering, tapering, fade, and texture blending." },
-  { num: "19", title: "Frontal Transition Zone", desc: "Gradual or slightly irregular transitions for natural realism." },
-  { num: "20", title: "Grey Hair Percentage", desc: "Light, scattered, or blended grey strands where required." },
-  { num: "21", title: "Fade Compatibility", desc: "Side and back blending to complement skin fades or temple fades." }
+// 21-Point Checklist Grouped into 4 Human-Centered Categories
+const checklistCategories = [
+  {
+    categoryNumber: "01",
+    categoryTitle: "Hair Characteristics",
+    categorySubtitle: "Colour, strand diameter, wave type, grey percentage & hair direction",
+    items: [
+      { num: "01", title: "Hair Colour Match", desc: "Strand-to-strand precision to eliminate visible colour mismatch." },
+      { num: "02", title: "Hair Strand Diameter", desc: "Fine, medium, or coarse strands matched to your natural texture." },
+      { num: "03", title: "Wave & Curl Type", desc: "Straight, soft wave, body wave, or defined curls." },
+      { num: "08", title: "Overall Hair Direction", desc: "Natural forward, sideways, or backward growth angle." },
+      { num: "20", title: "Grey Hair Percentage", desc: "Light, scattered, or temple-blended grey strands where required." }
+    ]
+  },
+  {
+    categoryNumber: "02",
+    categoryTitle: "Hairline Design",
+    categorySubtitle: "Hairline shape, density, baby hair, frontal transition & crown",
+    items: [
+      { num: "04", title: "Hairline Contour Shape", desc: "Straight, natural M-curve, rounded, or slight age recession." },
+      { num: "05", title: "Graduated Hairline Density", desc: "Low-density wispy leading edge building into full crown body." },
+      { num: "06", title: "Hairline Growth Direction", desc: "Brush-back, side part, left-to-right, or natural-fall direction." },
+      { num: "07", title: "Whorl Area / Crown Realism", desc: "Clockwise, anti-clockwise, or flat crown swirl design." },
+      { num: "14", title: "Baby Hair Addition", desc: "Short, micro-wispy strands along forehead to soften the front." },
+      { num: "19", title: "Frontal Transition Zone", desc: "Subtly irregular follicular transitions for true biological realism." }
+    ]
+  },
+  {
+    categoryNumber: "03",
+    categoryTitle: "Base & Attachment",
+    categorySubtitle: "Base type, base colour, ventilation, knotting & clip engineering",
+    items: [
+      { num: "09", title: "Knotting Technique at Root", desc: "V-loop, injected knotless, or single micro-knots suited to base." },
+      { num: "10", title: "Bleached Knots", desc: "Chemically lightened knots that eliminate black dots on scalp." },
+      { num: "11", title: "Base Construction", desc: "Swiss lace, breathable monofilament, or lace-front PU-border." },
+      { num: "12", title: "Scalp Tint & Base Tone", desc: "Custom translucency and undertone matched to your scalp skin." },
+      { num: "13", title: "Ventilation Technique", desc: "Flat, semi-lifted, or elevated root placement to control volume." },
+      { num: "15", title: "Silicone Micro-Clips", desc: "Protective silicone-padded teeth that grip existing hair without pull." }
+    ]
+  },
+  {
+    categoryNumber: "04",
+    categoryTitle: "Hairstyle & Fit",
+    categorySubtitle: "Scalp measurements, hairstyle, haircut, fade compatibility & blending",
+    items: [
+      { num: "16", title: "Scalp Contour Mold Accuracy", desc: "Precision curvature measurements to eliminate bumps or lifting." },
+      { num: "17", title: "Face-Suited Hairstyle", desc: "Quiff, pompadour, classic side-part, textured, or crew cut." },
+      { num: "18", title: "Artisan Haircut & Tapering", desc: "Scissors-over-comb layering and texture graduation." },
+      { num: "21", title: "Fade & Temple Blending", desc: "Seamless integration with your natural side fade or temple hair." }
+    ]
+  }
 ];
 
 const comparisonData = [
@@ -350,30 +378,55 @@ const faqs = [
     </div>
   </section>
 
-  <!-- 21-Point Checklist -->
+  <!-- 21-Point Checklist: Categorized into 4 Human-Centered Interactive Groups -->
   <section class="py-14 sm:py-20 bg-stone-900 text-white border-b border-stone-800">
-    <div class="container mx-auto px-4 lg:px-8 max-w-5xl space-y-10">
+    <div class="container mx-auto px-4 lg:px-8 max-w-5xl space-y-12">
       <div class="text-center max-w-3xl mx-auto space-y-3">
         <span class="text-xs font-bold text-[#D4A04E] uppercase tracking-widest">Artisan Precision</span>
         <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
           Our 21-Point Checklist for a Perfect Hair System
         </h2>
-        <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
-          We don't believe that a natural-looking hair system is simply about attaching hair to a base. It is about getting the millimeter details right.
+        <p class="text-xs sm:text-sm text-stone-300 leading-relaxed max-w-xl mx-auto font-normal">
+          We don't believe that a natural-looking hair system is simply about attaching hair to a base. It is about getting the millimeter details right across 4 essential domains.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-        {checklist.map((item) => (
-          <div class="p-4 rounded-xl bg-stone-800/80 border border-stone-700/80 space-y-1.5 hover:border-[#D4A04E]/50 transition">
-            <div class="flex items-center gap-2">
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-primary text-charcoal font-['Unbounded',sans-serif]">
-                {item.num}
-              </span>
-              <h4 class="font-serif font-bold text-white text-xs sm:text-sm truncate">{item.title}</h4>
+      <div class="space-y-6">
+        {checklistCategories.map((group) => (
+          <details class="group bg-stone-800/80 rounded-2xl border border-stone-700/80 overflow-hidden transition-all duration-300 open:border-[#D4A04E]/60 shadow-lg" open>
+            <summary class="p-5 sm:p-6 flex items-center justify-between cursor-pointer list-none select-none hover:bg-stone-750 transition">
+              <div class="flex items-center gap-3.5">
+                <span class="w-8 h-8 rounded-full bg-[#D4A04E] text-charcoal font-['Unbounded',sans-serif] font-bold text-xs flex items-center justify-center shrink-0">
+                  {group.categoryNumber}
+                </span>
+                <div>
+                  <h3 class="font-serif font-bold text-base sm:text-lg text-white group-hover:text-[#D4A04E] transition">
+                    {group.categoryTitle}
+                  </h3>
+                  <p class="text-xs text-stone-400 font-light mt-0.5">
+                    {group.categorySubtitle}
+                  </p>
+                </div>
+              </div>
+              <div class="w-7 h-7 rounded-full bg-stone-700/60 flex items-center justify-center text-stone-300 text-xs transition-transform duration-300 group-open:rotate-180">
+                ▼
+              </div>
+            </summary>
+            
+            <div class="p-5 sm:p-6 pt-2 border-t border-stone-700/60 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {group.items.map((item) => (
+                <div class="p-3.5 rounded-xl bg-stone-900/60 border border-stone-700/50 space-y-1 hover:border-[#D4A04E]/40 transition">
+                  <div class="flex items-center gap-2">
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-primary/20 text-[#D4A04E] font-['Unbounded',sans-serif]">
+                      #{item.num}
+                    </span>
+                    <h4 class="font-serif font-bold text-white text-xs truncate">{item.title}</h4>
+                  </div>
+                  <p class="text-[11px] text-stone-300 leading-relaxed font-light">{item.desc}</p>
+                </div>
+              ))}
             </div>
-            <p class="text-[11px] text-stone-400 leading-snug">{item.desc}</p>
-          </div>
+          </details>
         ))}
       </div>
     </div>
