@@ -112,9 +112,11 @@ export function parseProduct(p: Product): ParsedProduct {
     images = [];
   }
 
+  const rawMatch = (catalogData as any[]).find((c: any) => c.id === p.id || c.slug === p.slug);
+  const rawCatSlugs: string[] = (rawMatch?.categories || []).map((c: any) => c.slug);
+
   // Resilient fallback: If attributes is empty or has no keys, recover from static catalog
   if (!attributes || Object.keys(attributes).length === 0) {
-    const rawMatch = (catalogData as any[]).find((c: any) => c.id === p.id || c.slug === p.slug);
     if (rawMatch && Array.isArray(rawMatch.attributes) && rawMatch.attributes.length > 0) {
       const attrDict: Record<string, string[]> = {};
       for (const a of rawMatch.attributes) {
@@ -144,11 +146,46 @@ export function parseProduct(p: Product): ParsedProduct {
   const effectiveDept = p.department || (p.base_type === 'Accessory' ? 'accessories' : p.base_type === 'Wig' ? 'women-hair' : 'men-hair-patches');
   const effectiveBaseConstruction = p.base_construction || (p.base_type === 'Lace' ? 'French Lace' : p.base_type === 'Skin' ? 'Poly Skin' : p.base_type);
 
+  // Derive robust category_slug & all_category_slugs
+  let derivedCategorySlug = p.category_slug;
+  if (!derivedCategorySlug) {
+    if (rawCatSlugs.length > 0) {
+      // Pick specific primary category slug if present
+      if (rawCatSlugs.includes('hair-patch-tapes-glues-removers')) derivedCategorySlug = 'hair-patch-tapes-glues-removers';
+      else if (rawCatSlugs.includes('hair-beauty-accessories')) derivedCategorySlug = 'hair-beauty-accessories';
+      else if (rawCatSlugs.includes('skin-base-hair-patches')) derivedCategorySlug = 'skin-base-hair-patches';
+      else if (rawCatSlugs.includes('monofilament-hair-patches')) derivedCategorySlug = 'monofilament-hair-patches';
+      else if (rawCatSlugs.includes('lace-hair-patches')) derivedCategorySlug = 'lace-hair-patches';
+      else if (rawCatSlugs.includes('women-hair-wigs')) derivedCategorySlug = 'women-hair-wigs';
+      else if (rawCatSlugs.includes('women-hair-toppers')) derivedCategorySlug = 'women-hair-toppers';
+      else if (rawCatSlugs.includes('women-hair-extensions')) derivedCategorySlug = 'women-hair-extensions';
+      else derivedCategorySlug = rawCatSlugs[0];
+    } else {
+      if (p.base_type === 'Skin') derivedCategorySlug = 'skin-base-hair-patches';
+      else if (p.base_type === 'Monofilament') derivedCategorySlug = 'monofilament-hair-patches';
+      else if (p.base_type === 'Accessory') derivedCategorySlug = 'hair-patch-tapes-glues-removers';
+      else if (p.base_type === 'Wig') derivedCategorySlug = 'women-hair-wigs';
+      else derivedCategorySlug = 'lace-hair-patches';
+    }
+  }
+
+  const allCategorySlugs = Array.from(new Set([
+    derivedCategorySlug,
+    ...(p.all_category_slugs || []),
+    ...rawCatSlugs,
+    effectiveDept,
+    p.base_type === 'Skin' ? 'skin-base-hair-patches' : null,
+    p.base_type === 'Lace' ? 'lace-hair-patches' : null,
+    p.base_type === 'Monofilament' ? 'monofilament-hair-patches' : null,
+    p.base_type === 'Accessory' ? 'hair-patch-tapes-glues-removers' : null,
+    p.base_type === 'Accessory' ? 'accessories' : null
+  ].filter(Boolean))) as string[];
+
   return {
     ...p,
     category: effectiveCategory,
-    category_slug: p.category_slug || (p.base_type ? `${p.base_type.toLowerCase()}-hair-patches` : 'men-hair-patches'),
-    all_category_slugs: p.all_category_slugs || [p.category_slug || 'men-hair-patches'],
+    category_slug: derivedCategorySlug,
+    all_category_slugs: allCategorySlugs,
     department: effectiveDept,
     base_construction: effectiveBaseConstruction,
     average_rating: p.average_rating || 0,

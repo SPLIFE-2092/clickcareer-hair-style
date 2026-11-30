@@ -28,7 +28,13 @@ const categoryTabs = [
   { label: 'Wig', slug: 'wig', url: '/products?base=Wig', baseValue: 'Wig' }
 ];
 
-const selectedBaseTab = categoryTabs.find(t => t.baseValue && (t.baseValue.toLowerCase() === rawBase?.toLowerCase() || t.slug === rawCategory?.toLowerCase()));
+// Check if rawCategory is a known category definition slug
+const isDirectCategory = activeCategorySlug !== 'all' && !!CATEGORY_DEFINITIONS[activeCategorySlug];
+
+// Base tab should only be activated if explicitly queried via ?base= or if category is not a primary category definition
+const selectedBaseTab = rawBase
+  ? categoryTabs.find(t => t.baseValue && t.baseValue.toLowerCase() === rawBase.toLowerCase())
+  : (!isDirectCategory ? categoryTabs.find(t => t.slug === rawCategory?.toLowerCase()) : null);
 const activeBaseFilter = selectedBaseTab ? selectedBaseTab.baseValue : null;
 
 // Determine category definition or default all

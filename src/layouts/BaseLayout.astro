@@ -8,12 +8,14 @@ interface Props {
   title?: string;
   description?: string;
   hideFooter?: boolean;
+  preloadImage?: string;
 }
 
 const {
   title = "Shamim Hair Wig Expert | 100% Human Hair Patches, Wigs & Toppers in India",
   description = "Discover luxury undetectable hair systems, French lace hair patches, monofilament units, and hair maintenance accessories with direct expert WhatsApp guidance.",
-  hideFooter = false
+  hideFooter = false,
+  preloadImage
 } = Astro.props;
 
 const runtimeEnv = (Astro.locals as any).runtime?.env || {};
@@ -30,6 +32,9 @@ const customer = session?.customer || null;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {preloadImage && (
+      <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />
+    )}
     <!-- Preconnect Google Fonts for Playfair Display & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
