@@ -1,0 +1,288 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+export const prerender = false;
+
+const checklistItems = [
+  "Maintain regular scalp hygiene and thorough drying after bathing.",
+  "Shampoo the hair system and scalp according to your custom recommended routine.",
+  "Use sulfate-free, alcohol-free hair care and conditioning products.",
+  "Keep the hair system base clean and free of hardened adhesive buildup.",
+  "Follow your periodic servicing schedule (every 2–4 weeks for stick-on).",
+  "Avoid unnecessary pulling, tugging, or scratching with sharp fingernails.",
+  "Pay immediate attention to persistent itching or unusual warmth.",
+  "Check your scalp periodically in good lighting or ask a trusted friend.",
+  "Stop wearing the system immediately if redness or irritation develops.",
+  "Consult a qualified dermatologist if symptoms persist before reattaching."
+];
+
+const faqs = [
+  {
+    q: "Is wearing a hair patch safe for everyday life?",
+    a: "Yes. When high-quality medical-grade hypoallergenic adhesives are used and proper scalp hygiene and servicing routines are followed, wearing a hair patch is completely safe and non-invasive."
+  },
+  {
+    q: "Can wearing a hair system cause permanent scalp damage?",
+    a: "No, wearing a hair system does not damage hair follicles when fitted and removed properly. Problems only arise if someone neglects basic hygiene, pulls forcefully without solvent, or ignores active skin irritation."
+  },
+  {
+    q: "How often should I shampoo my hair patch?",
+    a: "Generally 1 to 2 times a week using lukewarm water and gentle, sulfate-free shampoo. Never scrub vigorously in circular motions—gently glide your palms from roots to ends."
+  },
+  {
+    q: "What should I do if my scalp feels itchy after sweating?",
+    a: "Mild temporary itching after heavy sweating is normal due to trapped salt and moisture. Rinse thoroughly or shampoo with cool water, dry the base properly, and ensure your scalp is clean. If itching persists, check for redness."
+  },
+  {
+    q: "What if I see redness, bumps, or irritation?",
+    a: "Stop wearing the patch immediately. Cleanse the area gently with mild soap and water, avoid self-medicating with unprescribed creams, and consult a qualified dermatologist."
+  }
+];
+---
+
+<BaseLayout
+  title="Is Wearing a Hair Patch Safe? Hygiene, Maintenance & Scalp Care | Shamim Styles"
+  description="Is a hair patch safe? Learn about scalp hygiene, regular shampooing, servicing, itching, redness and when to consult a dermatologist."
+>
+  <!-- Hero Section -->
+  <section class="relative bg-stone-900 text-white py-16 sm:py-24 overflow-hidden border-b-4 border-[#D4A04E]">
+    <div class="absolute inset-0 bg-radial-gradient from-stone-800/70 to-stone-950 pointer-events-none"></div>
+    <div class="container mx-auto px-4 lg:px-8 relative z-10">
+      <div class="max-w-3xl mx-auto text-center space-y-6">
+
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-xs sm:text-sm text-[#D4A04E] font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Scalp Health & Medical Safety First</span>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white tracking-tight">
+          Is Wearing a Hair Patch Safe? <span class="italic text-[#D4A04E]">Understanding Hygiene, Maintenance & Scalp Care</span>
+        </h1>
+
+        <p class="text-sm sm:text-base lg:text-lg text-stone-300 leading-relaxed font-normal">
+          A hair patch is not something to be ashamed of. But it is also not something you should have to suffer for. Learn the essential facts about responsible hair patch use, everyday scalp hygiene, and proper care.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-3">
+          <a
+            href="https://wa.me/917903817049?text=Hello%20Shamim%20Styles%2C%20I%20have%20questions%20about%20hair%20patch%20safety%20and%20scalp%20care."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto px-8 py-3.5 bg-[#c12828] hover:bg-[#a01f1f] text-white font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-full shadow-lg transition flex items-center justify-center gap-2"
+          >
+            <i class="bi bi-whatsapp text-sm"></i>
+            <span>Ask Our Stylists on WhatsApp</span>
+          </a>
+          <a
+            href="/patch-finder"
+            class="w-full sm:w-auto px-8 py-3.5 bg-white/10 hover:bg-white hover:text-black border border-white/20 text-white font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-full transition"
+          >
+            Find My Solution
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Philosophy Section -->
+  <section class="py-12 sm:py-16 bg-ivory border-b border-stone-200">
+    <div class="container mx-auto px-4 lg:px-8 max-w-4xl space-y-8">
+      <div class="prose prose-stone max-w-none text-stone-700 text-sm sm:text-base leading-relaxed space-y-5">
+        
+        <div class="bg-amber-50 border-l-4 border-primary p-5 rounded-r-2xl">
+          <p class="font-serif text-base sm:text-lg text-charcoal font-bold italic m-0">
+            "A hair patch can be a seamless part of your regular grooming routine. However, just like you maintain your hair, skin, clothes, and personal accessories, a hair system also requires proper hygiene, regular servicing, and attentive care."
+          </p>
+        </div>
+
+        <p>
+          There are many misconceptions about hair patches and hair systems. Some people believe that wearing a hair patch is inherently harmful to the scalp. Others assume that once a patch is attached, they can completely forget about maintenance and carry on indefinitely without washing or servicing.
+        </p>
+
+        <p>
+          Both assumptions need clarity. Wearing a hair patch is not the problem—<strong>neglecting hygiene, adhesive servicing, and scalp ventilation is what causes issues.</strong>
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Pillars Section -->
+  <section class="py-14 sm:py-20 bg-white border-b border-stone-200">
+    <div class="container mx-auto px-4 lg:px-8 max-w-4xl space-y-12">
+      
+      <!-- Pillar 1 -->
+      <div class="flex flex-col md:flex-row gap-6 items-start">
+        <div class="w-12 h-12 rounded-xl bg-charcoal text-[#D4A04E] font-bold text-lg flex items-center justify-center shrink-0 border border-primary/30">
+          1
+        </div>
+        <div class="space-y-3 flex-1">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-charcoal">
+            Wearing a Hair Patch Is Like Wearing a Cap — Hygiene Matters
+          </h2>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed font-normal">
+            Think about wearing a cap regularly. Would you wear the same cap indefinitely without washing it? Of course not. Sweat, natural sebum, dust, and environmental dirt accumulate over time.
+          </p>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed font-normal">
+            A hair patch requires the same hygiene attention. The fact that it is bonded to your scalp does not mean you should ignore your scalp. Your routine should include keeping your scalp clean, following a recommended shampooing routine, using sulfate-free products, and scheduling regular re-taping servicing.
+          </p>
+        </div>
+      </div>
+
+      <!-- Pillar 2 -->
+      <div class="flex flex-col md:flex-row gap-6 items-start">
+        <div class="w-12 h-12 rounded-xl bg-charcoal text-[#D4A04E] font-bold text-lg flex items-center justify-center shrink-0 border border-primary/30">
+          2
+        </div>
+        <div class="space-y-3 flex-1">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-charcoal">
+            Regular Shampooing Is Essential (Do Not Avoid It!)
+          </h2>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed font-normal">
+            One of the biggest misconceptions is that people with hair systems should avoid washing or shampooing their hair. That is completely false.
+          </p>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed font-normal">
+            Your scalp still needs regular cleansing to prevent bacterial buildup and pore blockage. Use gentle, moisturizing shampoos formulated for hair replacement systems. Avoid harsh scrubbing, vigorous rubbing, or pulling at the delicate lace perimeter.
+          </p>
+        </div>
+      </div>
+
+      <!-- Pillar 3 -->
+      <div class="flex flex-col md:flex-row gap-6 items-start">
+        <div class="w-12 h-12 rounded-xl bg-charcoal text-[#D4A04E] font-bold text-lg flex items-center justify-center shrink-0 border border-primary/30">
+          3
+        </div>
+        <div class="space-y-3 flex-1">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-charcoal">
+            Regular Servicing Is Not Optional
+          </h2>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed font-normal">
+            A hair system needs periodic servicing every 2 to 4 weeks depending on your sweating habits and climate.
+          </p>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed font-normal">
+            Servicing involves: removing the system safely with citrus solvent (C-22), deep-cleansing the scalp and lace base, removing oxidized adhesive residue, inspecting the scalp skin, and re-bonding cleanly with fresh medical-grade tape.
+          </p>
+        </div>
+      </div>
+
+      <!-- Pillar 4: Scalp Itching Protocol -->
+      <div class="p-6 rounded-2xl bg-amber-50 border border-amber-200 space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-500 text-charcoal flex items-center justify-center font-bold text-lg">
+            !
+          </div>
+          <h2 class="font-serif text-lg sm:text-xl font-bold text-charcoal">
+            What Should You Do If Your Scalp Feels Itchy?
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed font-normal">
+          Mild temporary itching right after heavy gym sweating or high humidity is common due to salt and moisture. Rinse thoroughly, ensure proper drying, and observe if the discomfort subsides.
+        </p>
+        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed font-normal">
+          <strong>However, do not assume all itching is harmless.</strong> If itching is intense, persistent, or accompanied by a burning sensation, remove the unit and inspect the scalp under good lighting.
+        </p>
+      </div>
+
+      <!-- Pillar 5: Redness or Irritation Warning -->
+      <div class="p-6 rounded-2xl bg-red-50 border-2 border-red-300 space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center font-bold text-lg">
+            ⚠
+          </div>
+          <h2 class="font-serif text-lg sm:text-xl font-bold text-red-900">
+            Redness or Irritation? Stop Wearing the Patch & Consult a Dermatologist
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-red-950 leading-relaxed font-medium">
+          This is our most important safety directive:
+        </p>
+        <ul class="text-xs sm:text-sm text-red-900 space-y-2 list-disc pl-5">
+          <li><strong>Immediately stop wearing the hair system.</strong></li>
+          <li>Do not continue applying adhesive, glue, or tapes over irritated skin.</li>
+          <li><strong>Do not self-treat</strong> with random over-the-counter creams, oils, or home concoctions.</li>
+          <li>Consult a certified dermatologist to determine whether the issue is contact dermatitis, folliculitis, or an allergic reaction.</li>
+        </ul>
+        <p class="text-xs text-red-900 font-bold">
+          Your scalp's biological health must always come before the cosmetic appearance of your hair.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 10 Habits Checklist -->
+  <section class="py-14 sm:py-20 bg-ivory border-b border-stone-200">
+    <div class="container mx-auto px-4 lg:px-8 max-w-4xl space-y-8">
+      <div class="text-center space-y-2">
+        <span class="text-xs font-bold text-primary uppercase tracking-widest">Daily Safety Standard</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
+          10 Habits That Make Hair System Use Responsible & Safe
+        </h2>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-3.5">
+        {checklistItems.map((item, idx) => (
+          <div class="flex items-start gap-3 text-xs sm:text-sm text-stone-800">
+            <span class="w-5 h-5 rounded-md bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+            <span>{item}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section class="py-14 sm:py-20 bg-white border-b border-stone-200">
+    <div class="container mx-auto px-4 lg:px-8 max-w-4xl space-y-8">
+      <div class="text-center space-y-2">
+        <span class="text-xs font-bold text-primary uppercase tracking-widest">Medical & Safety Clarity</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
+          Frequently Asked Questions About Scalp Safety
+        </h2>
+      </div>
+
+      <div class="space-y-3.5">
+        {faqs.map((faq) => (
+          <div class="bg-ivory rounded-xl p-5 border border-stone-200 shadow-xs space-y-2">
+            <h3 class="font-serif text-sm sm:text-base font-bold text-charcoal">{faq.q}</h3>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed font-normal">{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-16 sm:py-20 bg-stone-900 text-white text-center">
+    <div class="container mx-auto px-4 lg:px-8 max-w-3xl space-y-6">
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">
+        Look Good. Stay Informed. Take Care of Your Scalp.
+      </h2>
+      <p class="text-sm sm:text-base text-stone-300 leading-relaxed font-normal">
+        At Shamim Styles, we believe in empowering our clients with genuine knowledge, medical-grade products, and step-by-step DIY guidance. Have questions about scalp suitability or attachment methods?
+      </p>
+      <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a
+          href="https://wa.me/917903817049?text=Hello%20Shamim%20Styles%2C%20I%20have%20questions%20about%20scalp%20care%20and%20hair%20patch%20hygiene."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full sm:w-auto px-8 py-3.5 bg-[#c12828] hover:bg-[#a01f1f] text-white font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-full shadow-lg transition"
+        >
+          Speak with Our Specialists on WhatsApp
+        </a>
+        <a
+          href="/products"
+          class="w-full sm:w-auto px-8 py-3.5 bg-white/10 hover:bg-white hover:text-black border border-white/20 text-white font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-full transition"
+        >
+          Explore Breathable Lace Systems
+        </a>
+      </div>
+      <div class="text-xs text-stone-400 pt-2">
+        Shamim Styles – Professional Hair Replacement, Safe Scalp Care & Doorstep Delivery.
+      </div>
+    </div>
+  </section>
+</BaseLayout>
