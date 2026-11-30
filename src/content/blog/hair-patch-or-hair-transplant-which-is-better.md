@@ -8,7 +8,7 @@ author: "Shamim Hair Wig Expert"
 
 Hair fall is now a common issue around the globe and is a raise of concern for people literally. Some causes for these issues are hereditary, while some are due to poor nutrition intake and bad living styles. In between arises a conflict on a better option to adopt – Hair Patch or Hair Transplant.
 
-Dermatologists had claimed hair fall was a cause of the autoimmune disorder known as alopecia areata. Stats show that almost 7 million people in the U.S.A. and 1 million people in India undergo hair fall problems per year. To overcome this concern, dermatologists suggest three treatment methods – the surgical method through a hair transplant, medications and usage of serums, and the non-surgical approach through [hair patches for men](https://www.skyhairindia.com/products/men-hair-patches/) and wigs for women.
+Dermatologists had claimed hair fall was a cause of the autoimmune disorder known as alopecia areata. Stats show that almost 7 million people in the U.S.A. and 1 million people in India undergo hair fall problems per year. To overcome this concern, dermatologists suggest three treatment methods – the surgical method through a hair transplant, medications and usage of serums, and the non-surgical approach through [hair patches for men](/products) and wigs for women.
 
 ## What is a Hair Patch?
 
@@ -48,7 +48,7 @@ As hair transplant requires scalp surgery, chances of itching, burning sensation
 
 With supportive safety measures and positive outcomes, opting for hair patches is always a better decision for having a new look.
 
-**Also read**: [Everything You Need to Know About Hair Patch](https://www.skyhairindia.com/blog/everything-you-need-to-know-about-hair-patches-for-men/)
+**Also read**: [Everything You Need to Know About Hair Patch](/blog/everything-you-need-to-know-about-hair-patches-for-men)
 
 ## Conclusion:
 

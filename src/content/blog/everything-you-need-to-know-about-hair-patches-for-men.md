@@ -14,7 +14,7 @@ The popular reason for hair loss in men is Alopecia Areata (also known as male p
 
 In this situation, the scalp turns out to be more perceptive to the hormone dihydrotestosterone (DHT), which lessens the hair growth cycle and decreases hair follicle output.
 
-For men who are going through this problem, a good [hair patch](https://www.skyhairindia.com/products/men-hair-patches/) is the best solution.
+For men who are going through this problem, a good [hair patch](/products) is the best solution.
 
 ## What is a Hair Patch?
 
@@ -32,7 +32,7 @@ There are two ways to do hair patch fixing.
 
 - In the other method, the hair patch is fixed with the help of small clips.
 
-The [glue and clips](https://www.skyhairindia.com/products/men-hair-patches/hair-patch-tapes-glues-removers/) used in hair patches are harmless and do not cause any allergic reactions on the scalp.
+The [glue and clips](/products?category=hair-patch-tapes-glues-removers) used in hair patches are harmless and do not cause any allergic reactions on the scalp.
 
 The best part about the hair patch fixing is that it is done in a single sitting, and there is no recovery time.
 
@@ -54,7 +54,7 @@ The life of a hair patch generally depends on two factors.
 
 ## Advantages of Hair Patch Fixing
 
-There are tons of [advantages to using hair patches](https://www.skyhairindia.com/blog/6-reasons-on-why-to-use-mens-hair-patches/) in your day-to-day life.
+There are tons of [advantages to using hair patches](/blog/6-reasons-on-why-to-use-mens-hair-patches) in your day-to-day life.
 
 - Hair patch fixing is a non-surgical procedure.
 

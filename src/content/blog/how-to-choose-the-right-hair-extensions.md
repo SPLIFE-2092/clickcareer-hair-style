@@ -20,7 +20,7 @@ Hair extensions are one of the best ways to add volume and length to create a na
 
 Whenever you think of buying a hair extension, you first need to decide on the hair extension’s quality. There are various hair extensions available in the market that differ based on the hair material (natural, synthetic, non-Remy, and Remy human hair), number of clips, and more.
 
-Now, if your question is which one is best, 100% [Remy hair extensions](https://www.skyhairindia.com/product/6-pieces-13-clips-set-100-remy-human-hair-extensions/) are above all, though the synthetic ones are also a good option.
+Now, if your question is which one is best, 100% [Remy hair extensions](/products) are above all, though the synthetic ones are also a good option.
 
 Here are some of the main advantages of Remy human hair:
 
@@ -74,4 +74,4 @@ The best way to select the right volume of hair extensions is to understand your
 
 #### Final Word:
 
-The points discussed above will give you an idea of what kind of [hair extension](https://www.skyhairindia.com/products/women-extensions/women-hair-extensions/) you should buy. So, the more the extensions match your natural hairs, the better will they look on you.
+The points discussed above will give you an idea of what kind of [hair extension](/products) you should buy. So, the more the extensions match your natural hairs, the better will they look on you.

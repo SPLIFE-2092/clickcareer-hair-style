@@ -14,53 +14,188 @@ if (!post) {
 
 const { Content } = await post.render();
 const cleanTitle = decodeHtmlEntities(post.data.title);
+const cleanExcerpt = decodeHtmlEntities(post.data.excerpt || '');
 ---
 
 <BaseLayout
-  title={`${cleanTitle} | Shamim Hair Wig Expert`}
-  description={decodeHtmlEntities(post.data.excerpt || '')}
+  title={`${cleanTitle} | Shamim Styles`}
+  description={cleanExcerpt || "Expert hair system guide by Shamim Styles, luxury human hair patches, non-surgical hair replacement and at-home consultation."}
 >
-  <div class="pt-4 sm:pt-6 pb-12 bg-ivory">
-    <div class="container mx-auto px-4 max-w-3xl space-y-6">
-      <!-- Breadcrumbs -->
-      <nav class="text-xs text-stone-500 flex items-center space-x-2">
-        <a href="/" class="hover:text-primary">Home</a>
-        <span>/</span>
-        <a href="/blog" class="hover:text-primary">Blog</a>
-        <span>/</span>
-        <span class="text-charcoal font-semibold truncate">{cleanTitle}</span>
-      </nav>
+  <!-- Hero Header Section with Signature Dark Slate & Gold Finish -->
+  <section class="relative bg-stone-900 text-white py-12 sm:py-16 overflow-hidden border-b-4 border-[#D4A04E]">
+    <div class="absolute inset-0 bg-radial-gradient from-stone-800/80 to-stone-950 pointer-events-none"></div>
+    <div class="container mx-auto px-4 lg:px-8 relative z-10">
+      <div class="max-w-4xl mx-auto space-y-4">
+        
+        <!-- Breadcrumbs -->
+        <nav class="text-xs text-stone-400 flex items-center space-x-2">
+          <a href="/" class="hover:text-[#D4A04E] transition">Home</a>
+          <span>/</span>
+          <a href="/blog" class="hover:text-[#D4A04E] transition">Blog</a>
+          <span>/</span>
+          <span class="text-stone-300 font-semibold truncate max-w-[240px] sm:max-w-md">{cleanTitle}</span>
+        </nav>
 
-      <!-- Post Header -->
-      <header class="space-y-3 text-center border-b border-stone-200 pb-6">
-        <div class="inline-flex items-center space-x-2 text-xs font-semibold text-primary uppercase tracking-wider">
-          <span>By {post.data.author}</span>
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs text-[#D4A04E] font-semibold">
+          <span class="w-2 h-2 rounded-full bg-[#22C1C3] animate-pulse"></span>
+          <span>Hair System Masterclass • Shamim Styles</span>
         </div>
-        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal leading-tight">
+
+        <!-- Title -->
+        <h1 class="font-serif text-2xl sm:text-4xl lg:text-[42px] font-bold text-white leading-tight tracking-tight">
           {cleanTitle}
         </h1>
-      </header>
 
-      <!-- Post Body -->
-      <div class="bg-white rounded-3xl p-6 sm:p-10 border border-stone-200 shadow-sm">
-        <article class="prose prose-stone max-w-none text-sm leading-relaxed prose-headings:font-serif prose-headings:text-charcoal prose-a:text-primary">
+        <!-- Author / Meta details -->
+        <div class="flex flex-wrap items-center gap-4 text-xs text-stone-300 pt-2 border-t border-white/10">
+          <div class="flex items-center space-x-2">
+            <div class="w-6 h-6 rounded-full bg-[#D4A04E] text-charcoal font-bold flex items-center justify-center text-[10px]">
+              SS
+            </div>
+            <span>By <strong>Shamim Styles</strong> Editorial</span>
+          </div>
+          <span>•</span>
+          <span class="text-stone-400">At-Home Consultation Available</span>
+          <span>•</span>
+          <span class="text-stone-400">Discreet Doorstep Delivery</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Top Quick-Action Bar for Onboarding -->
+  <section class="bg-[#D4A04E]/10 border-b border-[#D4A04E]/25 py-3 px-4">
+    <div class="container mx-auto max-w-4xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
+      <div class="flex items-center gap-2 text-charcoal font-medium">
+        <span class="font-bold text-[#b47a18]">Want personalized guidance without visiting a salon?</span>
+        <span class="text-stone-600 hidden md:inline">Book a private video consultation from home.</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a
+          href="/book-appointment"
+          class="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[#c12828] hover:bg-[#a01f1f] text-white font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-full shadow transition"
+        >
+          <span>Book Consultation</span>
+          <span>→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Article Content Container -->
+  <main class="py-10 sm:py-14 bg-ivory">
+    <div class="container mx-auto px-4 max-w-4xl space-y-10">
+
+      <!-- Elevated Article Body Card with Enhanced Typography & Airiness -->
+      <div class="bg-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-stone-200/90 shadow-sm">
+        <article class="prose prose-stone lg:prose-lg max-w-none text-stone-700 leading-relaxed font-normal
+          prose-headings:font-serif prose-headings:font-bold prose-headings:text-charcoal prose-headings:tracking-tight
+          prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:border-b prose-h2:border-stone-200 prose-h2:pb-3 prose-h2:mt-10 prose-h2:mb-4
+          prose-h3:text-lg sm:prose-h3:text-xl prose-h3:text-[#b47a18] prose-h3:mt-8 prose-h3:mb-3
+          prose-p:text-sm sm:prose-p:text-base prose-p:leading-relaxed prose-p:my-4 prose-p:text-stone-700
+          prose-li:text-sm sm:prose-li:text-base prose-li:my-1.5
+          prose-strong:text-charcoal prose-strong:font-bold
+          prose-a:text-[#b47a18] prose-a:font-semibold prose-a:underline hover:prose-a:text-[#a01f1f]
+          prose-blockquote:border-l-4 prose-blockquote:border-[#D4A04E] prose-blockquote:bg-amber-50/50 prose-blockquote:py-2 prose-blockquote:px-4 prose-blockquote:rounded-r-xl prose-blockquote:italic
+        ">
           <Content />
         </article>
       </div>
 
-      <!-- Author Box & Call to action -->
-      <div class="p-6 rounded-2xl bg-primary/10 border border-primary/30 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div>
-          <div class="font-serif text-base font-bold text-charcoal">Have Questions About Hair Systems?</div>
-          <div class="text-xs text-stone-600 mt-1">Chat directly with Master Stylist Shamim for confidential guidance.</div>
+      <!-- Mid/End-of-Article Onboarding CTA Banner -->
+      <section class="bg-stone-900 rounded-3xl p-7 sm:p-10 border-2 border-[#D4A04E]/40 text-white shadow-xl relative overflow-hidden">
+        <div class="absolute -right-16 -bottom-16 w-64 h-64 bg-[#D4A04E]/10 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8 space-y-2.5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs text-[#D4A04E] font-bold uppercase tracking-wider">
+              <span>Shamim Styles At-Home Service</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">
+              Get Your Custom Hair System Without Salon Visits
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-300 leading-relaxed max-w-xl">
+              From private 1-on-1 video consultations to guided measurements and discreet doorstep delivery across India. Discover how easy hair replacement can be.
+            </p>
+            <div class="flex flex-wrap gap-4 text-xs text-stone-400 pt-1">
+              <span class="flex items-center gap-1.5"><i class="bi bi-camera-video text-[#D4A04E]"></i> Online Video Consultation</span>
+              <span class="flex items-center gap-1.5"><i class="bi bi-rulers text-[#22C1C3]"></i> Guided Sizing</span>
+              <span class="flex items-center gap-1.5"><i class="bi bi-box-seam text-emerald-400"></i> Discreet Delivery</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col gap-3">
+            <a
+              href="/book-appointment"
+              class="w-full py-3.5 px-6 bg-[#c12828] hover:bg-[#a01f1f] text-white font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-xl transition shadow-lg text-center"
+            >
+              Book Consultation
+            </a>
+            <a
+              href="/patch-finder"
+              class="w-full py-3 px-6 bg-white/10 hover:bg-white hover:text-black border border-white/20 text-white font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-xl transition text-center"
+            >
+              Find My Solution
+            </a>
+          </div>
         </div>
-        <a
-          href="/book-appointment"
-          class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow transition whitespace-nowrap"
-        >
-          Book Consultation
-        </a>
-      </div>
+      </section>
+
+      <!-- Internal Navigation Links to Other Core Solutions -->
+      <section class="bg-white rounded-2xl p-6 sm:p-7 border border-stone-200 shadow-xs">
+        <h4 class="font-serif text-base font-bold text-charcoal mb-4">
+          Explore Tailored Hair System Solutions:
+        </h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <a
+            href="/clip-on-hair-system-for-men"
+            class="p-3.5 rounded-xl bg-stone-50 hover:bg-stone-100 border border-stone-200 transition group block"
+          >
+            <div class="font-bold text-charcoal group-hover:text-primary flex items-center justify-between">
+              <span>Clip-On Systems</span>
+              <span>→</span>
+            </div>
+            <div class="text-[11px] text-stone-500 mt-1">No shaving required, removable in seconds.</div>
+          </a>
+
+          <a
+            href="/stick-on-hair-system-for-men"
+            class="p-3.5 rounded-xl bg-stone-50 hover:bg-stone-100 border border-stone-200 transition group block"
+          >
+            <div class="font-bold text-charcoal group-hover:text-primary flex items-center justify-between">
+              <span>Stick-On Systems</span>
+              <span>→</span>
+            </div>
+            <div class="text-[11px] text-stone-500 mt-1">24/7 continuous wear with invisible hairline.</div>
+          </a>
+
+          <a
+            href="/hair-system-at-home"
+            class="p-3.5 rounded-xl bg-stone-50 hover:bg-stone-100 border border-stone-200 transition group block"
+          >
+            <div class="font-bold text-charcoal group-hover:text-primary flex items-center justify-between">
+              <span>Hair System at Home</span>
+              <span>→</span>
+            </div>
+            <div class="text-[11px] text-stone-500 mt-1">End-to-end guidance from home.</div>
+          </a>
+
+          <a
+            href="/is-wearing-a-hair-patch-safe"
+            class="p-3.5 rounded-xl bg-stone-50 hover:bg-stone-100 border border-stone-200 transition group block"
+          >
+            <div class="font-bold text-charcoal group-hover:text-primary flex items-center justify-between">
+              <span>Scalp Hygiene Guide</span>
+              <span>→</span>
+            </div>
+            <div class="text-[11px] text-stone-500 mt-1">Dermatologist safety and washing routines.</div>
+          </a>
+        </div>
+      </section>
+
     </div>
-  </div>
+  </main>
 </BaseLayout>
+

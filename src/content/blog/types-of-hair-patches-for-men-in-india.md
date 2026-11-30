@@ -24,10 +24,10 @@ Basically, Poly or Pu units are considered to have low life span, but we have al
 
 **Some of the most popular Skin Base Hair Patches in India are as follows:**
 
-- [Australian Mirage](https://www.skyhairindia.com/product/australian-mirage-hair-patch/)
-- [Polyfuse PU](https://www.skyhairindia.com/product/polyfuse-hair-patch-skin-hair-system-0-08mm/)
-- [PU Diamond Mirage](https://www.skyhairindia.com/product/pu-diamond-mirage-hair-patch/)
-- [Australian Thin PU Front](https://www.skyhairindia.com/product/australian-pu-thin-front-line-hair-patch/)
+- [Australian Mirage](/products/australian-mirage-hair-patch/)
+- [Polyfuse PU](/products/polyfuse-hair-patch-skin-hair-system-0-08mm/)
+- [PU Diamond Mirage](/products/pu-diamond-mirage-hair-patch/)
+- [Australian Thin PU Front](/products/australian-pu-thin-front-line-hair-patch/)
 
 ####  
 
@@ -41,10 +41,10 @@ In India we like to have the value for our money that we are spending on our pro
 
 **So, if you are looking for Natural Frontline plus a product that can be used for a while here are some options for you:**
 
-- [Full Double Lace](https://www.skyhairindia.com/product/full-french-lace-hair-patch-durable-and-thicker/)
-- [French Lace Q6](https://www.skyhairindia.com/product/swiss-lace-q6-hair-patch-finer-softer-and-thiner/)
-- [Swiss Lace Octagon](https://www.skyhairindia.com/product/french-lace-octagon-hair-patch-durable-base/)
-- [Lace Front](https://www.skyhairindia.com/product/front-lace-hair-patch/)
+- [Full Double Lace](/products/full-french-lace-hair-patch-durable-and-thicker/)
+- [French Lace Q6](/products/swiss-lace-q6-hair-patch-finer-softer-and-thiner/)
+- [Swiss Lace Octagon](/products/french-lace-octagon-hair-patch-durable-base/)
+- [Lace Front](/products/front-lace-hair-patch/)
 
 ** **
 
@@ -56,10 +56,10 @@ If monofilament hair wigs are economical and lasts for a year, then it must be t
 
 **Some of our Best Mono Hair Wigs are:**
 
-- [Fine R Mono](https://www.skyhairindia.com/product/fine-r-mono-hair-patch/)
-- [USA Super Mono](https://www.skyhairindia.com/product/usa-super-mono-base-hair-patch/)
-- [Premium Mono](https://www.skyhairindia.com/product/premium-monofilament-hair-patch/)
-- [Super Mono](https://www.skyhairindia.com/product/super-monofilament-hair-patch/)
+- [Fine R Mono](/products/fine-r-mono-hair-patch/)
+- [USA Super Mono](/products/usa-super-mono-base-hair-patch/)
+- [Premium Mono](/products/premium-monofilament-hair-patch/)
+- [Super Mono](/products/super-monofilament-hair-patch/)
 
 Now that you have learnt about all of the hair systems, you may still be thinking… “but still, what hair system is best for my lifestyle?”
 

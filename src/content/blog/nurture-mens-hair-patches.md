@@ -18,7 +18,7 @@ As specified earlier, Dermatologists recommend three kinds of treatment for hair
 
 ## Where are the Hair Patches Available?
 
-Hair patches are available easily in the market and online stores, but it is challenging to pick the right product with accurate knowledge. Knowing quality and price in the market is a skill to deal with these products. At SkyHair, we offer handpicked and the best quality [men’s hair patches](https://www.skyhairindia.com/products/men-hair-patches/) at a reasonable price that will save you bucks and time simultaneously.
+Hair patches are available easily in the market and online stores, but it is challenging to pick the right product with accurate knowledge. Knowing quality and price in the market is a skill to deal with these products. At Shamim Styles, we offer handpicked and the best quality [men’s hair patches](/products) at a reasonable price that will save you bucks and time simultaneously.
 
 ## Why Should We Nurture Men’s Hair Patches?
 
@@ -54,7 +54,7 @@ Put the hair patch on a dummy stand (if available) or on a round shape object, a
 
 Don’t comb harshly. Do it as smoothly as possible. Forming knots within the hair patch during wash is a common issue. Comb gently to remove those knots or keep the hair patch dry for some time and then comb the hair slowly. Hair patches will remain knotless if conditioned and shampooed once or twice a week.
 
-**Also read**: [Reasons to Use Men’s Hair Patches](https://www.skyhairindia.com/blog/6-reasons-on-why-to-use-mens-hair-patches/)
+**Also read**: [Reasons to Use Men’s Hair Patches](/blog/6-reasons-on-why-to-use-mens-hair-patches)
 
 ### Say No to these While Using a Men’s Hair Patch:
 
