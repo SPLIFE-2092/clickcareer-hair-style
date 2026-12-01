@@ -3,7 +3,7 @@ title: "6 Reasons on Why to Use Men's Hair Patches"
 slug: "6-reasons-on-why-to-use-mens-hair-patches"
 date: "2021-02-13"
 excerpt: "Who doesn’t want an attractive hairstyle that will enhance their personality? Having strong and healthy hair is difficult these days. Most men don’t have gre..."
-author: "Shamim Hair Wig Expert"
+author: "Editorial Team"
 ---
 
 Who doesn’t want an attractive hairstyle that will enhance their personality?

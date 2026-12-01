@@ -25,7 +25,7 @@ const BASE_TYPES = [
 ];
 
 const CONSULTATION_MODES = [
-  { id: 'studio', name: 'In-Studio Visit (Kolkata)', iconClass: 'bi-shop' },
+  { id: 'studio', name: 'In-Studio Visit', iconClass: 'bi-shop' },
   { id: 'online', name: 'Online Video Consultation', iconClass: 'bi-camera-video' },
   { id: 'doorstep', name: 'Doorstep / Home Visit', iconClass: 'bi-car-front' }
 ];
@@ -74,7 +74,7 @@ export default function AppointmentBookingForm({
   const [fullName, setFullName] = useState('');
   const [mobile, setMobile] = useState('');
   const [consultationMode, setConsultationMode] = useState<'studio' | 'online' | 'doorstep'>(initialMode);
-  const branch = 'Ripon Street';
+  const branch = 'Main Studio';
   const [addressLine, setAddressLine] = useState('');
   const [city, setCity] = useState('');
   const [pincode, setPincode] = useState('');
@@ -165,7 +165,7 @@ export default function AppointmentBookingForm({
     : consultationMode === 'online'
     ? 'Online Video Consultation (At Home)'
     : consultationMode === 'doorstep'
-    ? 'Doorstep / At-Home Kolkata'
+    ? 'Doorstep / At-Home'
     : branch;
 
   // Fetch blocked slots whenever date or location changes
@@ -380,7 +380,7 @@ export default function AppointmentBookingForm({
 
         <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
           <a
-            href={`https://wa.me/917903817049?text=${encodeURIComponent(`Hi Shamim Styles, I just booked appointment #${successData.appointmentNumber} on ${visitDate} at ${visitTime}. Please confirm my slot.`)}`}
+            href={`https://wa.me/917903817049?text=${encodeURIComponent(`Hi, I just booked appointment #${successData.appointmentNumber} on ${visitDate} at ${visitTime}. Please confirm my slot.`)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-xl text-sm transition shadow-sm"
@@ -497,7 +497,7 @@ export default function AppointmentBookingForm({
                     required
                     value={addressLine}
                     onChange={(e) => setAddressLine(e.target.value)}
-                    placeholder="e.g. 14/B Ripon Street, Flat 4A"
+                    placeholder="e.g. House / Flat No., Street, Landmark"
                     className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm text-charcoal bg-white focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   />
                 </div>
@@ -511,7 +511,7 @@ export default function AppointmentBookingForm({
                       required
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      placeholder="e.g. Kolkata"
+                      placeholder="e.g. Your City"
                       className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm text-charcoal bg-white focus:ring-2 focus:ring-primary focus:border-transparent transition"
                     />
                   </div>

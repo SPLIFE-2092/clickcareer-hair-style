@@ -49,12 +49,12 @@ const totalInr = order?.total_inr || 0;
 const items = order?.items_json ? JSON.parse(order.items_json) : [];
 
 const whatsappText = encodeURIComponent(
-  `Hi Shamim Hair Wig Expert, I have placed Order ${order_number}. My name is ${customerName}. Please confirm my order and share your UPI ID / QR code for payment.`
+  `Hi, I have placed Order ${order_number}. My name is ${customerName}. Please confirm my order and share your UPI ID / QR code for payment.`
 );
 const whatsappUrl = `https://wa.me/917903817049?text=${whatsappText}`;
 ---
 
-<BaseLayout title={`Order ${order_number} Received | Shamim Hair Wig Expert`}>
+<BaseLayout title={`Order ${order_number} Received | Hair System Studio`}>
   <div class="py-16 bg-ivory">
     <div class="container mx-auto px-4 max-w-2xl">
       <div class="bg-white rounded-3xl p-8 lg:p-10 border border-stone-200 shadow-xl text-center space-y-6">
@@ -80,7 +80,7 @@ const whatsappUrl = `https://wa.me/917903817049?text=${whatsappText}`;
             <span>Next Step: Confirm on WhatsApp</span>
           </div>
           <p class="text-xs text-stone-700 leading-relaxed">
-            Your order request is received! Tap below to confirm on WhatsApp and receive your verified UPI/QR payment link directly from Hair Stylist Shamim.
+            Your order request is received! Tap below to confirm on WhatsApp and receive your verified UPI/QR payment link directly from our styling team.
           </p>
         </div>
 

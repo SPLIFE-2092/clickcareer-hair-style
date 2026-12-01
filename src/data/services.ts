@@ -36,7 +36,7 @@ export const CONSULTATIONS: ServiceItem[] = [
     minPrice: 0,
     maxPrice: 0,
     durationMinutes: 45,
-    description: 'In-person trial, physical scalp inspection, and real hair matching at our Ripon Street, Kolkata studio.',
+    description: 'In-person trial, physical scalp inspection, and real hair matching at our studio.',
     includedFeatures: [
       'Touch and try 10+ real hair patch samples',
       'Exact scalp contour mapping & template sizing',
@@ -52,7 +52,7 @@ export const CONSULTATIONS: ServiceItem[] = [
     minPrice: 0,
     maxPrice: 0,
     durationMinutes: 60,
-    description: 'Doorstep measurement and trial session across Kolkata (Included with custom systems).',
+    description: 'Doorstep measurement and trial session at your home (Included with custom systems).',
     includedFeatures: [
       'Personal master stylist visit at your home',
       'Full sample kit carried to your doorstep',

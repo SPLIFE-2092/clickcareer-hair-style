@@ -23,7 +23,7 @@ const HERO_SERVICE_CTAS = [
 ];
 ---
 
-<BaseLayout preloadImage="/images/shamim-hero-bg.avif">
+<BaseLayout preloadImage="/images/hero-bg.avif">
   <!-- HERO SECTION: Two-Column Framed Luxury Call-to-Buy Layout -->
   <section id="hero-section" class="relative w-full bg-[#1C1C1C] overflow-hidden border-b-[6px] border-[#D4A04E] select-none py-6 lg:py-8">
     <!-- Subtle warm ambient lighting -->
@@ -84,16 +84,16 @@ const HERO_SERVICE_CTAS = [
             <div id="hero-image-frame" class="relative rounded-3xl overflow-hidden border-[4px] border-[#D4A04E]/40 shadow-2xl bg-black aspect-[3/4] group">
               <picture>
                 <!-- AVIF Sources (highest compression & fidelity) -->
-                <source media="(max-width: 640px)" srcset="/images/shamim-hero-bg-mobile.avif" type="image/avif" />
-                <source media="(min-width: 641px)" srcset="/images/shamim-hero-bg.avif" type="image/avif" />
+                <source media="(max-width: 640px)" srcset="/images/hero-bg-mobile.avif" type="image/avif" />
+                <source media="(min-width: 641px)" srcset="/images/hero-bg.avif" type="image/avif" />
                 <!-- WebP Sources (broad modern browser support) -->
-                <source media="(max-width: 640px)" srcset="/images/shamim-hero-bg-mobile.webp" type="image/webp" />
-                <source media="(min-width: 641px)" srcset="/images/shamim-hero-bg.webp" type="image/webp" />
+                <source media="(max-width: 640px)" srcset="/images/hero-bg-mobile.webp" type="image/webp" />
+                <source media="(min-width: 641px)" srcset="/images/hero-bg.webp" type="image/webp" />
                 <!-- Legacy JPEG Fallback -->
                 <img 
                   id="hero-salon-photo"
-                  src="/images/shamim-hero-bg.jpg" 
-                  alt="Master Stylist Shamim performing a precision hair patch fitting"
+                  src="/images/hero-bg.jpg" 
+                  alt="Master Stylist performing a precision hair patch fitting"
                   width="846"
                   height="1280"
                   fetchpriority="high"

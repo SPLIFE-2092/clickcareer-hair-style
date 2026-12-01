@@ -3,7 +3,7 @@ title: "How to Choose the Right Hair Extensions"
 slug: "how-to-choose-the-right-hair-extensions"
 date: "2021-03-22"
 excerpt: "Every woman wants long, voluminous, or clean hair. But, most of the time, your hair is not the way you want. If you also face the same, then there are soluti..."
-author: "Shamim Hair Wig Expert"
+author: "Editorial Team"
 ---
 
 Every woman wants long, voluminous, or clean hair. But, most of the time, your hair is not the way you want.

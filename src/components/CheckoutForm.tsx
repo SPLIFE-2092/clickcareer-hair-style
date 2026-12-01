@@ -87,15 +87,15 @@ export default function CheckoutForm() {
     if (!couponInput.trim()) return;
     const code = couponInput.trim().toUpperCase();
 
-    if (code === 'SHAMIM10') {
+    if (code === 'SAVE10') {
       const sub = subtotal();
       if (sub < 1999) {
-        setCouponMsg({ text: 'Minimum cart value ₹1,999 required for SHAMIM10', error: true });
+        setCouponMsg({ text: 'Minimum cart value ₹1,999 required for SAVE10', error: true });
         return;
       }
       const disc = Math.round(sub * 0.10);
-      applyCoupon('SHAMIM10', disc);
-      setCouponMsg({ text: `Coupon SHAMIM10 applied! You saved ₹${disc.toLocaleString('en-IN')}`, error: false });
+      applyCoupon('SAVE10', disc);
+      setCouponMsg({ text: `Coupon SAVE10 applied! You saved ₹${disc.toLocaleString('en-IN')}`, error: false });
     } else if (code === 'FLAT500') {
       const sub = subtotal();
       if (sub < 4999) {
@@ -280,7 +280,7 @@ export default function CheckoutForm() {
                 required
                 value={name}
                 onChange={e => setName(e.target.value)}
-                placeholder="Shamim Khan"
+                placeholder="Your Full Name"
                 className="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs sm:text-sm text-charcoal focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/40 transition"
               />
             </div>
@@ -334,7 +334,7 @@ export default function CheckoutForm() {
               </label>
             </div>
             <p className="text-[11px] text-emerald-700 pl-6 leading-relaxed">
-              Place your order request now without typing address details. Hair Stylist Shamim will contact you on WhatsApp to confirm your exact delivery address and share UPI payment instructions.
+              Place your order request now without typing address details. Our styling team will contact you on WhatsApp to confirm your exact delivery address and share UPI payment instructions.
             </p>
           </div>
 
@@ -363,7 +363,7 @@ export default function CheckoutForm() {
                     required={!confirmOverWhatsapp}
                     value={city}
                     onChange={e => setCity(e.target.value)}
-                    placeholder="e.g. Mumbai"
+                    placeholder="City"
                     className="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs sm:text-sm text-charcoal focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/40 transition"
                   />
                 </div>
@@ -416,7 +416,7 @@ export default function CheckoutForm() {
               <span>Manual Verified UPI Payment (No Gateway Charges)</span>
             </div>
             <p className="text-[11px] text-amber-800 leading-relaxed">
-              No online payment is charged now. After placing your order, Hair Stylist Shamim will contact you directly on WhatsApp to verify your specifications and send our official verified UPI payment QR code.
+              No online payment is charged now. After placing your order, our styling team will contact you directly on WhatsApp to verify your specifications and send our official verified UPI payment QR code.
             </p>
           </div>
 
@@ -463,7 +463,7 @@ export default function CheckoutForm() {
             <form onSubmit={handleApplyCoupon} className="flex space-x-2">
               <input
                 type="text"
-                placeholder="e.g. SHAMIM10"
+                placeholder="e.g. SAVE10"
                 value={couponInput}
                 onChange={e => setCouponInput(e.target.value.toUpperCase())}
                 className="flex-1 px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs uppercase font-mono tracking-wider text-charcoal focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/40 transition"

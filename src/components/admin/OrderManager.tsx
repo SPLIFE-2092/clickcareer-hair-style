@@ -323,7 +323,7 @@ export default function OrderManager() {
 
                     <a
                       href={`https://wa.me/91${(selectedOrder.phone || selectedOrder.customer_phone || '').replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(
-                        `Hi ${selectedOrder.customer_name}, Master Stylist Shamim from Shamim Hair Wig Expert regarding your Order ${selectedOrder.order_number} (₹${selectedOrder.total_inr.toLocaleString('en-IN')}). Please confirm your delivery address and let me know if you would like UPI payment details.`
+                        `Hi ${selectedOrder.customer_name}, regarding your Order ${selectedOrder.order_number} (₹${selectedOrder.total_inr.toLocaleString('en-IN')}). Please confirm your delivery address and let me know if you would like UPI payment details.`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"

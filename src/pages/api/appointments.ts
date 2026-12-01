@@ -19,8 +19,8 @@ const VALID_BASE_TYPES = [
 // Allowed Branches / Consultation Types
 const VALID_BRANCHES = [
   'Online Video Consultation (At Home)',
-  'Ripon Street',
-  'Doorstep / At-Home Kolkata'
+  'Main Studio',
+  'Doorstep / At-Home'
 ];
 
 // Helper: safe ensure tables/columns exist in local/dev/runtime environments
@@ -225,7 +225,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const cleanCity = typeof city === 'string' ? city.trim().slice(0, 100) : '';
     const cleanPincode = typeof pincode === 'string' ? pincode.replace(/\D/g, '').slice(0, 6) : '';
 
-    if (branchName === 'Doorstep / At-Home Kolkata') {
+    if (branchName === 'Doorstep / At-Home') {
       if (cleanAddress.length < 5 || cleanCity.length < 2 || !/^\d{6}$/.test(cleanPincode)) {
         return new Response(JSON.stringify({
           success: false,
@@ -409,7 +409,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
         addonText +
         (comments ? `\n*Notes:*\n${comments.trim().slice(0, 300)}` : '') +
         `\n━━━━━━━━━━━━━━━━━━\n` +
-        `👉 [Click to WhatsApp Customer](https://wa.me/91${mobileDigits}?text=${encodeURIComponent(`Hi ${fullName.trim()}, Shamim Hair Wig Studio here regarding your appointment ${appointmentNumber} on ${visitDate} at ${visitTime.trim()} (${branchName}). Looking forward to seeing you!`)}`;
+        `👉 [Click to WhatsApp Customer](https://wa.me/91${mobileDigits}?text=${encodeURIComponent(`Hi ${fullName.trim()}, Custom Hair Studio here regarding your appointment ${appointmentNumber} on ${visitDate} at ${visitTime.trim()} (${branchName}). Looking forward to seeing you!`)}`;
 
       try {
         await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {

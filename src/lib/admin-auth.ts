@@ -1,6 +1,6 @@
 // Web Crypto HMAC-SHA256 Session Helper for Admin Dashboard
 
-const COOKIE_NAME = 'shamim_admin_session';
+const COOKIE_NAME = 'admin_session';
 
 async function getCryptoKey(secret: string): Promise<CryptoKey> {
   const enc = new TextEncoder();

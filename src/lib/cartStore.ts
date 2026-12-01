@@ -104,7 +104,7 @@ export const useCartStore = create<CartStore>()(
       }
     }),
     {
-      name: 'shamim-cart-storage',
+      name: 'studio-cart-storage',
       storage: createJSONStorage(() => (typeof window !== 'undefined' ? localStorage : {
         getItem: () => null,
         setItem: () => {},

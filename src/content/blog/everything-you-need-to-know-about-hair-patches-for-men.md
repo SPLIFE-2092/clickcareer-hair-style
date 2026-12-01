@@ -3,7 +3,7 @@ title: "Everything You Need to Know About Hair Patches for Men"
 slug: "everything-you-need-to-know-about-hair-patches-for-men"
 date: "2021-04-22"
 excerpt: "Every male wants to have thick and well-looking hairs that make his personality better. Nowadays a lot of people suffer from hair loss at an early age, which..."
-author: "Shamim Hair Wig Expert"
+author: "Editorial Team"
 ---
 
 Every male wants to have thick and well-looking hairs that make his personality better.

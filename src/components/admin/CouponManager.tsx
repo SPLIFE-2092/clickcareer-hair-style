@@ -99,7 +99,7 @@ export default function CouponManager() {
             <input
               type="text"
               required
-              placeholder="e.g. SHAMIM10"
+              placeholder="e.g. SAVE10"
               value={code}
               onChange={e => setCode(e.target.value.toUpperCase())}
               className="w-full px-3 py-2 border border-stone-300 rounded-xl text-xs font-mono uppercase focus:ring-1 focus:ring-primary focus:outline-none"

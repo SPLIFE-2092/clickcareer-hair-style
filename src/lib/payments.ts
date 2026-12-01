@@ -42,7 +42,7 @@ export async function createPaymentSession(
   return {
     paymentMethod: 'MANUAL_UPI',
     instructions: {
-      upiId: 'shamimhairwig@upi',
+      upiId: 'studio@upi',
       qrNote: 'Send screenshot on WhatsApp with Order # to dispatch immediately',
       whatsappNumber: '917903817049'
     }

@@ -12,7 +12,7 @@ interface Props {
 }
 
 const {
-  title = "Shamim Styles | 100% Human Hair Patches, Wigs & Toppers in India",
+  title = "Custom Hair Studio | 100% Human Hair Patches, Wigs & Toppers",
   description = "Discover luxury undetectable hair systems, French lace hair patches, monofilament units, and hair maintenance accessories with direct expert WhatsApp guidance.",
   hideFooter = false,
   preloadImage
@@ -25,33 +25,19 @@ const customer = session?.customer || null;
 
 const siteOrigin = (runtimeEnv.STORE_URL || 'https://clickcareer.in').replace(/\/$/, '');
 const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
-const ogImageUrl = `${siteOrigin}${preloadImage || '/images/shamim-hero-bg.jpg'}`;
+const ogImageUrl = `${siteOrigin}${preloadImage || '/images/hero-bg.jpg'}`;
 
 const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': 'HairSalon',
-  name: 'Shamim Styles',
+  name: 'Custom Hair Studio',
   url: siteOrigin,
   telephone: '+91-79038-17049',
   image: ogImageUrl,
   description,
   openingHours: 'Mo-Su 10:00-20:00',
   priceRange: '₹₹',
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Kolkata',
-    addressRegion: 'WB',
-    addressCountry: 'IN'
-  },
-  areaServed: 'India',
-  department: [
-    {
-      '@type': 'HairSalon',
-      name: 'Shamim Styles — Ripon Street Studio',
-      telephone: '+91-79038-17049',
-      address: { '@type': 'PostalAddress', streetAddress: 'Ripon Street', addressLocality: 'Kolkata', addressRegion: 'WB', addressCountry: 'IN' }
-    }
-  ]
+  areaServed: 'India'
 };
 ---
 
@@ -115,7 +101,7 @@ const localBusinessSchema = {
           <span class="text-primary">•</span>
           <span>All India Insured Discreet Shipping | WhatsApp Consult: <strong>+91 79038 17049</strong></span>
           <span class="text-primary">•</span>
-          <span>Use Code: <strong>SHAMIM10</strong> for 10% Off</span>
+          <span>Use Code: <strong>SAVE10</strong> for 10% Off</span>
           <span class="text-primary">•</span>
         </div>
         <div class="inline-flex items-center gap-8 px-4 font-medium" aria-hidden="true">
@@ -123,7 +109,7 @@ const localBusinessSchema = {
           <span class="text-primary">•</span>
           <span>All India Insured Discreet Shipping | WhatsApp Consult: <strong>+91 79038 17049</strong></span>
           <span class="text-primary">•</span>
-          <span>Use Code: <strong>SHAMIM10</strong> for 10% Off</span>
+          <span>Use Code: <strong>SAVE10</strong> for 10% Off</span>
           <span class="text-primary">•</span>
         </div>
       </div>
@@ -148,10 +134,10 @@ const localBusinessSchema = {
           </button>
 
           <!-- Brand Logo -->
-          <a href="/" aria-label="Shamim Styles Home" class="flex items-center space-x-2">
+          <a href="/" aria-label="Home" class="flex items-center space-x-2">
             <img 
-              src="/images/shamim-ss-monogram.png" 
-              alt="Shamim Styles" 
+              src="/images/brand-monogram.png" 
+              alt="Hair Studio" 
               width="56"
               height="43"
               decoding="async"
@@ -193,8 +179,8 @@ const localBusinessSchema = {
             <!-- Header with Close Button -->
             <div class="flex items-center justify-between pb-6 border-b border-black/10">
               <img 
-                src="/images/shamim-ss-monogram.png" 
-                alt="Shamim Styles" 
+                src="/images/brand-monogram.png" 
+                alt="Hair Studio" 
                 width="56"
                 height="43"
                 decoding="async"
@@ -246,7 +232,7 @@ const localBusinessSchema = {
           <!-- Drawer Footer -->
           <div class="pt-6 border-t border-black/15 text-center space-y-2">
             <div class="text-[10px] font-semibold text-black/75 uppercase tracking-widest">
-              © 2026 Shamim Salon
+              © 2026 Custom Hair Studio
             </div>
           </div>
         </div>
@@ -256,10 +242,10 @@ const localBusinessSchema = {
       <aside id="main-sidebar" class="hidden md:flex md:w-[260px] bg-[#D4A04E] flex-col items-center justify-between py-8 px-5 fixed top-0 bottom-0 left-0 z-40 border-r border-black/10 select-none shadow-xl">
         <!-- Top Brand Logo -->
         <div id="sidebar-logo" class="flex flex-col items-center text-center pt-2">
-          <a href="/" aria-label="Shamim Styles Home" class="block transition-transform hover:scale-105">
+          <a href="/" aria-label="Home" class="block transition-transform hover:scale-105">
             <img 
-              src="/images/shamim-ss-monogram.png" 
-              alt="Shamim Styles" 
+              src="/images/brand-monogram.png" 
+              alt="Hair Studio" 
               width="75"
               height="57"
               decoding="async"
@@ -306,7 +292,7 @@ const localBusinessSchema = {
             <CartButton client:load />
           </div>
           <div class="text-[10px] font-semibold text-black/75 uppercase tracking-widest">
-            © 2026 Shamim Salon
+            © 2026 Custom Hair Studio
           </div>
         </div>
       </aside>
@@ -351,9 +337,9 @@ const localBusinessSchema = {
 
               <!-- Bottom Copyright Row -->
               <div class="pt-5 border-t border-stone-800 text-xs text-stone-300 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <p>© 2026 Shamim Styles. All Rights Reserved.</p>
+                <p>© 2026 Custom Hair Studio. All Rights Reserved.</p>
                 <p class="text-stone-300">
-                  Ripon Street, Kolkata • WhatsApp: <a href="https://wa.me/917903817049" class="text-[#D4A04E] hover:underline">+91 79038 17049</a>
+                  Private Studio &amp; Doorstep Consultations • WhatsApp: <a href="https://wa.me/917903817049" class="text-[#D4A04E] hover:underline">+91 79038 17049</a>
                 </p>
               </div>
             </div>

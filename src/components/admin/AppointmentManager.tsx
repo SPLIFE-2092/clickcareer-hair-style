@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 
 const BRANCHES = [
-  'Ripon Street',
+  'Main Studio',
   'Online Video Consultation (At Home)',
-  'Doorstep / At-Home Kolkata'
+  'Doorstep / At-Home'
 ];
 
 const TIME_SLOTS = [
@@ -37,13 +37,13 @@ export default function AppointmentManager() {
   const [walkinMobile, setWalkinMobile] = useState('');
   const [walkinDate, setWalkinDate] = useState(new Date().toISOString().split('T')[0]);
   const [walkinTime, setWalkinTime] = useState('11:30 AM');
-  const [walkinBranch, setWalkinBranch] = useState('Ripon Street');
+  const [walkinBranch, setWalkinBranch] = useState('Main Studio');
   const [walkinService, setWalkinService] = useState('Regular Monthly Service (₹1,000)');
   const [submittingWalkin, setSubmittingWalkin] = useState(false);
 
   // Slot Management State
   const [slotDate, setSlotDate] = useState(new Date().toISOString().split('T')[0]);
-  const [slotBranch, setSlotBranch] = useState('Ripon Street');
+  const [slotBranch, setSlotBranch] = useState('Main Studio');
   const [blockedSlots, setBlockedSlots] = useState<any[]>([]);
   const [slotBookingCounts, setSlotBookingCounts] = useState<Record<string, number>>({});
   const [loadingSlots, setLoadingSlots] = useState(false);
@@ -388,7 +388,7 @@ export default function AppointmentManager() {
                             <div className="text-[11px] text-stone-500 font-mono flex items-center gap-1.5 mt-0.5">
                               <span>{appt.mobile}</span>
                               <a
-                                href={`https://wa.me/91${appt.mobile.replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(`Hi ${appt.customer_name}, regarding your appointment ${appt.appointment_number} at Shamim Styles...`)}`}
+                                href={`https://wa.me/91${appt.mobile.replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(`Hi ${appt.customer_name}, regarding your appointment ${appt.appointment_number}...`)}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="text-emerald-600 hover:text-emerald-700 font-sans font-semibold text-[10px]"

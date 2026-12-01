@@ -7,7 +7,7 @@ const blogCollection = defineCollection({
     slug: z.string().optional(),
     date: z.string(),
     excerpt: z.string().optional(),
-    author: z.string().default('Shamim Hair Wig Expert')
+    author: z.string().default('Editorial Team')
   })
 });
 

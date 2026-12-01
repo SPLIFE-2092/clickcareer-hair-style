@@ -595,7 +595,7 @@ export default function CustomerDashboard({ initialCustomer }: { initialCustomer
                       <div className="flex items-center space-x-2">
                         {/* WhatsApp stylist link */}
                         <a
-                          href={`https://wa.me/917903817049?text=${encodeURIComponent(`Hi Master Stylist Shamim, I have a question regarding my Order ${order.order_number}.`)}`}
+                          href={`https://wa.me/917903817049?text=${encodeURIComponent(`Hi, I have a question regarding my Order ${order.order_number}.`)}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-lg text-xs font-semibold transition"

@@ -18,7 +18,7 @@ const allProducts = await getProducts(runtimeEnv.DB);
 const related = allProducts.filter(p => (p.category_slug === product.category_slug || p.base_type === product.base_type) && p.id !== product.id).slice(0, 4);
 ---
 
-<BaseLayout title={`${product.name} | Shamim Hair Wig Expert`}>
+<BaseLayout title={`${product.name} | Hair System Studio`}>
   <div class="pt-4 sm:pt-6 pb-20 md:pb-12 bg-ivory">
     <div class="container mx-auto px-4 lg:px-8 space-y-4 sm:space-y-6">
       <!-- Breadcrumbs: Compact height eliminating dead space -->

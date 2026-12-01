@@ -3,7 +3,7 @@ title: "Hair Patch or Hair Transplant – Which is Better?"
 slug: "hair-patch-or-hair-transplant-which-is-better"
 date: "2022-02-11"
 excerpt: "Hair fall is now a common issue around the globe and is a raise of concern for people literally. Some causes for these issues are hereditary, while some are ..."
-author: "Shamim Hair Wig Expert"
+author: "Editorial Team"
 ---
 
 Hair fall is now a common issue around the globe and is a raise of concern for people literally. Some causes for these issues are hereditary, while some are due to poor nutrition intake and bad living styles. In between arises a conflict on a better option to adopt – Hair Patch or Hair Transplant.

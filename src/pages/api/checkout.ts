@@ -259,7 +259,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
         } else if (matchedCoupon.discount_type === 'FLAT') {
           discount = Math.min(Number(matchedCoupon.discount_value), subtotal);
         }
-      } else if (cleanCoupon === 'SHAMIM10' && subtotal >= 1999) {
+      } else if (cleanCoupon === 'SAVE10' && subtotal >= 1999) {
         discount = Math.round(subtotal * 0.10);
       } else if (cleanCoupon === 'FLAT500' && subtotal >= 4999) {
         discount = 500;
@@ -372,7 +372,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
         `*Total Payable:* ₹${total.toLocaleString('en-IN')}\n` +
         `*Payment Method:* MANUAL_UPI\n` +
         `━━━━━━━━━━━━━━━━━━\n` +
-        `👉 [Click to WhatsApp Customer](https://wa.me/91${phone.replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(`Hi ${customer_name.trim()}, Shamim Hair Wig Expert here regarding your Order ${orderNumber} for ₹${total.toLocaleString('en-IN')}. Here is our UPI ID / QR code for confirmation.`)})`;
+        `👉 [Click to WhatsApp Customer](https://wa.me/91${phone.replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(`Hi ${customer_name.trim()}, regarding your Order ${orderNumber} for ₹${total.toLocaleString('en-IN')}. Here is our UPI ID / QR code for confirmation.`)})`;
 
       try {
         await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {

@@ -3,7 +3,7 @@ title: "Is Wearing a Hair Patch Safe? Understanding Hygiene, Maintenance and Sca
 slug: "is-wearing-a-hair-patch-safe"
 date: "2026-11-30"
 excerpt: "Is a hair patch safe? Learn about scalp hygiene, regular shampooing, servicing, itching, redness and when to consult a dermatologist."
-author: "Shamim Hair Wig Expert"
+author: "Editorial Team"
 ---
 
 **A hair patch is not something to be ashamed of. But it is also not something you should have to suffer for.**
@@ -108,4 +108,4 @@ At the same time, confidence should never come at the cost of your comfort or sc
 
 [**Read our full Dedicated Safety & Scalp Care Guide →**](/is-wearing-a-hair-patch-safe)
 
-Have questions about choosing a breathable system? [**Book a Consultation with Shamim Styles →**](/book-appointment)
+Have questions about choosing a breathable system? [**Book a Consultation →**](/book-appointment)

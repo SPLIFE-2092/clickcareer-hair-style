@@ -3,7 +3,7 @@ title: "Types of Hair Patches for Men in India"
 slug: "types-of-hair-patches-for-men-in-india"
 date: "2022-11-06"
 excerpt: "Who doesn’t like to have strong and thick hair that can be styled however they want? Believe it or not a full head of thick and perfectly styled hair can boo..."
-author: "Shamim Hair Wig Expert"
+author: "Editorial Team"
 ---
 
 #### **Who doesn’t like to have strong and thick hair that can be styled however they want?**

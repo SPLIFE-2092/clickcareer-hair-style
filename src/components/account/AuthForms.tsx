@@ -192,7 +192,7 @@ export default function AuthForms({
                 required
                 value={name}
                 onChange={e => setName(e.target.value)}
-                placeholder="Shamim Khan"
+                placeholder="Your Full Name"
                 className="w-full pl-9 pr-3 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs sm:text-sm text-charcoal focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition"
               />
             </div>
