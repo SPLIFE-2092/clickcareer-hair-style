@@ -14,31 +14,13 @@ interface Props {
 const {
   title = "Custom Hair Studio | 100% Human Hair Patches, Wigs & Toppers",
   description = "Discover luxury undetectable hair systems, French lace hair patches, monofilament units, and hair maintenance accessories with direct expert WhatsApp guidance.",
-  hideFooter = false,
-  preloadImage
+  hideFooter = false
 } = Astro.props;
 
 const runtimeEnv = (Astro.locals as any).runtime?.env || {};
 const db = runtimeEnv.DB;
 const session = await getCustomerSession(Astro.request, db);
 const customer = session?.customer || null;
-
-const siteOrigin = (runtimeEnv.STORE_URL || 'https://clickcareer.in').replace(/\/$/, '');
-const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
-const ogImageUrl = `${siteOrigin}${preloadImage || '/images/hero-bg.jpg'}`;
-
-const localBusinessSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'HairSalon',
-  name: 'Custom Hair Studio',
-  url: siteOrigin,
-  telephone: '+91-79038-17049',
-  image: ogImageUrl,
-  description,
-  openingHours: 'Mo-Su 10:00-20:00',
-  priceRange: '₹₹',
-  areaServed: 'India'
-};
 ---
 
 <!doctype html>
@@ -49,16 +31,6 @@ const localBusinessSchema = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={ogImageUrl} />
-    <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
-    {preloadImage && (
-      <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />
-    )}
     <!-- Preconnect Google Fonts for Playfair Display & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

@@ -23,18 +23,15 @@ const HERO_SERVICE_CTAS = [
 ];
 ---
 
-<BaseLayout preloadImage="/images/hero-bg.avif">
-  <!-- HERO SECTION: Two-Column Framed Luxury Call-to-Buy Layout -->
-  <section id="hero-section" class="relative w-full bg-[#1C1C1C] overflow-hidden border-b-[6px] border-[#D4A04E] select-none py-6 lg:py-8">
+<BaseLayout>
+  <!-- HERO SECTION: Framed Luxury Call-to-Buy Layout -->
+  <section id="hero-section" class="relative w-full bg-[#1C1C1C] overflow-hidden border-b-[6px] border-[#D4A04E] select-none py-8 lg:py-12">
     <!-- Subtle warm ambient lighting -->
     <div class="absolute -top-32 -left-32 w-96 h-96 bg-[#D4A04E]/15 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-[#c12828]/10 rounded-full blur-3xl pointer-events-none"></div>
 
     <div class="container mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-        
-        <!-- Left Column: Single Bold H1, Primary CTA + Subtext, 3 Pathways -->
-        <div class="lg:col-span-6 xl:col-span-6 flex flex-col justify-center text-left">
+      <div class="max-w-3xl flex flex-col justify-center text-left">
           
           <!-- 1. Single Bold Headline -->
           <h1 id="hero-headline" class="text-white font-['Unbounded',sans-serif] text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.12] drop-shadow-md tracking-tight mb-6">
@@ -73,41 +70,6 @@ const HERO_SERVICE_CTAS = [
               </a>
             ))}
           </div>
-
-        </div>
-
-        <!-- Right Column (approx 48%): Elegant Framed Portrait Photo -->
-        <div class="lg:col-span-6 xl:col-span-6 flex justify-center lg:justify-end">
-          <div class="relative w-full max-w-[400px] sm:max-w-[430px] lg:max-w-[430px] xl:max-w-[460px]">
-            
-            <!-- Main Image Card Frame: Preserves full uncropped portrait photo with hair patch fitting -->
-            <div id="hero-image-frame" class="relative rounded-3xl overflow-hidden border-[4px] border-[#D4A04E]/40 shadow-2xl bg-black aspect-[3/4] group">
-              <picture>
-                <!-- AVIF Sources (highest compression & fidelity) -->
-                <source media="(max-width: 640px)" srcset="/images/hero-bg-mobile.avif" type="image/avif" />
-                <source media="(min-width: 641px)" srcset="/images/hero-bg.avif" type="image/avif" />
-                <!-- WebP Sources (broad modern browser support) -->
-                <source media="(max-width: 640px)" srcset="/images/hero-bg-mobile.webp" type="image/webp" />
-                <source media="(min-width: 641px)" srcset="/images/hero-bg.webp" type="image/webp" />
-                <!-- Legacy JPEG Fallback -->
-                <img 
-                  id="hero-salon-photo"
-                  src="/images/hero-bg.jpg" 
-                  alt="Master Stylist performing a precision hair patch fitting"
-                  width="846"
-                  height="1280"
-                  fetchpriority="high"
-                  loading="eager"
-                  decoding="async"
-                  class="w-full h-full object-cover object-[center_20%] transition-transform duration-700 group-hover:scale-105"
-                />
-              </picture>
-              <!-- Subtle bottom vignette gradient to ground the image -->
-              <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10 pointer-events-none"></div>
-            </div>
-
-          </div>
-        </div>
 
       </div>
     </div>
@@ -299,25 +261,6 @@ const HERO_SERVICE_CTAS = [
               badshahEl,
               { y: 12, scale: 0.96 },
               { y: 0, scale: 1, duration: 0.6, ease: 'power3.out', clearProps: 'transform' }
-            );
-          }
-
-          const heroPhoto = document.getElementById('hero-salon-photo');
-          if (heroPhoto) {
-            gsap.fromTo(
-              heroPhoto,
-              { scale: 1.06, yPercent: 2 },
-              {
-                scale: 1,
-                yPercent: -4,
-                ease: 'none',
-                scrollTrigger: {
-                  trigger: heroSection,
-                  start: 'top top',
-                  end: 'bottom top',
-                  scrub: true,
-                },
-              }
             );
           }
 
