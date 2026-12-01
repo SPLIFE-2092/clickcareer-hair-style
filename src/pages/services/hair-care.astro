@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AppointmentBookingForm from '../../components/AppointmentBookingForm';
+
+export const prerender = false;
+---
+
+<BaseLayout
+  title="Hair Care, Patch Maintenance & Add-Ons | Shamim Styles Kolkata"
+  description="Book all 6 hair patch maintenance tiers (from ₹800) and a la carte hairline touch-ups directly online at our Ripon Street, Kolkata studio."
+>
+  <section class="py-8 sm:py-12 bg-[#FAF8F5] text-[#1C1C1C] min-h-screen">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-10 max-w-4xl space-y-6">
+      <div id="hair-care-booking" class="space-y-4">
+        <div class="text-center max-w-2xl mx-auto">
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-[#1C1C1C]">
+            Hair Care, Patch Re-Bonding &amp; Add-Ons
+          </h1>
+          <p class="text-xs sm:text-sm text-stone-600 mt-1">
+            Select any maintenance tier or standalone add-on, pick your date and open slot, and confirm directly on this page.
+          </p>
+        </div>
+
+        <AppointmentBookingForm
+          client:load
+          initialBookingType="MAINTENANCE"
+          initialServiceId="maint-tier-2"
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -652,9 +652,8 @@ export default function CustomerDashboard({ initialCustomer }: { initialCustomer
                 {/* 3 Featured Quick-Add Recommendations */}
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <h3 className="font-serif font-bold text-base text-charcoal flex items-center gap-2">
-                      <span>✨</span>
-                      <span>Recommended Hair Systems</span>
+                    <h3 className="font-serif font-bold text-base text-charcoal">
+                      Recommended Hair Systems
                     </h3>
                     <a href="/products" className="text-xs font-bold text-primary hover:underline">View All →</a>
                   </div>

@@ -68,6 +68,9 @@ export default function CartDrawer() {
                     <img 
                       src={item.image || '/images/placeholder.webp'} 
                       alt={item.name} 
+                      width="80"
+                      height="80"
+                      decoding="async"
                       className="w-20 h-20 object-cover rounded-lg bg-stone-100 border border-stone-200"
                     />
                     <div className="flex-1 min-w-0">
@@ -81,25 +84,30 @@ export default function CartDrawer() {
                         ₹{(item.price * item.quantity).toLocaleString('en-IN')}
                       </div>
 
-                      <div className="flex items-center justify-between mt-3">
-                        <div className="flex items-center border border-stone-300 rounded-lg">
+                      <div className="flex items-center justify-between gap-2 mt-3">
+                        <div className="flex items-center gap-1 border border-stone-300 rounded-lg">
                           <button 
+                            type="button"
                             onClick={() => updateQuantity(item.id, attrKey, item.quantity - 1)}
-                            className="px-2.5 py-1 text-stone-600 hover:bg-stone-100 text-sm"
+                            className="w-9 h-9 flex items-center justify-center text-stone-700 hover:bg-stone-100 text-sm rounded-l-lg"
+                            aria-label="Decrease quantity"
                           >
                             -
                           </button>
-                          <span className="px-3 py-1 text-xs font-semibold text-charcoal">{item.quantity}</span>
+                          <span className="px-2 py-1 text-xs font-semibold text-charcoal">{item.quantity}</span>
                           <button 
+                            type="button"
                             onClick={() => updateQuantity(item.id, attrKey, item.quantity + 1)}
-                            className="px-2.5 py-1 text-stone-600 hover:bg-stone-100 text-sm"
+                            className="w-9 h-9 flex items-center justify-center text-stone-700 hover:bg-stone-100 text-sm rounded-r-lg"
+                            aria-label="Increase quantity"
                           >
                             +
                           </button>
                         </div>
                         <button 
+                          type="button"
                           onClick={() => removeItem(item.id, attrKey)}
-                          className="text-xs text-red-500 hover:text-red-700 underline font-medium"
+                          className="min-h-[36px] px-2 text-xs text-red-600 hover:text-red-800 underline font-medium"
                         >
                           Remove
                         </button>
@@ -136,7 +144,7 @@ export default function CartDrawer() {
                 )}
                 <div className="flex justify-between text-stone-600">
                   <span>Shipping & GST</span>
-                  <span className="text-emerald-700 font-medium">FREE (Included)</span>
+                  <span className="text-emerald-700 font-medium">Included</span>
                 </div>
                 <div className="flex justify-between text-base font-bold text-charcoal pt-2 border-t border-stone-200">
                   <span>Total Amount</span>
@@ -152,7 +160,7 @@ export default function CartDrawer() {
                 Proceed to Checkout
               </a>
               <p className="text-center text-xs text-stone-500">
-                🔒 Direct UPI & WhatsApp Confirmation • 100% Secure
+                Direct UPI & WhatsApp Confirmation • 100% Secure
               </p>
             </div>
           )}

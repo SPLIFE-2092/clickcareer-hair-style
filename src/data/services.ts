@@ -6,7 +6,7 @@ export interface ServiceItem {
   minPrice: number;
   maxPrice: number;
   durationMinutes?: number;
-  description: string;
+  description?: string;
   badge?: string;
   includedFeatures: string[];
 }
@@ -16,12 +16,11 @@ export const CONSULTATIONS: ServiceItem[] = [
     id: 'consult-online',
     name: 'Online Video Consultation',
     category: 'consultation',
-    priceDisplay: 'Free',
+    priceDisplay: 'Included',
     minPrice: 0,
     maxPrice: 0,
     durationMinutes: 30,
     description: 'Private 1-on-1 video consultation from home with expert measurement guidance.',
-    badge: 'Popular',
     includedFeatures: [
       'Digital scalp & hair loss grade analysis',
       'Base selection recommendation (Lace, Silk, Skin, Monofilament)',
@@ -33,12 +32,11 @@ export const CONSULTATIONS: ServiceItem[] = [
     id: 'consult-studio',
     name: 'In-Studio Visit & New Patch Fitting',
     category: 'consultation',
-    priceDisplay: 'Free',
+    priceDisplay: 'Included',
     minPrice: 0,
     maxPrice: 0,
     durationMinutes: 45,
-    description: 'In-person trial, physical scalp inspection, and real hair matching at our Kolkata branches.',
-    badge: 'Ripon / Eliot / Park St',
+    description: 'In-person trial, physical scalp inspection, and real hair matching at our Ripon Street, Kolkata studio.',
     includedFeatures: [
       'Touch and try 10+ real hair patch samples',
       'Exact scalp contour mapping & template sizing',
@@ -55,7 +53,6 @@ export const CONSULTATIONS: ServiceItem[] = [
     maxPrice: 0,
     durationMinutes: 60,
     description: 'Doorstep measurement and trial session across Kolkata (Included with custom systems).',
-    badge: 'Doorstep VIP',
     includedFeatures: [
       'Personal master stylist visit at your home',
       'Full sample kit carried to your doorstep',
@@ -74,7 +71,6 @@ export const MAINTENANCE_TIERS: ServiceItem[] = [
     minPrice: 800,
     maxPrice: 800,
     durationMinutes: 45,
-    description: 'Routine 2–3 week re-bond, gentle removal, scalp wash, and fresh tape/glue.',
     badge: 'Quick Refresh',
     includedFeatures: [
       'Painless adhesive/tape release spray',
@@ -92,7 +88,6 @@ export const MAINTENANCE_TIERS: ServiceItem[] = [
     minPrice: 1000,
     maxPrice: 1200,
     durationMinutes: 60,
-    description: 'Full solvent soak, scalp exfoliation, patch shampoo & conditioning, natural hair blending, and re-fixing.',
     badge: 'Most Popular',
     includedFeatures: [
       'Complete solvent soak for base tape release',
@@ -110,7 +105,6 @@ export const MAINTENANCE_TIERS: ServiceItem[] = [
     minPrice: 1500,
     maxPrice: 1800,
     durationMinutes: 75,
-    description: 'Multi-stage glue melt removal, anti-fungal scalp treatment, protein spa & detangling, side haircut, and ultra-hold re-bonding.',
     badge: 'Deep Hygiene',
     includedFeatures: [
       'Multi-stage glue melt dissolver for micro-pores',
@@ -128,7 +122,6 @@ export const MAINTENANCE_TIERS: ServiceItem[] = [
     minPrice: 2000,
     maxPrice: 3000,
     durationMinutes: 90,
-    description: 'Deep service + hand re-sewing torn borders, new PU/poly strips, clip replacement.',
     badge: 'Base Repair',
     includedFeatures: [
       'Full deep service and lace cleaning',
@@ -146,7 +139,6 @@ export const MAINTENANCE_TIERS: ServiceItem[] = [
     minPrice: 2500,
     maxPrice: 3500,
     durationMinutes: 90,
-    description: 'Deep service + ammonia-free patch & natural hair coloring/toning, keratin smoothing, restyling.',
     badge: 'Makeover',
     includedFeatures: [
       'Deep maintenance & solvent cleanse',
@@ -164,7 +156,6 @@ export const MAINTENANCE_TIERS: ServiceItem[] = [
     minPrice: 3500,
     maxPrice: 5000,
     durationMinutes: 120,
-    description: 'Hand-knotting fresh human hair strands into sparse areas, base repair, complete re-fixing.',
     badge: 'Patch Revival',
     includedFeatures: [
       'Inspection of shedding zones and thin spots',
@@ -226,7 +217,7 @@ export const COMMON_USER_PROBLEMS = [
   },
   {
     title: 'Lifting Front Hairline Between Studio Visits',
-    solution: 'Our Front Hairline Touch-Up (₹300) or At-Home Kit allows quick 5-minute fixes without disturbing your main perimeter bond.'
+    solution: 'Our Front Hairline Touch-Up (₹300 – ₹400) or At-Home Kit allows quick 5-minute fixes without disturbing your main perimeter bond.'
   },
   {
     title: 'Dry, Frizzy or Sun-Faded Hair',
@@ -237,3 +228,20 @@ export const COMMON_USER_PROBLEMS = [
     solution: 'Tier 6 Hand-Venting reconstructs thinning crowns or hairlines by hand-knotting authentic human hair, extending patch life by 6–12 months.'
   }
 ];
+
+export const ALL_SERVICES: ServiceItem[] = [
+  ...CONSULTATIONS,
+  ...MAINTENANCE_TIERS,
+  ...SERVICE_ADDONS
+];
+
+export function getServiceBookingHref(service: ServiceItem): string {
+  if (service.category === 'consultation') {
+    const mode = service.id.replace('consult-', '');
+    return `/book-appointment?mode=${encodeURIComponent(mode)}#booking-form`;
+  }
+  if (service.category === 'addon') {
+    return `/book-appointment?type=maintenance&addon=${encodeURIComponent(service.id)}#booking-form`;
+  }
+  return `/book-appointment?type=maintenance&tier=${encodeURIComponent(service.id)}#booking-form`;
+}

@@ -162,7 +162,7 @@ export default function VariantSelector({ product }: VariantSelectorProps) {
               </span>
             )}
           </div>
-          <span className="text-[10px] text-emerald-700 font-semibold truncate">Free Insured Delivery</span>
+          <span className="text-[10px] text-emerald-700 font-semibold truncate">Insured Delivery</span>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">

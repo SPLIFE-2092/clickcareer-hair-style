@@ -338,7 +338,7 @@ export default function CategoryFilterCatalog({
         </aside>
 
         {/* Right Section: Controls Bar & Product Grid */}
-        <main className="flex-1 w-full min-w-0 space-y-4">
+        <div className="flex-1 w-full min-w-0 space-y-4">
           {/* Top Controls: Mobile Filter Button & Right-Aligned Sort Dropdown */}
           <div className="flex items-center justify-between gap-4">
             <button
@@ -375,7 +375,7 @@ export default function CategoryFilterCatalog({
           {/* Active Filter Pills */}
           {activeFilterCount > 0 && (
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-stone-400">Active filters:</span>
+              <span className="text-stone-600">Active filters:</span>
               {selectedBases.map(b => (
                 <button
                   key={b}
@@ -466,7 +466,10 @@ export default function CategoryFilterCatalog({
                         <img
                           src={product.images[0] || '/images/placeholder.svg'}
                           alt={product.name}
+                          width="400"
+                          height="400"
                           loading="lazy"
+                          decoding="async"
                           onError={(e) => {
                             const target = e.currentTarget;
                             if (target.src !== window.location.origin + '/images/placeholder.svg') {
@@ -511,12 +514,12 @@ export default function CategoryFilterCatalog({
                               {product.average_rating.toFixed(1)}
                             </span>
                           ) : (
-                            <span className="text-stone-400">Verified</span>
+                            <span className="text-stone-600">Verified</span>
                           )}
                         </div>
 
                         {/* Title */}
-                        <h3 className="font-serif font-bold text-charcoal text-xs line-clamp-2 mt-0.5 group-hover:text-primary transition leading-tight">
+                        <h3 className="font-serif font-bold text-charcoal text-xs line-clamp-2 mt-0.5 group-hover:text-[#8A6218] transition leading-tight">
                           <a href={`/products/${product.slug}`}>{product.name}</a>
                         </h3>
                       </div>
@@ -529,17 +532,17 @@ export default function CategoryFilterCatalog({
                               ₹{currentPrice.toLocaleString('en-IN')}
                             </span>
                             {product.sale_price_inr && product.price_inr > product.sale_price_inr && (
-                              <span className="text-[10px] text-stone-400 line-through">
+                              <span className="text-[10px] text-stone-600 line-through">
                                 ₹{product.price_inr.toLocaleString('en-IN')}
                               </span>
                             )}
                           </div>
-                          <span className="text-[8px] text-emerald-700 font-medium block">Free Shipping</span>
+                          <span className="text-[8px] text-emerald-700 font-medium block">Insured Shipping</span>
                         </div>
 
                         <a
                           href={`/products/${product.slug}`}
-                          className="px-2 py-1 bg-charcoal text-white text-[10px] font-bold rounded hover:bg-stone-800 transition whitespace-nowrap shadow-xs"
+                          className="px-3 py-2 min-h-[36px] inline-flex items-center justify-center bg-charcoal text-white text-xs font-bold rounded hover:bg-stone-800 transition whitespace-nowrap shadow-xs"
                         >
                           View
                         </a>
@@ -550,7 +553,7 @@ export default function CategoryFilterCatalog({
               })}
             </div>
           )}
-        </main>
+        </div>
       </div>
 
       {/* Mobile Slide-Over Filter Drawer */}

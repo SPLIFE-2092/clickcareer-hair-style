@@ -2,8 +2,6 @@ import React, { useState, useEffect } from 'react';
 
 const BRANCHES = [
   'Ripon Street',
-  'Eliot Road',
-  'Park Street',
   'Online Video Consultation (At Home)',
   'Doorstep / At-Home Kolkata'
 ];
@@ -422,6 +420,11 @@ export default function AppointmentManager() {
 
                           <td className="py-3.5 px-4">
                             <span className="font-medium text-stone-700">{appt.branch}</span>
+                            {appt.address_line && (
+                              <div className="text-[10px] text-stone-500 mt-0.5 max-w-[200px]">
+                                {appt.address_line}{appt.city ? `, ${appt.city}` : ''}{appt.pincode ? ` - ${appt.pincode}` : ''}
+                              </div>
+                            )}
                           </td>
 
                           <td className="py-3.5 px-4">
@@ -710,7 +713,7 @@ export default function AppointmentManager() {
                   <option value="Re-Sewing & Base Reinforcement (₹2,000)">4. Re-Sewing & Base Reinforcement (₹2,000)</option>
                   <option value="Hair Color & Restoration Makeover (₹2,500)">5. Hair Color & Restoration Makeover (₹2,500)</option>
                   <option value="Hair Addition / Venting Repair (₹3,500)">6. Hair Addition / Venting Repair (₹3,500)</option>
-                  <option value="In-Studio Fitting & Trial (Free)">In-Studio Fitting & Trial (Free)</option>
+                  <option value="In-Studio Fitting & Trial">In-Studio Fitting & Trial</option>
                 </select>
               </div>
 

@@ -104,6 +104,6 @@ A natural-looking hair system is created by getting multiple details right:
 
 You don't have to shave your head, compromise your existing hair, or spend hours visiting hair replacement salons.
 
-[**Book Your Free Consultation Today →**](/book-appointment)
+[**Book Your Consultation Today →**](/book-appointment)
 
 Explore our full dedicated [**Clip-On Hair System Service Page →**](/clip-on-hair-system-for-men)

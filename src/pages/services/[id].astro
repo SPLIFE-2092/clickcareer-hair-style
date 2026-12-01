@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AppointmentBookingForm from '../../components/AppointmentBookingForm';
+import {
+  ALL_SERVICES,
+} from '../../data/services';
+
+export const prerender = false;
+
+const { id } = Astro.params;
+const service = ALL_SERVICES.find((s) => s.id === id);
+
+if (!service) {
+  return Astro.redirect('/book-appointment');
+}
+
+const initialBookingType: 'CONSULTATION' | 'MAINTENANCE' =
+  service.category === 'consultation' ? 'CONSULTATION' : 'MAINTENANCE';
+const initialMode: 'studio' | 'online' | 'doorstep' =
+  service.id === 'consult-online'
+    ? 'online'
+    : service.id === 'consult-doorstep'
+    ? 'doorstep'
+    : 'studio';
+---
+
+<BaseLayout
+  title={`${service.name} | Shamim Styles Kolkata`}
+  description={service.description || `${service.name} (${service.priceDisplay}) at Shamim Styles — Ripon Street, Kolkata & Doorstep across India.`}
+>
+  <section class="py-8 sm:py-12 bg-[#FAF8F5] text-[#1C1C1C] min-h-screen">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-10 max-w-4xl space-y-6">
+      <div id="service-booking" class="space-y-4">
+        <div class="text-center max-w-2xl mx-auto">
+          <h1 class="font-serif text-2xl sm:text-4xl font-bold text-[#1C1C1C]">
+            Book {service.name}
+          </h1>
+          <p class="text-xs sm:text-sm text-stone-600 mt-1">
+            All options are pre-loaded below—adjust your service, branch or mode, date, and slot to confirm directly on this page.
+          </p>
+        </div>
+
+        <AppointmentBookingForm
+          client:load
+          initialBookingType={initialBookingType}
+          initialMode={initialMode}
+          initialServiceId={service.id}
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

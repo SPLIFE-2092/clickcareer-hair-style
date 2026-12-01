@@ -11,6 +11,7 @@ const session = await getCustomerSession(Astro.request, db);
 
 const rawReturnTo = Astro.url.searchParams.get('return_to') || '/account';
 const returnTo = rawReturnTo.startsWith('/') && !rawReturnTo.startsWith('//') ? rawReturnTo : '/account';
+const initialMode = Astro.url.searchParams.get('mode') === 'register' ? 'register' : 'login';
 
 if (session) {
   return Astro.redirect(returnTo);
@@ -21,17 +22,9 @@ if (session) {
   title="Customer Sign In & Registration | Shamim Hair Wig Expert"
   description="Sign in or create your customer account to access your wishlist, saved addresses, and order history."
 >
-  <div class="py-16 bg-ivory min-h-[calc(100vh-20rem)] flex items-center justify-center">
+  <div class="py-10 sm:py-16 bg-ivory min-h-[calc(100vh-20rem)] flex items-center justify-center">
     <div class="container mx-auto px-4">
-      <div class="text-center mb-8 space-y-2">
-        <span class="text-xs font-bold uppercase tracking-widest text-primary">Member Area</span>
-        <h1 class="font-serif text-3xl font-bold text-charcoal">SkyHair Customer Account</h1>
-        <p class="text-xs sm:text-sm text-stone-500 max-w-sm mx-auto">
-          Manage your saved hair systems, delivery addresses, and track real-time WhatsApp order updates.
-        </p>
-      </div>
-
-      <AuthForms client:load returnTo={returnTo} />
+      <AuthForms client:load returnTo={returnTo} defaultMode={initialMode} />
     </div>
   </div>
 </BaseLayout>

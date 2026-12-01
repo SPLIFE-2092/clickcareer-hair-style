@@ -297,6 +297,8 @@ export default function PatchFinder() {
                       <img
                         src={opt.image}
                         alt={opt.imageAlt}
+                        width="320"
+                        height="145"
                         className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
                         loading="eager"
                         decoding="async"
@@ -418,10 +420,10 @@ export default function PatchFinder() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {matchingProducts.map((p) => (
                 <div key={p.id} className="border border-stone-200 rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-md transition flex flex-col justify-between">
-                  <img src={p.image} alt={p.name} className="w-full h-48 object-cover bg-stone-100" />
+                  <img src={p.image} alt={p.name} width="400" height="192" loading="lazy" decoding="async" className="w-full h-48 object-cover bg-stone-100" />
                   <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                     <div>
-                      <span className="text-[10px] font-bold uppercase text-primary tracking-wider">{p.base}</span>
+                      <span className="text-[10px] font-bold uppercase text-[#8A6218] tracking-wider">{p.base}</span>
                       <h5 className="font-serif font-bold text-charcoal text-sm line-clamp-2 mt-0.5">{p.name}</h5>
                       <p className="text-xs text-stone-500 mt-1">{p.why}</p>
                     </div>
@@ -446,7 +448,7 @@ export default function PatchFinder() {
                 href={customerOnboardingUrl}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#c12828] hover:bg-[#a01f1f] text-white font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-xl transition shadow-lg"
               >
-                <span>Proceed to Free Consultation</span>
+                <span>Proceed to Consultation</span>
                 <span>→</span>
               </a>
               <a

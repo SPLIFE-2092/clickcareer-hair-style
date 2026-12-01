@@ -20,8 +20,6 @@ const VALID_BASE_TYPES = [
 const VALID_BRANCHES = [
   'Online Video Consultation (At Home)',
   'Ripon Street',
-  'Eliot Road',
-  'Park Street',
   'Doorstep / At-Home Kolkata'
 ];
 
@@ -49,7 +47,10 @@ async function ensureSchema(db: D1Database) {
     "ALTER TABLE appointments ADD COLUMN service_id TEXT",
     "ALTER TABLE appointments ADD COLUMN service_name TEXT",
     "ALTER TABLE appointments ADD COLUMN addons_json TEXT",
-    "ALTER TABLE appointments ADD COLUMN estimated_price TEXT"
+    "ALTER TABLE appointments ADD COLUMN estimated_price TEXT",
+    "ALTER TABLE appointments ADD COLUMN address_line TEXT",
+    "ALTER TABLE appointments ADD COLUMN city TEXT",
+    "ALTER TABLE appointments ADD COLUMN pincode TEXT"
   ];
 
   for (const colSql of columnsToAdd) {
@@ -150,6 +151,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
       baseTypes,
       branch,
       comments,
+      addressLine,
+      city,
+      pincode,
       bookingType = 'CONSULTATION', // 'CONSULTATION' | 'MAINTENANCE'
       serviceId,
       addons = []
@@ -216,6 +220,23 @@ export const POST: APIRoute = async ({ request, locals }) => {
       });
     }
 
+    // Doorstep address validation when Doorstep / At-Home is selected
+    const cleanAddress = typeof addressLine === 'string' ? addressLine.trim().slice(0, 300) : '';
+    const cleanCity = typeof city === 'string' ? city.trim().slice(0, 100) : '';
+    const cleanPincode = typeof pincode === 'string' ? pincode.replace(/\D/g, '').slice(0, 6) : '';
+
+    if (branchName === 'Doorstep / At-Home Kolkata') {
+      if (cleanAddress.length < 5 || cleanCity.length < 2 || !/^\d{6}$/.test(cleanPincode)) {
+        return new Response(JSON.stringify({
+          success: false,
+          error: 'Please enter complete address, city, and a valid 6-digit PIN code for doorstep visits.'
+        }), {
+          status: 400,
+          headers: { 'Content-Type': 'application/json' }
+        });
+      }
+    }
+
     // Check manual slot block: reject only if slot/day is in blocked_slots
     const blockCheck = await db.prepare(`
       SELECT time_slot, reason FROM blocked_slots 
@@ -238,26 +259,63 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     // Resolve Service Details & Price Estimates
     let selectedServiceName = '';
-    let estimatedPriceDisplay = 'Free';
+    let estimatedPriceDisplay = 'Included';
     let validatedAddons: { id: string; name: string; priceDisplay: string }[] = [];
 
     if (bookingType === 'MAINTENANCE') {
-      const matchedTier = MAINTENANCE_TIERS.find(t => t.id === serviceId) || MAINTENANCE_TIERS[1];
-      selectedServiceName = matchedTier.name;
-      
-      const addonObjs = Array.isArray(addons)
-        ? addons.map(id => SERVICE_ADDONS.find(a => a.id === id)).filter(Boolean)
-        : [];
-      
-      validatedAddons = addonObjs.map(a => ({
-        id: a!.id,
-        name: a!.name,
-        priceDisplay: a!.priceDisplay
+      const matchedTier = serviceId ? MAINTENANCE_TIERS.find(t => t.id === serviceId) : undefined;
+      const matchedAddon = !matchedTier && serviceId ? SERVICE_ADDONS.find(a => a.id === serviceId) : undefined;
+      const isAddonOnly = serviceId === 'addon-only';
+
+      if (serviceId && !matchedTier && !matchedAddon && !isAddonOnly) {
+        return new Response(JSON.stringify({
+          success: false,
+          error: 'Selected maintenance service or add-on was not found.'
+        }), {
+          status: 400,
+          headers: { 'Content-Type': 'application/json' }
+        });
+      }
+
+      const uniqueAddonIds = Array.from(new Set(Array.isArray(addons) ? addons : [])).filter(
+        (id) => !matchedAddon || id !== matchedAddon.id
+      );
+      const addonObjs = uniqueAddonIds
+        .map(id => SERVICE_ADDONS.find(a => a.id === id))
+        .filter((a): a is NonNullable<typeof a> => Boolean(a));
+
+      if (isAddonOnly && addonObjs.length === 0) {
+        return new Response(JSON.stringify({
+          success: false,
+          error: 'Please select a maintenance tier or at least one add-on.'
+        }), {
+          status: 400,
+          headers: { 'Content-Type': 'application/json' }
+        });
+      }
+
+      const primaryTier = !matchedAddon && !isAddonOnly ? (matchedTier || MAINTENANCE_TIERS[1]) : undefined;
+      const allAddonsForRecord = matchedAddon ? [matchedAddon, ...addonObjs] : addonObjs;
+
+      validatedAddons = allAddonsForRecord.map(a => ({
+        id: a.id,
+        name: a.name,
+        priceDisplay: a.priceDisplay
       }));
 
-      const minTotal = matchedTier.minPrice + addonObjs.reduce((acc, a) => acc + (a?.minPrice || 0), 0);
-      const maxTotal = matchedTier.maxPrice + addonObjs.reduce((acc, a) => acc + (a?.maxPrice || 0), 0);
-      estimatedPriceDisplay = minTotal === maxTotal ? `₹${minTotal.toLocaleString('en-IN')}` : `₹${minTotal.toLocaleString('en-IN')} – ₹${maxTotal.toLocaleString('en-IN')}`;
+      if (primaryTier) {
+        selectedServiceName = primaryTier.name;
+      } else if (matchedAddon) {
+        selectedServiceName = matchedAddon.name;
+      } else {
+        selectedServiceName = addonObjs.length === 1 ? addonObjs[0].name : 'A La Carte Hair Care Add-Ons';
+      }
+
+      const minTotal = (primaryTier?.minPrice || 0) + allAddonsForRecord.reduce((acc, a) => acc + a.minPrice, 0);
+      const maxTotal = (primaryTier?.maxPrice || 0) + allAddonsForRecord.reduce((acc, a) => acc + a.maxPrice, 0);
+      estimatedPriceDisplay = minTotal === maxTotal
+        ? `₹${minTotal.toLocaleString('en-IN')}`
+        : `₹${minTotal.toLocaleString('en-IN')} – ₹${maxTotal.toLocaleString('en-IN')}`;
     } else {
       const matchedConsultation = CONSULTATIONS.find(c => c.id === serviceId) || CONSULTATIONS[0];
       selectedServiceName = matchedConsultation.name;
@@ -283,6 +341,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
         base_types_json,
         branch,
         comments,
+        address_line,
+        city,
+        pincode,
         status,
         booking_type,
         service_id,
@@ -291,7 +352,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
         estimated_price,
         created_at,
         updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'PENDING', ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PENDING', ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
     `).bind(
       appointmentNumber,
       fullName.trim(),
@@ -301,6 +362,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
       JSON.stringify(selectedBases),
       branchName,
       (comments || '').trim().slice(0, 1000),
+      cleanAddress || null,
+      cleanCity || null,
+      cleanPincode || null,
       bookingType,
       serviceId || null,
       selectedServiceName,
@@ -325,6 +389,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
         ? `\n*Interested Bases:* ${selectedBases.join(', ')}`
         : '';
 
+      const addressText = cleanAddress
+        ? `\n*Doorstep Address:* ${cleanAddress}, ${cleanCity} - ${cleanPincode}`
+        : '';
+
       const telegramMsg = `📅 *NEW APPOINTMENT BOOKED!*\n` +
         `━━━━━━━━━━━━━━━━━━\n` +
         `*Appt #:* \`${appointmentNumber}\`\n` +
@@ -336,6 +404,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
         `━━━━━━━━━━━━━━━━━━\n` +
         `*Customer:* ${fullName.trim()}\n` +
         `*Mobile:* ${formattedMobile}` +
+        addressText +
         baseText +
         addonText +
         (comments ? `\n*Notes:*\n${comments.trim().slice(0, 300)}` : '') +

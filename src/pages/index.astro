@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeServiceStage from '../components/HomeServiceStage.astro';
 import { getReviews } from '../lib/db';
 import { getCustomerSession } from '../lib/customer-auth';
 import { AUTHENTIC_REVIEWS } from '../data/reviews';
@@ -14,55 +15,70 @@ const otherReviews = AUTHENTIC_REVIEWS.filter(r => !r.is_featured);
 
 const session = await getCustomerSession(Astro.request, runtimeEnv.DB);
 const customer = session?.customer || null;
+
+const HERO_SERVICE_CTAS = [
+  { label: 'Studio Visit', href: '/services/consult-studio' },
+  { label: 'Doorstep Delivery', href: '/services/consult-doorstep' },
+  { label: 'Hair Care', href: '/services/hair-care' },
+];
 ---
 
 <BaseLayout preloadImage="/images/shamim-hero-bg.avif">
-  <!-- HERO SECTION: Option B - Two-Column Framed Layout for Authentic Portrait Photography -->
-  <section id="hero-section" class="relative w-full bg-[#1C1C1C] overflow-hidden border-b-[6px] border-[#D4A04E] select-none py-10 lg:py-14">
+  <!-- HERO SECTION: Two-Column Framed Luxury Call-to-Buy Layout -->
+  <section id="hero-section" class="relative w-full bg-[#1C1C1C] overflow-hidden border-b-[6px] border-[#D4A04E] select-none py-6 lg:py-8">
     <!-- Subtle warm ambient lighting -->
     <div class="absolute -top-32 -left-32 w-96 h-96 bg-[#D4A04E]/15 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-[#c12828]/10 rounded-full blur-3xl pointer-events-none"></div>
 
     <div class="container mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
         
-        <!-- Left Column (approx 52%): Headline, Value Propositions, CTAs -->
+        <!-- Left Column: Single Bold H1, Primary CTA + Subtext, 3 Pathways -->
         <div class="lg:col-span-6 xl:col-span-6 flex flex-col justify-center text-left">
           
-          <!-- Primary Headline -->
-          <div class="mb-6 sm:mb-8">
-            <h1 id="hero-headline" class="text-white font-['Unbounded',sans-serif] font-bold text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] leading-[1.12] mb-3 drop-shadow-md tracking-tight">
-              <span id="hero-title-shamim" class="inline-block">SHAMIM</span> <span id="hero-title-styles" class="inline-block font-normal italic text-[#D4A04E] ml-1">STYLES</span>
-            </h1>
-            <p class="text-lg sm:text-xl lg:text-2xl font-serif text-white/95 font-medium mb-3">
-              Get Your Hair Patch Without Visiting a Salon.
-            </p>
-            <p class="text-sm sm:text-base text-stone-300 font-light max-w-lg leading-relaxed mb-4">
-              <strong class="text-white font-semibold">Consult. Customise. Delivered.</strong>
+          <!-- 1. Single Bold Headline -->
+          <h1 id="hero-headline" class="text-white font-['Unbounded',sans-serif] text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.12] drop-shadow-md tracking-tight mb-6">
+            Why be <span class="line-through text-stone-400">Bala</span>? You Deserve <span id="hero-badshah" class="inline-block text-[#D4A04E]">Badshah.</span>
+          </h1>
+
+          <!-- 2. Primary CTA Buttons + Subtext Directly Below -->
+          <div id="hero-ctas" class="flex flex-col items-start">
+            <div class="flex flex-wrap items-center gap-3">
+              <a
+                href="/book-appointment"
+                class="px-7 py-3.5 rounded-full bg-[#C12828] hover:bg-[#D4A04E] text-white hover:text-[#1C1C1C] font-['Unbounded',sans-serif] font-bold text-xs tracking-wide transition-colors duration-300 shadow-lg inline-flex items-center gap-2"
+              >
+                <span>Book Now</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href="/products"
+                class="px-7 py-3.5 rounded-full border-2 border-[#D4A04E] text-[#FAF8F5] hover:bg-[#D4A04E] hover:text-[#1C1C1C] font-['Unbounded',sans-serif] font-bold text-xs tracking-wide transition-colors duration-300 shadow-lg inline-flex items-center gap-2"
+              >
+                <span>Buy Now</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+            <p class="text-stone-300 text-sm sm:text-base mt-3 max-w-lg leading-relaxed">
+              Get a Bollywood-look hair system without side effects or regret.
             </p>
           </div>
 
-          <!-- Two Action Buttons -->
-          <div id="hero-ctas" class="flex flex-wrap items-center gap-3.5 mb-2">
-            <a
-              href="/patch-finder"
-              class="hero-cta-btn px-6 py-3 rounded-full border-2 border-white text-white font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wide hover:bg-white hover:text-black transition-all duration-300 shadow-md inline-flex items-center justify-center"
-            >
-              Find My Solution
-            </a>
-            <a
-              href="/products"
-              class="hero-cta-btn px-6 py-3 rounded-full bg-[#c12828] hover:bg-[#D4A04E] hover:text-black text-white font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wide transition-all duration-300 shadow-md inline-flex items-center justify-center"
-            >
-              Explore Systems
-            </a>
+          <!-- 3. 3 Service CTA Pills Below Subtext -->
+          <div class="hero-cta-group mt-6 max-w-lg text-white font-semibold text-sm" data-cta-stack aria-label="Service pathways">
+            {HERO_SERVICE_CTAS.map((item) => (
+              <a href={item.href} class="hero-cta-pill">
+                <span>{item.label}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            ))}
           </div>
 
         </div>
 
         <!-- Right Column (approx 48%): Elegant Framed Portrait Photo -->
         <div class="lg:col-span-6 xl:col-span-6 flex justify-center lg:justify-end">
-          <div class="relative w-full max-w-[420px] sm:max-w-[460px] lg:max-w-[480px]">
+          <div class="relative w-full max-w-[400px] sm:max-w-[430px] lg:max-w-[430px] xl:max-w-[460px]">
             
             <!-- Main Image Card Frame: Preserves full uncropped portrait photo with hair patch fitting -->
             <div id="hero-image-frame" class="relative rounded-3xl overflow-hidden border-[4px] border-[#D4A04E]/40 shadow-2xl bg-black aspect-[3/4] group">
@@ -87,21 +103,7 @@ const customer = session?.customer || null;
                 />
               </picture>
               <!-- Subtle bottom vignette gradient to ground the image -->
-              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/10 pointer-events-none"></div>
-
-              <!-- In-card Floating Authentic Story Pill -->
-              <div id="hero-craftsmanship-card" class="absolute bottom-4 left-4 right-4 bg-black/75 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 flex items-center justify-between text-white shadow-lg">
-                <div>
-                  <div class="text-[10px] font-bold text-[#D4A04E] uppercase tracking-wider">Live Craftsmanship</div>
-                  <div class="text-xs font-semibold text-white/95">Master Stylist Fitting</div>
-                </div>
-                <a
-                  href="/book-appointment"
-                  class="px-3.5 py-1.5 bg-[#c12828] hover:bg-[#D4A04E] hover:text-black text-white text-[10px] font-bold font-['Unbounded',sans-serif] uppercase rounded-full transition shadow-sm"
-                >
-                  Book Visit
-                </a>
-              </div>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10 pointer-events-none"></div>
             </div>
 
           </div>
@@ -131,7 +133,7 @@ const customer = session?.customer || null;
                 <img src="/images/categories/lace-model.webp" alt="Lace Styled Result" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" width="180" height="180" />
               </div>
             </div>
-            <h3 class="font-serif text-base sm:text-lg font-bold text-charcoal group-hover:text-primary transition text-center">French & Swiss Lace</h3>
+            <h3 class="font-serif text-base sm:text-lg font-bold text-charcoal group-hover:text-[#8A6218] transition text-center">French & Swiss Lace</h3>
           </div>
         </a>
 
@@ -147,7 +149,7 @@ const customer = session?.customer || null;
                 <img src="/images/categories/skin-model.webp" alt="PU Skin Styled Result" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" width="180" height="180" />
               </div>
             </div>
-            <h3 class="font-serif text-base sm:text-lg font-bold text-charcoal group-hover:text-primary transition text-center">Miracle PU Skin</h3>
+            <h3 class="font-serif text-base sm:text-lg font-bold text-charcoal group-hover:text-[#8A6218] transition text-center">Miracle PU Skin</h3>
           </div>
         </a>
 
@@ -163,7 +165,7 @@ const customer = session?.customer || null;
                 <img src="/images/categories/mono-model.webp" alt="Monofilament Styled Result" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" width="180" height="180" />
               </div>
             </div>
-            <h3 class="font-serif text-base sm:text-lg font-bold text-charcoal group-hover:text-primary transition text-center">Monofilament Mesh</h3>
+            <h3 class="font-serif text-base sm:text-lg font-bold text-charcoal group-hover:text-[#8A6218] transition text-center">Monofilament Mesh</h3>
           </div>
         </a>
 
@@ -179,24 +181,27 @@ const customer = session?.customer || null;
                 <img src="/images/categories/glue-product.webp" alt="Ghost Bond Hair Glue" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" width="180" height="180" />
               </div>
             </div>
-            <h3 class="font-serif text-base sm:text-lg font-bold text-charcoal group-hover:text-primary transition text-center">Tapes & Adhesives</h3>
+            <h3 class="font-serif text-base sm:text-lg font-bold text-charcoal group-hover:text-[#8A6218] transition text-center">Tapes & Adhesives</h3>
           </div>
         </a>
       </div>
     </div>
   </section>
 
+  <!-- Pinned Editorial Split-Stage Services Showcase -->
+  <HomeServiceStage />
+
   <!-- Genuine Customer Reviews: Standardized vertical rhythm & padding -->
-  <section class="py-12 md:py-16 bg-stone-100/70 border-t border-stone-200">
+  <section id="testimonials-section" class="py-8 md:py-12 bg-stone-100/70 border-t border-stone-200">
     <div class="container mx-auto px-6 lg:px-12">
-      <div class="text-center max-w-2xl mx-auto mb-8">
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Customer Testimonials</h2>
+      <div class="text-center max-w-2xl mx-auto mb-6">
+        <h2 id="testimonials-heading" class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Customer Testimonials</h2>
       </div>
 
       <!-- 6 Prominently Featured Reviews Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-4">
         {featuredReviews.map((r) => (
-          <div class="p-6 bg-white rounded-2xl border border-stone-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4 relative overflow-hidden group">
+          <div class="testimonial-card p-6 bg-white rounded-2xl border border-stone-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4 relative overflow-hidden group">
             <div class="absolute top-0 right-0 w-14 h-14 bg-amber-50 rounded-bl-2xl -mr-2 -mt-2 flex items-center justify-center pt-2 pl-2">
               <span class="text-amber-500 text-lg opacity-40 group-hover:opacity-100 transition-opacity">“</span>
             </div>
@@ -213,14 +218,8 @@ const customer = session?.customer || null;
             <div class="pt-4 border-t border-stone-100 flex items-center justify-between text-xs z-10">
               <div class="flex flex-col">
                 <span class="font-bold text-charcoal text-sm">{r.author_name}</span>
-                {r.location && <span class="text-xs text-stone-400 font-medium">{r.location}</span>}
+                {r.location && <span class="text-xs text-stone-600 font-medium">{r.location}</span>}
               </div>
-              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-semibold border border-emerald-200">
-                <svg class="w-3 h-3 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                </svg>
-                Verified Client
-              </span>
             </div>
           </div>
         ))}
@@ -232,283 +231,199 @@ const customer = session?.customer || null;
     import { gsap } from 'gsap';
     import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-    // Register ScrollTrigger plugin once safely
     gsap.registerPlugin(ScrollTrigger);
 
-    // Ensure DOM is ready and handle animations
-    const initPageAnimations = () => {
-      // Respect prefers-reduced-motion
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReducedMotion) {
-        return;
+    let activeCtx: gsap.Context | null = null;
+
+    function animateRevealSection(headingId: string, cardSelector: string) {
+      const heading = document.getElementById(headingId);
+      const cards = gsap.utils.toArray<HTMLElement>(cardSelector);
+
+      if (heading) {
+        gsap.from(heading, {
+          opacity: 0,
+          y: 24,
+          duration: 0.55,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: heading,
+            start: 'top 86%',
+            toggleActions: 'play none none reverse',
+          },
+        });
       }
 
-      // Check for hero section before animating hero
-      const heroSection = document.getElementById('hero-section');
-      const mm = gsap.matchMedia();
+      if (!cards.length) return;
+      gsap.set(cards, { opacity: 0, y: 32, scale: 0.97 });
 
-      // ==========================================
-      // 1. HERO ENTRANCE ANIMATION
-      // ==========================================
-      if (heroSection) {
-        // Desktop hero animation: screens >= 768px (md breakpoint where sidebar is visible)
-        mm.add("(min-width: 768px)", () => {
-          const imageFrame = document.getElementById('hero-image-frame');
-          const sidebarLogo = document.getElementById('sidebar-logo');
-          const sidebarNavItems = document.querySelectorAll('#sidebar-nav > a');
-          const shamimText = document.getElementById('hero-title-shamim');
-          const stylesText = document.getElementById('hero-title-styles');
-          const ctaButtons = document.querySelectorAll('.hero-cta-btn');
-          const craftsmanshipCard = document.getElementById('hero-craftsmanship-card');
-
-          // Set initial states safely within GSAP
-          gsap.set(imageFrame, {
-            clipPath: 'polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)',
+      ScrollTrigger.batch(cards, {
+        start: 'top 86%',
+        onEnter: (batch) =>
+          gsap.to(batch, {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.55,
+            stagger: 0.1,
+            ease: 'power3.out',
+            overwrite: true,
+            clearProps: 'transform',
+          }),
+        onLeaveBack: (batch) =>
+          gsap.to(batch, {
             opacity: 0,
-            scale: 0.98
-          });
-          if (sidebarLogo) gsap.set(sidebarLogo, { opacity: 0, y: -10 });
-          if (sidebarNavItems.length) gsap.set(sidebarNavItems, { opacity: 0, x: -10 });
-          if (shamimText) gsap.set(shamimText, { opacity: 0, y: 24 });
-          if (stylesText) gsap.set(stylesText, { opacity: 0, y: 24 });
-          if (ctaButtons.length) gsap.set(ctaButtons, { opacity: 0, y: 16 });
-          if (craftsmanshipCard) gsap.set(craftsmanshipCard, { opacity: 0, y: 16 });
+            y: 32,
+            scale: 0.97,
+            duration: 0.35,
+            stagger: 0.06,
+            ease: 'power2.in',
+            overwrite: true,
+          }),
+      });
+    }
 
-          // Coordinated Desktop timeline
-          const tl = gsap.timeline({
-            defaults: { ease: 'power3.out' }
-          });
+    function initHomepageScroll() {
+      const heroSection = document.getElementById('hero-section');
+      if (!heroSection || heroSection.dataset.scrollInit === 'true') return;
+      heroSection.dataset.scrollInit = 'true';
 
-          // 1. Reveal main salon photo with clip-path mask & subtle zoom
-          if (imageFrame) {
-            tl.to(imageFrame, {
-              clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
-              opacity: 1,
-              scale: 1,
-              duration: 0.9,
-              ease: 'power3.inOut'
-            }, 0.05);
+      activeCtx?.revert();
+      activeCtx = gsap.context(() => {
+        const mm = gsap.matchMedia();
+
+        mm.add('(prefers-reduced-motion: no-preference)', () => {
+          const badshahEl = document.getElementById('hero-badshah');
+          if (badshahEl) {
+            gsap.fromTo(
+              badshahEl,
+              { y: 12, scale: 0.96 },
+              { y: 0, scale: 1, duration: 0.6, ease: 'power3.out', clearProps: 'transform' }
+            );
           }
 
-          // 2. Fade in SS logo and sidebar navigation
-          if (sidebarLogo) {
-            tl.to(sidebarLogo, {
-              opacity: 1,
-              y: 0,
-              duration: 0.5
-            }, 0.2);
-          }
-          if (sidebarNavItems.length) {
-            tl.to(sidebarNavItems, {
-              opacity: 1,
-              x: 0,
-              duration: 0.45,
-              stagger: 0.06
-            }, 0.25);
-          }
-
-          // 3. Reveal SHAMIM and STYLES separately with subtle upward movement
-          if (shamimText) {
-            tl.to(shamimText, {
-              opacity: 1,
-              y: 0,
-              duration: 0.55
-            }, 0.35);
-          }
-          if (stylesText) {
-            tl.to(stylesText, {
-              opacity: 1,
-              y: 0,
-              duration: 0.55
-            }, 0.45);
+          const heroPhoto = document.getElementById('hero-salon-photo');
+          if (heroPhoto) {
+            gsap.fromTo(
+              heroPhoto,
+              { scale: 1.06, yPercent: 2 },
+              {
+                scale: 1,
+                yPercent: -4,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: heroSection,
+                  start: 'top top',
+                  end: 'bottom top',
+                  scrub: true,
+                },
+              }
+            );
           }
 
-          // 4. Reveal both CTA buttons with a short stagger
-          if (ctaButtons.length) {
-            tl.to(ctaButtons, {
-              opacity: 1,
-              y: 0,
-              duration: 0.45,
-              stagger: 0.1,
-              clearProps: 'transform,opacity'
-            }, 0.55);
-          }
-
-          // 5. Reveal Live Craftsmanship overlay card
-          if (craftsmanshipCard) {
-            tl.to(craftsmanshipCard, {
-              opacity: 1,
-              y: 0,
-              duration: 0.5,
-              clearProps: 'transform,opacity'
-            }, 0.7);
-          }
-
-          return () => {
-            tl.kill();
-          };
+          animateRevealSection('base-types-heading', '.base-type-card');
+          animateRevealSection('testimonials-heading', '.testimonial-card');
         });
 
-        // Mobile hero animation: screens < 768px (text above image layout preserved)
-        mm.add("(max-width: 767px)", () => {
-          const headline = document.getElementById('hero-headline');
-          const ctaButtons = document.querySelectorAll('.hero-cta-btn');
-          const imageFrame = document.getElementById('hero-image-frame');
-          const craftsmanshipCard = document.getElementById('hero-craftsmanship-card');
+        // Desktop: Pin hero and snap sequentially through the 3 invisible CTA pills
+        mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+          const pills = gsap.utils.toArray<HTMLElement>('.hero-cta-pill', heroSection);
+          if (!pills.length) return;
 
-          // Initial mobile states
-          if (headline) gsap.set(headline, { opacity: 0, y: 18 });
-          if (ctaButtons.length) gsap.set(ctaButtons, { opacity: 0, y: 14 });
-          if (imageFrame) {
-            gsap.set(imageFrame, {
-              clipPath: 'polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)',
-              opacity: 0
-            });
-          }
-          if (craftsmanshipCard) gsap.set(craftsmanshipCard, { opacity: 0, y: 12 });
-
-          const tl = gsap.timeline({
-            defaults: { ease: 'power3.out' }
-          });
-
-          // 1. Headline
-          if (headline) {
-            tl.to(headline, {
-              opacity: 1,
-              y: 0,
-              duration: 0.55
-            }, 0.05);
-          }
-
-          // 2. Full-width salon photograph revealed promptly in parallel with text
-          if (imageFrame) {
-            tl.to(imageFrame, {
-              clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
-              opacity: 1,
-              duration: 0.7,
-              ease: 'power3.inOut'
-            }, 0.15);
-          }
-
-          // 3. CTA buttons
-          if (ctaButtons.length) {
-            tl.to(ctaButtons, {
-              opacity: 1,
-              y: 0,
-              duration: 0.45,
-              stagger: 0.08,
-              clearProps: 'transform,opacity'
-            }, 0.25);
-          }
-
-          // 4. Craftsmanship overlay card
-          if (craftsmanshipCard) {
-            tl.to(craftsmanshipCard, {
-              opacity: 1,
-              y: 0,
-              duration: 0.45,
-              clearProps: 'transform,opacity'
-            }, 0.5);
-          }
-
-          return () => {
-            tl.kill();
-          };
-        });
-      }
-
-      // ==========================================
-      // 2. CHOOSE BY SCALP BASE CONSTRUCTION SECTION
-      // ==========================================
-      const baseTypesSection = document.getElementById('base-types-section');
-      if (baseTypesSection) {
-        // Desktop: Stagger all four cards upon section entering viewport
-        mm.add("(min-width: 768px)", () => {
-          const heading = document.getElementById('base-types-heading');
-          const cards = document.querySelectorAll('.base-type-card');
-
-          // Initial states
-          if (heading) gsap.set(heading, { opacity: 0, y: 20 });
-          if (cards.length) gsap.set(cards, { opacity: 0, y: 28 });
+          gsap.set(pills, { opacity: 0, y: 24 });
 
           const tl = gsap.timeline({
             scrollTrigger: {
-              trigger: baseTypesSection,
-              start: 'top 82%',
-              once: true
+              trigger: heroSection,
+              start: () => (heroSection.offsetHeight <= window.innerHeight ? 'top top' : 'bottom bottom'),
+              end: '+=420',
+              pin: true,
+              scrub: 0.25,
+              snap: {
+                snapTo: [0, 0.33, 0.66, 1],
+                duration: { min: 0.15, max: 0.28 },
+                delay: 0.02,
+                ease: 'power2.out',
+              },
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
             },
-            defaults: { ease: 'power2.out' }
           });
 
-          // 1. Reveal heading with subtle fade-up
-          if (heading) {
-            tl.to(heading, {
-              opacity: 1,
-              y: 0,
-              duration: 0.5
-            });
-          }
-
-          // 2. Reveal all 4 category cards with a 28px fade-up and staggered timing
-          if (cards.length) {
-            tl.to(cards, {
-              opacity: 1,
-              y: 0,
-              duration: 0.55,
-              stagger: 0.1,
-              clearProps: 'transform,opacity' // Ensure hover effects and pointer events are pristine
-            }, '-=0.2');
-          }
-
-          return () => {
-            tl.kill();
-          };
+          pills.forEach((pill, index) => {
+            tl.to(
+              pill,
+              {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                ease: 'power2.out',
+              },
+              index * 1.1
+            );
+          });
         });
 
-        // Mobile: Reveal heading and cards as they enter the viewport
-        mm.add("(max-width: 767px)", () => {
-          const heading = document.getElementById('base-types-heading');
-          const cards = document.querySelectorAll('.base-type-card');
-
-          if (heading) {
-            gsap.set(heading, { opacity: 0, y: 18 });
-            gsap.to(heading, {
-              opacity: 1,
-              y: 0,
+        // Mobile / Tablet: No pin trap; each pill reveals individually on scroll
+        mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
+          const pills = gsap.utils.toArray<HTMLElement>('.hero-cta-pill', heroSection);
+          pills.forEach((pill) => {
+            gsap.from(pill, {
+              opacity: 0,
+              y: 24,
               duration: 0.5,
-              ease: 'power2.out',
+              ease: 'power3.out',
+              clearProps: 'transform',
               scrollTrigger: {
-                trigger: heading,
-                start: 'top 88%',
-                once: true
-              }
-            });
-          }
-
-          // In mobile, trigger cards individually or in pairs as they scroll into view
-          cards.forEach((card) => {
-            gsap.set(card, { opacity: 0, y: 26 });
-            gsap.to(card, {
-              opacity: 1,
-              y: 0,
-              duration: 0.5,
-              ease: 'power2.out',
-              clearProps: 'transform,opacity',
-              scrollTrigger: {
-                trigger: card,
-                start: 'top 88%',
-                once: true
-              }
+                trigger: pill,
+                start: 'top 90%',
+                toggleActions: 'play none none reverse',
+              },
             });
           });
         });
-      }
-    };
+      });
+
+      ScrollTrigger.refresh();
+    }
+
+    document.addEventListener('astro:page-load', initHomepageScroll);
+    document.addEventListener('astro:before-swap', () => {
+      activeCtx?.revert();
+      activeCtx = null;
+    });
 
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initPageAnimations);
+      document.addEventListener('DOMContentLoaded', initHomepageScroll, { once: true });
     } else {
-      initPageAnimations();
+      initHomepageScroll();
     }
   </script>
+
+  <style>
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .hero-cta-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.5rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.03);
+      color: inherit;
+      text-decoration: none;
+      will-change: transform, opacity;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .hero-cta-pill:hover {
+      border-color: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.08);
+    }
+  </style>
 </BaseLayout>

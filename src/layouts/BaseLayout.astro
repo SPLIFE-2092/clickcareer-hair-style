@@ -22,6 +22,37 @@ const runtimeEnv = (Astro.locals as any).runtime?.env || {};
 const db = runtimeEnv.DB;
 const session = await getCustomerSession(Astro.request, db);
 const customer = session?.customer || null;
+
+const siteOrigin = (runtimeEnv.STORE_URL || 'https://clickcareer.in').replace(/\/$/, '');
+const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
+const ogImageUrl = `${siteOrigin}${preloadImage || '/images/shamim-hero-bg.jpg'}`;
+
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HairSalon',
+  name: 'Shamim Styles',
+  url: siteOrigin,
+  telephone: '+91-79038-17049',
+  image: ogImageUrl,
+  description,
+  openingHours: 'Mo-Su 10:00-20:00',
+  priceRange: '₹₹',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Kolkata',
+    addressRegion: 'WB',
+    addressCountry: 'IN'
+  },
+  areaServed: 'India',
+  department: [
+    {
+      '@type': 'HairSalon',
+      name: 'Shamim Styles — Ripon Street Studio',
+      telephone: '+91-79038-17049',
+      address: { '@type': 'PostalAddress', streetAddress: 'Ripon Street', addressLocality: 'Kolkata', addressRegion: 'WB', addressCountry: 'IN' }
+    }
+  ]
+};
 ---
 
 <!doctype html>
@@ -32,6 +63,13 @@ const customer = session?.customer || null;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
     {preloadImage && (
       <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />
     )}
@@ -73,17 +111,17 @@ const customer = session?.customer || null;
     <div class="bg-charcoal text-ivory text-xs py-2 overflow-hidden border-b border-primary/20 whitespace-nowrap select-none">
       <div class="inline-flex w-max animate-marquee-ltr hover:[animation-play-state:paused]">
         <div class="inline-flex items-center gap-8 px-4 font-medium">
-          <span>✨ 100% Genuine Virgin Human Hair • Undetectable Scalp Finish</span>
+          <span>100% Genuine Virgin Human Hair • Undetectable Scalp Finish</span>
           <span class="text-primary">•</span>
-          <span>All India Free Insured Discreet Shipping | WhatsApp Consult: <strong>+91 79038 17049</strong></span>
+          <span>All India Insured Discreet Shipping | WhatsApp Consult: <strong>+91 79038 17049</strong></span>
           <span class="text-primary">•</span>
           <span>Use Code: <strong>SHAMIM10</strong> for 10% Off</span>
           <span class="text-primary">•</span>
         </div>
         <div class="inline-flex items-center gap-8 px-4 font-medium" aria-hidden="true">
-          <span>✨ 100% Genuine Virgin Human Hair • Undetectable Scalp Finish</span>
+          <span>100% Genuine Virgin Human Hair • Undetectable Scalp Finish</span>
           <span class="text-primary">•</span>
-          <span>All India Free Insured Discreet Shipping | WhatsApp Consult: <strong>+91 79038 17049</strong></span>
+          <span>All India Insured Discreet Shipping | WhatsApp Consult: <strong>+91 79038 17049</strong></span>
           <span class="text-primary">•</span>
           <span>Use Code: <strong>SHAMIM10</strong> for 10% Off</span>
           <span class="text-primary">•</span>
@@ -101,7 +139,7 @@ const customer = session?.customer || null;
           <button
             type="button"
             id="mobile-menu-open-btn"
-            class="p-2 text-black hover:text-white rounded-lg focus:outline-none transition"
+            class="min-w-[40px] min-h-[40px] flex items-center justify-center p-2 text-black hover:bg-black/10 rounded-lg focus:outline-none transition"
             aria-label="Open Navigation Menu"
           >
             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -110,22 +148,26 @@ const customer = session?.customer || null;
           </button>
 
           <!-- Brand Logo -->
-          <a href="/" class="flex items-center space-x-2">
+          <a href="/" aria-label="Shamim Styles Home" class="flex items-center space-x-2">
             <img 
               src="/images/shamim-ss-monogram.png" 
               alt="Shamim Styles" 
+              width="56"
+              height="43"
+              decoding="async"
               class="h-10 sm:h-11 w-auto object-contain transition-transform hover:scale-105"
             />
           </a>
         </div>
 
-        <div class="flex items-center space-x-3 sm:space-x-4">
-          <!-- Enlarged Book Now Button -->
-          <a 
-            href="/book-appointment" 
-            class="px-5 py-2 bg-[#c12828] hover:bg-[#a01f1f] text-white text-sm font-bold rounded-full shadow-md transition transform active:scale-95 inline-flex items-center justify-center font-['Unbounded',sans-serif]"
+        <div class="flex items-center space-x-2">
+          <a
+            href={customer ? "/account" : "/account/login"}
+            class="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-black hover:bg-black/10 transition"
+            title={customer ? "My Account" : "Sign In"}
+            aria-label={customer ? "My Account" : "Sign In"}
           >
-            Book
+            <i class="bi bi-person text-xl" aria-hidden="true"></i>
           </a>
           <CartButton client:load />
         </div>
@@ -153,12 +195,15 @@ const customer = session?.customer || null;
               <img 
                 src="/images/shamim-ss-monogram.png" 
                 alt="Shamim Styles" 
+                width="56"
+                height="43"
+                decoding="async"
                 class="w-14 h-auto object-contain"
               />
               <button 
                 type="button" 
                 id="mobile-menu-close-btn"
-                class="p-2 text-black hover:text-white rounded-lg transition"
+                class="min-w-[40px] min-h-[40px] flex items-center justify-center p-2 text-black hover:bg-black/10 rounded-lg transition"
                 aria-label="Close Navigation Menu"
               >
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -170,44 +215,16 @@ const customer = session?.customer || null;
             <!-- Navigation Links -->
             <nav class="flex flex-col space-y-3 pt-6 font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider">
               <a 
-                href="/products" 
-                class="py-2.5 px-3 text-black hover:bg-black hover:text-white rounded-xl transition"
-              >
-                All Hair Systems
-              </a>
-              <a 
-                href="/book-appointment" 
-                class="py-2.5 px-3 text-white bg-black/85 rounded-xl transition flex items-center justify-between"
-              >
-                <span>Book Now</span>
-                <span class="w-1.5 h-1.5 rounded-full bg-[#22C1C3] animate-pulse"></span>
-              </a>
-              <a 
                 href="/try-on" 
                 class="py-2.5 px-3 text-black hover:bg-black hover:text-white rounded-xl transition flex items-center gap-2"
               >
-                <span class="px-1.5 py-0.5 text-[9px] bg-[#c12828] text-white rounded font-black">NEW</span>
                 <span>Style Gallery</span>
-              </a>
-              <a 
-                href="/clip-on-hair-system-for-men" 
-                class="py-2.5 px-3 text-black hover:bg-black hover:text-white rounded-xl transition flex items-center gap-2"
-              >
-                <i class="bi bi-scissors text-sm"></i>
-                <span>Clip-On (No Shaving)</span>
-              </a>
-              <a 
-                href="/hair-system-at-home" 
-                class="py-2.5 px-3 text-black hover:bg-black hover:text-white rounded-xl transition flex items-center gap-2"
-              >
-                <i class="bi bi-house-door text-sm"></i>
-                <span>Hair System at Home</span>
               </a>
               <a 
                 href="/blog" 
                 class="py-2.5 px-3 text-black hover:bg-black hover:text-white rounded-xl transition"
               >
-                Hair Care & Guides
+                Hair Care
               </a>
               <a 
                 href={customer ? "/account?tab=wishlist" : "/account/login?return_to=/account?tab=wishlist"} 
@@ -239,10 +256,13 @@ const customer = session?.customer || null;
       <aside id="main-sidebar" class="hidden md:flex md:w-[260px] bg-[#D4A04E] flex-col items-center justify-between py-8 px-5 fixed top-0 bottom-0 left-0 z-40 border-r border-black/10 select-none shadow-xl">
         <!-- Top Brand Logo -->
         <div id="sidebar-logo" class="flex flex-col items-center text-center pt-2">
-          <a href="/" class="block transition-transform hover:scale-105">
+          <a href="/" aria-label="Shamim Styles Home" class="block transition-transform hover:scale-105">
             <img 
               src="/images/shamim-ss-monogram.png" 
               alt="Shamim Styles" 
+              width="75"
+              height="57"
+              decoding="async"
               class="w-[75px] h-auto object-contain mx-auto"
             />
           </a>
@@ -251,53 +271,35 @@ const customer = session?.customer || null;
         <!-- Navigation Links -->
         <nav id="sidebar-nav" class="my-auto py-4 w-full flex flex-col items-center space-y-3.5 px-1">
           <a 
-            href="/products" 
-            class="w-full text-center py-2 px-3 text-black font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-xl transition-all hover:bg-black hover:text-white"
-          >
-            All Hair Systems
-          </a>
-          <a 
-            href="/book-appointment" 
-            class="w-full text-center py-2 px-3 text-white bg-black/90 font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-xl transition-all hover:bg-black shadow-[0_0_12px_rgba(0,0,0,0.3)] flex items-center justify-center gap-1.5 relative overflow-hidden group animate-bounce-subtle"
-          >
-            <span class="w-2 h-2 rounded-full bg-[#22C1C3] inline-block animate-ping"></span>
-            <span class="relative z-10">Book Now</span>
-          </a>
-          <a 
             href="/try-on" 
-            class="w-full text-center py-2 px-3 text-black font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-xl transition-all hover:bg-black hover:text-white flex items-center justify-center gap-1.5"
+            class="w-full text-center py-2 px-3 text-black font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-xl transition-all hover:bg-black hover:text-white flex items-center justify-center"
           >
-            <span class="px-1.5 py-0.5 text-[9px] bg-[#c12828] text-white rounded font-black">NEW</span>
             <span>Style Gallery</span>
-          </a>
-          <a 
-            href="/hair-system-at-home" 
-            class="w-full text-center py-2 px-3 text-black font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-xl transition-all hover:bg-black hover:text-white"
-          >
-            At-Home Service
           </a>
           <a 
             href="/blog" 
             class="w-full text-center py-2 px-3 text-black font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-xl transition-all hover:bg-black hover:text-white"
           >
-            Hair Care & Guides
+            Hair Care
           </a>
         </nav>
 
         <!-- Sidebar Footer: Cart, Account & Copyright -->
         <div class="w-full flex flex-col items-center space-y-2.5 pt-4 border-t border-black/15 text-center">
-          <div class="flex items-center space-x-4">
+          <div class="flex items-center space-x-2">
             <a
               href={customer ? "/account?tab=wishlist" : "/account/login?return_to=/account?tab=wishlist"}
-              class="p-1.5 text-black hover:text-white transition"
+              class="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-black hover:bg-black/10 transition"
               title="Wishlist"
+              aria-label="My Wishlist"
             >
               <i class="bi bi-heart text-lg"></i>
             </a>
             <a
               href={customer ? "/account" : "/account/login"}
-              class="p-1.5 text-black hover:text-white transition"
+              class="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-black hover:bg-black/10 transition"
               title="Account"
+              aria-label="My Account"
             >
               <i class="bi bi-person text-xl"></i>
             </a>
@@ -318,76 +320,41 @@ const customer = session?.customer || null;
 
         <!-- Luxury Footer: Resides inside the main container, preventing any sidebar overlap -->
         {!hideFooter && (
-          <footer class="bg-charcoal text-stone-300 pt-16 pb-12 border-t-4 border-[#D4A04E] w-full">
-            <div class="max-w-7xl mx-auto px-6 lg:px-10">
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
-                <!-- Col 1: Brand & Craftsmanship -->
-                <div class="space-y-4">
-                  <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-charcoal font-serif font-bold text-lg shadow-sm">
-                      SS
-                    </div>
-                    <div class="font-serif text-lg font-bold text-white tracking-wide">
-                      Shamim Hair Wig
-                    </div>
-                  </div>
-                  <p class="text-xs text-stone-400 leading-relaxed font-normal">
-                    India's premier artisan human hair patch and toupee studio. Specializing in undetectable French lace hairline blending, ultra-thin miracle skin, and zero-maintenance monofilament systems.
-                  </p>
-                  <div class="text-[11px] text-[#D4A04E] font-semibold tracking-wider uppercase">
-                    Handcrafted Quality • Undetectable Hairline
-                  </div>
-                </div>
-
-                <!-- Col 2: Product Offerings -->
-                <div>
-                  <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-4 pb-1 border-b border-stone-800">Our Offerings</h4>
-                  <ul class="space-y-2 text-xs">
-                    <li><a href="/products" class="hover:text-primary transition font-semibold text-white">All Products</a></li>
-                    <li><a href="/products?base=Accessory" class="hover:text-primary transition">Accessory</a></li>
-                    <li><a href="/products?base=French+Lace" class="hover:text-primary transition">French Lace</a></li>
-                    <li><a href="/products?base=Monofilament" class="hover:text-primary transition">Monofilament</a></li>
-                    <li><a href="/products?base=Monofilament+Mesh" class="hover:text-primary transition">Monofilament Mesh</a></li>
-                    <li><a href="/products?base=Polyurethane+(PU)" class="hover:text-primary transition">Polyurethane (PU)</a></li>
-                    <li><a href="/products?base=Silk+Base" class="hover:text-primary transition">Silk Base</a></li>
-                    <li><a href="/products?base=Swiss+Lace" class="hover:text-primary transition">Swiss Lace</a></li>
-                    <li><a href="/products?base=Thin+Skin" class="hover:text-primary transition">Thin Skin</a></li>
-                    <li><a href="/products?base=Wig" class="hover:text-primary transition">Wig</a></li>
-                  </ul>
-                </div>
-
-                <!-- Col 3: Quick Links -->
-                <div>
-                  <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-4 pb-1 border-b border-stone-800">Quick Links</h4>
-                  <ul class="space-y-2 text-xs">
-                    <li><a href="/is-wearing-a-hair-patch-safe" class="hover:text-primary transition font-medium text-stone-200 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> Is a Hair Patch Safe? (Scalp Care)</a></li>
-                    <li><a href="/stick-on-hair-system-for-men" class="hover:text-primary transition font-medium text-amber-300 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Stick-On Systems (24/7 Wear)</a></li>
-                    <li><a href="/clip-on-hair-system-for-men" class="hover:text-primary transition font-medium text-emerald-400 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Clip-On Systems (No Shaving)</a></li>
-                    <li><a href="/hair-system-at-home" class="hover:text-primary transition font-medium text-[#D4A04E] flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#D4A04E]"></span> Hair System at Home (Doorstep)</a></li>
-                    <li><a href="/patch-finder" class="hover:text-primary transition font-medium text-white flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#22C1C3]"></span> Find My Solution</a></li>
-                    <li><a href="/try-on" class="hover:text-primary transition">Hairstyle Transformation Gallery</a></li>
-                    <li><a href="/blog" class="hover:text-primary transition">Maintenance & Care Guide</a></li>
-                  </ul>
-                </div>
-
-                <!-- Col 4: Direct Studio Contact -->
-                <div>
-                  <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-4 pb-1 border-b border-stone-800">Direct Studio Contact</h4>
-                  <p class="text-xs text-stone-400 leading-relaxed mb-3">
-                    Speak directly with Hair Stylish Shamim for custom template sizing and consultation.
-                  </p>
-                  <div class="space-y-2 text-xs">
-                    <div class="text-white font-semibold">WhatsApp: <a href="https://wa.me/917903817049" class="text-[#D4A04E] hover:underline">+91 79038 17049</a></div>
-                    <div class="text-stone-400">Hours: Mon - Sun, 10:00 AM - 8:00 PM IST</div>
-                    <div class="text-stone-400">All India Express Courier Delivery</div>
-                  </div>
-                </div>
+          <footer class="bg-charcoal text-stone-300 py-8 border-t-4 border-[#D4A04E] w-full">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10 space-y-6">
+              <div class="flex flex-wrap items-center justify-center gap-3">
+                <a
+                  href="/book-appointment"
+                  class="px-6 py-2.5 rounded-full bg-[#C12828] hover:bg-[#D4A04E] text-white hover:text-[#1C1C1C] font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider transition-colors"
+                >
+                  Book Now
+                </a>
+                <a
+                  href="/products"
+                  class="px-6 py-2.5 rounded-full bg-[#D4A04E] hover:bg-[#B88636] text-[#1C1C1C] font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider transition-colors"
+                >
+                  Buy Now
+                </a>
+                <a
+                  href="/try-on"
+                  class="px-6 py-2.5 rounded-full border border-white/25 hover:border-[#D4A04E] text-white hover:text-[#D4A04E] font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider transition-colors"
+                >
+                  Gallery
+                </a>
+                <a
+                  href="/services/hair-care"
+                  class="px-6 py-2.5 rounded-full border border-white/25 hover:border-[#D4A04E] text-white hover:text-[#D4A04E] font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider transition-colors"
+                >
+                  Hair Care
+                </a>
               </div>
 
               <!-- Bottom Copyright Row -->
-              <div class="mt-12 pt-6 border-t border-stone-800 text-xs text-stone-400 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div class="pt-5 border-t border-stone-800 text-xs text-stone-300 flex flex-col sm:flex-row items-center justify-between gap-3">
                 <p>© 2026 Shamim Styles. All Rights Reserved.</p>
-                <p class="text-stone-500">Private & Confidential • Dispatched in Plain Packaging</p>
+                <p class="text-stone-300">
+                  Ripon Street, Kolkata • WhatsApp: <a href="https://wa.me/917903817049" class="text-[#D4A04E] hover:underline">+91 79038 17049</a>
+                </p>
               </div>
             </div>
           </footer>

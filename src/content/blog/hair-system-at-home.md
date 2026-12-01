@@ -101,6 +101,6 @@ You don't need to visit a salon, explain your concerns repeatedly, or feel uncom
 
 Start with a private video consultation. Let our master stylists guide you through the measurements and customisation process. Receive your finished hair system right at your doorstep.
 
-[**Book Your Free Consultation Today →**](/book-appointment)
+[**Book Your Consultation Today →**](/book-appointment)
 
-Explore our full dedicated [**Hair System at Home Service Page →**](/hair-system-at-home)
+Explore our [**Doorstep Fitting & Measurement Booking →**](/services/consult-doorstep)

@@ -14,7 +14,7 @@ export default function CartButton() {
   return (
     <button
       onClick={openCart}
-      className="relative p-2.5 text-charcoal hover:text-primary transition rounded-full hover:bg-stone-100 flex items-center"
+      className="relative min-w-[40px] min-h-[40px] p-2 text-charcoal hover:bg-black/10 transition rounded-full flex items-center justify-center"
       aria-label="Open Shopping Bag"
     >
       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

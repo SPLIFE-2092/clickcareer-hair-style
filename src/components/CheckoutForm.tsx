@@ -334,7 +334,7 @@ export default function CheckoutForm() {
               </label>
             </div>
             <p className="text-[11px] text-emerald-700 pl-6 leading-relaxed">
-              Place your order request now without typing address details. Hair Stylish Shamim will contact you on WhatsApp to confirm your exact delivery address and share UPI payment instructions.
+              Place your order request now without typing address details. Hair Stylist Shamim will contact you on WhatsApp to confirm your exact delivery address and share UPI payment instructions.
             </p>
           </div>
 
@@ -416,7 +416,7 @@ export default function CheckoutForm() {
               <span>Manual Verified UPI Payment (No Gateway Charges)</span>
             </div>
             <p className="text-[11px] text-amber-800 leading-relaxed">
-              No online payment is charged now. After placing your order, Hair Stylish Shamim will contact you directly on WhatsApp to verify your specifications and send our official verified UPI payment QR code.
+              No online payment is charged now. After placing your order, Hair Stylist Shamim will contact you directly on WhatsApp to verify your specifications and send our official verified UPI payment QR code.
             </p>
           </div>
 
@@ -506,7 +506,7 @@ export default function CheckoutForm() {
             )}
             <div className="flex justify-between text-stone-600">
               <span>Delivery Charges</span>
-              <span className="text-emerald-600 font-bold">FREE (Insured Discreet)</span>
+              <span className="text-emerald-600 font-bold">Insured Discreet</span>
             </div>
             <div className="flex justify-between text-sm font-bold text-charcoal pt-3 border-t border-stone-200">
               <span>Total Payable</span>

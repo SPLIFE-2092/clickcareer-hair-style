@@ -1,9 +1,17 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   CONSULTATIONS,
   MAINTENANCE_TIERS,
   SERVICE_ADDONS
 } from '../data/services';
+
+export interface AppointmentBookingFormProps {
+  initialBookingType?: 'CONSULTATION' | 'MAINTENANCE';
+  initialMode?: 'studio' | 'online' | 'doorstep';
+  initialServiceId?: string;
+  initialAddons?: string[];
+  showTypeSwitcher?: boolean;
+}
 
 const BASE_TYPES = [
   'French Lace',
@@ -17,15 +25,9 @@ const BASE_TYPES = [
 ];
 
 const CONSULTATION_MODES = [
-  { id: 'studio', name: 'In-Studio Visit (Kolkata)', desc: 'Ripon Street / Eliot Road / Park Street', icon: '🏬' },
-  { id: 'online', name: 'Online Video Consultation', desc: '1-on-1 private call & guided measurements from home', icon: '📹' },
-  { id: 'doorstep', name: 'Doorstep / Home Visit', desc: 'Personal master stylist visit at your home in Kolkata', icon: '🚗' }
-];
-
-const BRANCHES = [
-  'Ripon Street',
-  'Eliot Road',
-  'Park Street'
+  { id: 'studio', name: 'In-Studio Visit (Kolkata)', iconClass: 'bi-shop' },
+  { id: 'online', name: 'Online Video Consultation', iconClass: 'bi-camera-video' },
+  { id: 'doorstep', name: 'Doorstep / Home Visit', iconClass: 'bi-car-front' }
 ];
 
 const TIME_OPTIONS = [
@@ -39,19 +41,43 @@ const TIME_OPTIONS = [
   '07:30 PM'
 ];
 
-export default function AppointmentBookingForm() {
+export default function AppointmentBookingForm({
+  initialBookingType = 'CONSULTATION',
+  initialMode = 'studio',
+  initialServiceId,
+  initialAddons = [],
+  showTypeSwitcher = true,
+}: AppointmentBookingFormProps) {
+  const isInitialAddon = Boolean(initialServiceId && initialServiceId.startsWith('addon-'));
+  const resolvedInitialServiceId = isInitialAddon
+    ? 'addon-only'
+    : initialServiceId ||
+      (initialBookingType === 'MAINTENANCE'
+        ? 'maint-tier-2'
+        : initialMode === 'online'
+        ? 'consult-online'
+        : initialMode === 'doorstep'
+        ? 'consult-doorstep'
+        : 'consult-studio');
+  const resolvedInitialAddons = isInitialAddon && initialServiceId
+    ? Array.from(new Set([initialServiceId, ...initialAddons]))
+    : initialAddons;
+
   // Booking Type: 'CONSULTATION' vs 'MAINTENANCE'
-  const [bookingType, setBookingType] = useState<'CONSULTATION' | 'MAINTENANCE'>('CONSULTATION');
-  
+  const [bookingType, setBookingType] = useState<'CONSULTATION' | 'MAINTENANCE'>(initialBookingType);
+
   // Selected Services
-  const [selectedServiceId, setSelectedServiceId] = useState<string>('consult-studio');
-  const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
+  const [selectedServiceId, setSelectedServiceId] = useState<string>(resolvedInitialServiceId);
+  const [selectedAddons, setSelectedAddons] = useState<string[]>(resolvedInitialAddons);
 
   // Customer Contact & Schedule
   const [fullName, setFullName] = useState('');
   const [mobile, setMobile] = useState('');
-  const [consultationMode, setConsultationMode] = useState<'studio' | 'online' | 'doorstep'>('studio');
-  const [branch, setBranch] = useState('Ripon Street');
+  const [consultationMode, setConsultationMode] = useState<'studio' | 'online' | 'doorstep'>(initialMode);
+  const branch = 'Ripon Street';
+  const [addressLine, setAddressLine] = useState('');
+  const [city, setCity] = useState('');
+  const [pincode, setPincode] = useState('');
   const [visitDate, setVisitDate] = useState('');
   const [visitTime, setVisitTime] = useState('11:30 AM');
   const [selectedBases, setSelectedBases] = useState<string[]>([]);
@@ -61,13 +87,18 @@ export default function AppointmentBookingForm() {
   const [blockedSlots, setBlockedSlots] = useState<string[]>([]);
   const [isFullDayBlocked, setIsFullDayBlocked] = useState(false);
   const [loadingSlots, setLoadingSlots] = useState(false);
+  const [slotError, setSlotError] = useState(false);
 
   // Submission state
   const [loading, setLoading] = useState(false);
+  const submittingRef = useRef(false);
   const [error, setError] = useState<string | null>(null);
   const [successData, setSuccessData] = useState<{
     appointmentNumber: string;
     message: string;
+    serviceLabel: string;
+    locationLabel: string;
+    estimateLabel: string;
   } | null>(null);
 
   // Set default visit date to tomorrow in YYYY-MM-DD
@@ -89,7 +120,7 @@ export default function AppointmentBookingForm() {
         setSelectedServiceId('consult-studio');
       }
     } else {
-      if (!selectedServiceId.startsWith('maint-')) {
+      if (!selectedServiceId.startsWith('maint-') && selectedServiceId !== 'addon-only') {
         setSelectedServiceId('maint-tier-2'); // Default to Regular Monthly Service
       }
     }
@@ -99,14 +130,26 @@ export default function AppointmentBookingForm() {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
+      const hash = window.location.hash;
       const paramType = params.get('type');
       const paramTier = params.get('tier');
+      const paramMode = params.get('mode');
+      const paramAddon = params.get('addon');
       const paramBase = params.get('base');
 
-      if (paramType === 'maintenance') {
+      if (paramMode === 'online' || paramMode === 'studio' || paramMode === 'doorstep') {
+        setConsultationMode(paramMode);
+      }
+
+      if (paramType === 'maintenance' || hash === '#maintenance') {
         setBookingType('MAINTENANCE');
         if (paramTier) {
           setSelectedServiceId(paramTier);
+        } else if (paramAddon) {
+          setSelectedServiceId('addon-only');
+        }
+        if (paramAddon) {
+          setSelectedAddons(prev => (prev.includes(paramAddon) ? prev : [...prev, paramAddon]));
         }
       }
 
@@ -117,56 +160,88 @@ export default function AppointmentBookingForm() {
     }
   }, []);
 
-  // Fetch blocked slots whenever date or branch changes
+  const activeLocation = bookingType === 'MAINTENANCE'
+    ? branch
+    : consultationMode === 'online'
+    ? 'Online Video Consultation (At Home)'
+    : consultationMode === 'doorstep'
+    ? 'Doorstep / At-Home Kolkata'
+    : branch;
+
+  // Fetch blocked slots whenever date or location changes
   useEffect(() => {
     if (!visitDate) return;
 
-    const loc = consultationMode === 'online'
-      ? 'Online Video Consultation (At Home)'
-      : consultationMode === 'doorstep'
-      ? 'Doorstep / At-Home Kolkata'
-      : branch;
-
+    let cancelled = false;
     setLoadingSlots(true);
-    fetch(`/api/appointments?date=${encodeURIComponent(visitDate)}&location=${encodeURIComponent(loc)}`)
-      .then(res => res.json())
+    setSlotError(false);
+    fetch(`/api/appointments?date=${encodeURIComponent(visitDate)}&location=${encodeURIComponent(activeLocation)}`)
+      .then(res => {
+        if (!res.ok) throw new Error('Slot check failed');
+        return res.json();
+      })
       .then((data: any) => {
+        if (cancelled) return;
         if (data && data.success) {
-          setBlockedSlots(data.blockedSlots || []);
+          const blocked: string[] = data.blockedSlots || [];
+          setBlockedSlots(blocked);
           setIsFullDayBlocked(!!data.isFullDayBlocked);
+          if (!data.isFullDayBlocked && blocked.includes(visitTime)) {
+            const firstOpen = TIME_OPTIONS.find(t => !blocked.includes(t));
+            if (firstOpen) setVisitTime(firstOpen);
+          }
         } else {
           setBlockedSlots([]);
           setIsFullDayBlocked(false);
+          setSlotError(true);
         }
       })
       .catch(() => {
+        if (cancelled) return;
         setBlockedSlots([]);
         setIsFullDayBlocked(false);
+        setSlotError(true);
       })
-      .finally(() => setLoadingSlots(false));
-  }, [visitDate, branch, consultationMode]);
+      .finally(() => {
+        if (!cancelled) setLoadingSlots(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [visitDate, activeLocation]);
 
   // Price estimate calculation
-  const currentTier = MAINTENANCE_TIERS.find(t => t.id === selectedServiceId) || MAINTENANCE_TIERS[1];
+  const isAddonOnly = bookingType === 'MAINTENANCE' && selectedServiceId === 'addon-only';
+  const currentTier = isAddonOnly
+    ? null
+    : MAINTENANCE_TIERS.find(t => t.id === selectedServiceId) || MAINTENANCE_TIERS[1];
   const activeConsultation = CONSULTATIONS.find(c => c.id === selectedServiceId) || CONSULTATIONS[0];
+  const selectedAddonObjs = SERVICE_ADDONS.filter(a => selectedAddons.includes(a.id));
 
   const totalMinPrice = bookingType === 'MAINTENANCE'
-    ? currentTier.minPrice + selectedAddons.reduce((acc, aId) => {
-        const item = SERVICE_ADDONS.find(a => a.id === aId);
-        return acc + (item ? item.minPrice : 0);
-      }, 0)
+    ? (currentTier?.minPrice || 0) + selectedAddonObjs.reduce((acc, item) => acc + item.minPrice, 0)
     : 0;
 
   const totalMaxPrice = bookingType === 'MAINTENANCE'
-    ? currentTier.maxPrice + selectedAddons.reduce((acc, aId) => {
-        const item = SERVICE_ADDONS.find(a => a.id === aId);
-        return acc + (item ? item.maxPrice : 0);
-      }, 0)
+    ? (currentTier?.maxPrice || 0) + selectedAddonObjs.reduce((acc, item) => acc + item.maxPrice, 0)
     : 0;
 
   const estimatedPriceText = bookingType === 'MAINTENANCE'
-    ? (totalMinPrice === totalMaxPrice ? `₹${totalMinPrice.toLocaleString('en-IN')}` : `₹${totalMinPrice.toLocaleString('en-IN')} – ₹${totalMaxPrice.toLocaleString('en-IN')}`)
+    ? (totalMinPrice === 0
+        ? 'Select an add-on or tier'
+        : totalMinPrice === totalMaxPrice
+        ? `₹${totalMinPrice.toLocaleString('en-IN')}`
+        : `₹${totalMinPrice.toLocaleString('en-IN')} – ₹${totalMaxPrice.toLocaleString('en-IN')}`)
     : activeConsultation.priceDisplay;
+
+  const activeServiceLabel = bookingType === 'MAINTENANCE'
+    ? currentTier
+      ? currentTier.name
+      : selectedAddonObjs.length === 1
+      ? selectedAddonObjs[0].name
+      : 'A La Carte Hair Care Add-Ons'
+    : activeConsultation.name;
 
   const toggleAddon = (addonId: string) => {
     setSelectedAddons(prev =>
@@ -182,16 +257,30 @@ export default function AppointmentBookingForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submittingRef.current) return;
     setError(null);
+
+    if (bookingType === 'MAINTENANCE' && isAddonOnly && selectedAddons.length === 0) {
+      setError('Please select a maintenance tier or at least one hair care add-on.');
+      return;
+    }
+
+    if (bookingType === 'CONSULTATION' && consultationMode === 'doorstep') {
+      if (addressLine.trim().length < 5 || city.trim().length < 2 || !/^\d{6}$/.test(pincode)) {
+        setError('Please enter your complete address, city, and a valid 6-digit PIN code for doorstep delivery/visit.');
+        return;
+      }
+    }
+
+    if (blockedSlots.includes(visitTime) || isFullDayBlocked) {
+      setError('The selected time slot is closed. Please choose another available slot.');
+      return;
+    }
+
+    submittingRef.current = true;
     setLoading(true);
 
     try {
-      const loc = consultationMode === 'online'
-        ? 'Online Video Consultation (At Home)'
-        : consultationMode === 'doorstep'
-        ? 'Doorstep / At-Home Kolkata'
-        : branch;
-
       const res = await fetch('/api/appointments', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -201,8 +290,11 @@ export default function AppointmentBookingForm() {
           visitDate,
           visitTime,
           baseTypes: selectedBases,
-          branch: loc,
+          branch: activeLocation,
           comments,
+          addressLine: bookingType === 'CONSULTATION' && consultationMode === 'doorstep' ? addressLine : undefined,
+          city: bookingType === 'CONSULTATION' && consultationMode === 'doorstep' ? city : undefined,
+          pincode: bookingType === 'CONSULTATION' && consultationMode === 'doorstep' ? pincode : undefined,
           bookingType,
           serviceId: selectedServiceId,
           addons: selectedAddons
@@ -216,11 +308,20 @@ export default function AppointmentBookingForm() {
 
       setSuccessData({
         appointmentNumber: data.appointmentNumber,
-        message: data.message
+        message: data.message,
+        serviceLabel: activeServiceLabel,
+        locationLabel:
+          bookingType === 'CONSULTATION' && consultationMode === 'online'
+            ? 'Online Video Call'
+            : bookingType === 'CONSULTATION' && consultationMode === 'doorstep'
+            ? `Doorstep (${city.trim()} - ${pincode})`
+            : branch,
+        estimateLabel: estimatedPriceText,
       });
     } catch (err: any) {
-      setError(err.message || 'Error booking appointment. Please try again or WhatsApp us.');
+      setError(err.message || 'Network error while booking. Please try again or confirm directly on WhatsApp.');
     } finally {
+      submittingRef.current = false;
       setLoading(false);
     }
   };
@@ -239,26 +340,38 @@ export default function AppointmentBookingForm() {
         </div>
 
         <div className="mt-6 bg-stone-50 rounded-xl p-5 text-left text-sm text-stone-700 space-y-2 border border-stone-200/60">
-          <div className="flex justify-between border-b border-stone-200/60 pb-2">
-            <span className="text-stone-500">Service:</span>
-            <span className="font-semibold text-charcoal">
-              {bookingType === 'MAINTENANCE' ? currentTier.name : activeConsultation.name}
-            </span>
+          <div className="flex justify-between border-b border-stone-200/60 pb-2 gap-4">
+            <span className="text-stone-500 shrink-0">Service:</span>
+            <span className="font-semibold text-charcoal text-right">{successData.serviceLabel}</span>
           </div>
-          <div className="flex justify-between border-b border-stone-200/60 pb-2">
-            <span className="text-stone-500">Date & Slot:</span>
-            <span className="font-semibold text-charcoal">{visitDate} at {visitTime}</span>
+          {selectedAddonObjs.length > 0 && currentTier && (
+            <div className="flex justify-between border-b border-stone-200/60 pb-2 gap-4">
+              <span className="text-stone-500 shrink-0">Add-Ons:</span>
+              <span className="font-medium text-charcoal text-right">
+                {selectedAddonObjs.map(a => a.name).join(', ')}
+              </span>
+            </div>
+          )}
+          <div className="flex justify-between border-b border-stone-200/60 pb-2 gap-4">
+            <span className="text-stone-500 shrink-0">Date & Slot:</span>
+            <span className="font-semibold text-charcoal text-right">{visitDate} at {visitTime}</span>
           </div>
-          <div className="flex justify-between border-b border-stone-200/60 pb-2">
-            <span className="text-stone-500">Location:</span>
-            <span className="font-semibold text-charcoal">
-              {consultationMode === 'online' ? 'Online Video Call' : consultationMode === 'doorstep' ? 'Doorstep / Home' : branch}
-            </span>
+          <div className={`flex justify-between gap-4 ${bookingType === 'MAINTENANCE' || addressLine ? 'border-b border-stone-200/60 pb-2' : 'pt-1'}`}>
+            <span className="text-stone-500 shrink-0">Location:</span>
+            <span className="font-semibold text-charcoal text-right">{successData.locationLabel}</span>
           </div>
-          <div className="flex justify-between pt-1">
-            <span className="text-stone-500">Estimate:</span>
-            <span className="font-bold text-emerald-700">{estimatedPriceText}</span>
-          </div>
+          {bookingType === 'CONSULTATION' && consultationMode === 'doorstep' && addressLine && (
+            <div className="flex justify-between border-b border-stone-200/60 pb-2 gap-4">
+              <span className="text-stone-500 shrink-0">Address:</span>
+              <span className="font-medium text-charcoal text-right">{addressLine}, {city} - {pincode}</span>
+            </div>
+          )}
+          {bookingType === 'MAINTENANCE' && (
+            <div className="flex justify-between pt-1 gap-4">
+              <span className="text-stone-500 shrink-0">Estimate:</span>
+              <span className="font-bold text-emerald-700">{successData.estimateLabel}</span>
+            </div>
+          )}
         </div>
 
         <p className="mt-6 text-xs sm:text-sm text-stone-600 leading-relaxed">
@@ -267,12 +380,12 @@ export default function AppointmentBookingForm() {
 
         <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
           <a
-            href={`https://wa.me/919830000000?text=${encodeURIComponent(`Hi Shamim Styles, I just booked appointment #${successData.appointmentNumber} on ${visitDate} at ${visitTime}. Please confirm my slot.`)}`}
+            href={`https://wa.me/917903817049?text=${encodeURIComponent(`Hi Shamim Styles, I just booked appointment #${successData.appointmentNumber} on ${visitDate} at ${visitTime}. Please confirm my slot.`)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-xl text-sm transition shadow-sm"
           >
-            <span>💬</span> Message on WhatsApp
+            <i className="bi bi-whatsapp" aria-hidden="true"></i> Message on WhatsApp (+91 79038 17049)
           </a>
           <button
             onClick={() => {
@@ -291,41 +404,49 @@ export default function AppointmentBookingForm() {
   return (
     <div className="max-w-3xl mx-auto">
       {/* Tab Switcher: Consultation vs Maintenance */}
-      <div className="grid grid-cols-2 p-1.5 bg-stone-200/80 rounded-2xl mb-6 shadow-inner">
-        <button
-          type="button"
-          onClick={() => setBookingType('CONSULTATION')}
-          className={`py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 ${
-            bookingType === 'CONSULTATION'
-              ? 'bg-white text-charcoal shadow-sm'
-              : 'text-stone-600 hover:text-charcoal'
-          }`}
-        >
-          <span>✨</span>
-          <span>New Consultation & Fitting</span>
-          <span className="hidden sm:inline-block text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold">Free</span>
-        </button>
+      {showTypeSwitcher && (
+        <div className="grid grid-cols-2 p-1.5 bg-stone-200/80 rounded-2xl mb-6 shadow-inner">
+          <button
+            type="button"
+            onClick={() => setBookingType('CONSULTATION')}
+            className={`py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 ${
+              bookingType === 'CONSULTATION'
+                ? 'bg-white text-charcoal shadow-sm'
+                : 'text-stone-600 hover:text-charcoal'
+            }`}
+          >
+            <span>New Consultation &amp; Fitting</span>
+          </button>
 
-        <button
-          type="button"
-          onClick={() => setBookingType('MAINTENANCE')}
-          className={`py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 ${
-            bookingType === 'MAINTENANCE'
-              ? 'bg-white text-charcoal shadow-sm'
-              : 'text-stone-600 hover:text-charcoal'
-          }`}
-        >
-          <span>🔧</span>
-          <span>Patch Maintenance & Repair</span>
-          <span className="hidden sm:inline-block text-[10px] bg-primary/20 text-charcoal px-2 py-0.5 rounded-full font-bold">From ₹800</span>
-        </button>
-      </div>
+          <button
+            type="button"
+            onClick={() => setBookingType('MAINTENANCE')}
+            className={`py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 ${
+              bookingType === 'MAINTENANCE'
+                ? 'bg-white text-charcoal shadow-sm'
+                : 'text-stone-600 hover:text-charcoal'
+            }`}
+          >
+            <span>Patch Maintenance &amp; Repair</span>
+          </button>
+        </div>
+      )}
 
       <form onSubmit={handleSubmit} className="bg-white border border-stone-200/80 rounded-2xl p-5 sm:p-8 shadow-sm space-y-6">
         {error && (
-          <div className="p-4 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-xs sm:text-sm flex items-start gap-3">
-            <span className="text-base">⚠️</span>
-            <span>{error}</span>
+          <div className="p-4 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-xs sm:text-sm space-y-2">
+            <div>{error}</div>
+            <div>
+              Need immediate help?{' '}
+              <a
+                href="https://wa.me/917903817049"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold underline text-rose-900"
+              >
+                WhatsApp +91 79038 17049
+              </a>
+            </div>
           </div>
         )}
 
@@ -347,39 +468,68 @@ export default function AppointmentBookingForm() {
                   }`}
                 >
                   <div>
-                    <div className="text-2xl mb-1">{mode.icon}</div>
+                    <div className="mb-1.5">
+                      <i className={`bi ${mode.iconClass} text-xl text-[#8A6218]`} aria-hidden="true"></i>
+                    </div>
                     <div className="font-bold text-sm text-charcoal">{mode.name}</div>
-                    <div className="text-xs text-stone-500 mt-1 leading-relaxed">{mode.desc}</div>
                   </div>
-                  <div className="mt-3 pt-2 border-t border-stone-100 flex items-center justify-between text-xs">
-                    <span className="font-semibold text-emerald-700">100% Free</span>
-                    {consultationMode === mode.id && <span className="text-primary font-bold">✓ Selected</span>}
-                  </div>
+                  {consultationMode === mode.id && (
+                    <div className="mt-3 pt-2 border-t border-stone-100 flex items-center justify-end text-xs">
+                      <span className="text-[#8A6218] font-bold">✓ Selected</span>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
 
-            {/* If In-Studio, pick Branch */}
-            {consultationMode === 'studio' && (
-              <div className="mt-4 p-4 bg-stone-50 rounded-xl border border-stone-200/60">
-                <label className="block text-xs font-semibold text-stone-700 mb-2">
-                  Select Kolkata Branch:
-                </label>
-                <div className="grid grid-cols-3 gap-2">
-                  {BRANCHES.map(b => (
-                    <button
-                      type="button"
-                      key={b}
-                      onClick={() => setBranch(b)}
-                      className={`py-2 px-3 rounded-lg text-xs font-medium border text-center transition ${
-                        branch === b
-                          ? 'bg-charcoal text-white border-charcoal font-semibold shadow-sm'
-                          : 'bg-white text-stone-700 border-stone-200 hover:border-stone-300'
-                      }`}
-                    >
-                      {b}
-                    </button>
-                  ))}
+            {/* If Doorstep / Home Visit, capture Address, City, PIN Code */}
+            {consultationMode === 'doorstep' && (
+              <div className="mt-4 p-4 bg-stone-50 rounded-xl border border-stone-200/60 space-y-3">
+                <div className="text-xs font-semibold text-stone-700">
+                  Doorstep Visit / Delivery Address *
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-stone-700 mb-1">
+                    Complete Address (House / Flat, Street, Landmark) *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={addressLine}
+                    onChange={(e) => setAddressLine(e.target.value)}
+                    placeholder="e.g. 14/B Ripon Street, Flat 4A"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm text-charcoal bg-white focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  />
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-medium text-stone-700 mb-1">
+                      City *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={city}
+                      onChange={(e) => setCity(e.target.value)}
+                      placeholder="e.g. Kolkata"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm text-charcoal bg-white focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-stone-700 mb-1">
+                      PIN Code *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      inputMode="numeric"
+                      maxLength={6}
+                      value={pincode}
+                      onChange={(e) => setPincode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                      placeholder="6-digit PIN"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-mono text-charcoal bg-white focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                    />
+                  </div>
                 </div>
               </div>
             )}
@@ -411,15 +561,12 @@ export default function AppointmentBookingForm() {
                       }`}
                     >
                       <div>
-                        <div className="flex items-center justify-between mb-1.5">
+                        <div className="mb-1.5">
                           <span className="font-bold text-sm text-charcoal">{tier.name}</span>
-                          {tier.badge && (
-                            <span className="text-[10px] bg-stone-100 text-stone-700 font-semibold px-2 py-0.5 rounded-full border border-stone-200">
-                              {tier.badge}
-                            </span>
-                          )}
                         </div>
-                        <div className="text-xs text-stone-600 mb-2 leading-relaxed">{tier.description}</div>
+                        {tier.description && (
+                          <div className="text-xs text-stone-600 mb-2 leading-relaxed">{tier.description}</div>
+                        )}
                         
                         {/* Features included */}
                         <ul className="space-y-1 mb-3">
@@ -433,7 +580,7 @@ export default function AppointmentBookingForm() {
 
                       <div className="pt-2 border-t border-stone-100 flex items-center justify-between text-xs">
                         <span className="font-bold text-charcoal font-mono text-sm">{tier.priceDisplay}</span>
-                        <span className={`font-semibold text-xs ${isSelected ? 'text-primary font-bold' : 'text-stone-400'}`}>
+                        <span className={`font-semibold text-xs ${isSelected ? 'text-[#8A6218] font-bold' : 'text-stone-400'}`}>
                           {isSelected ? '✓ Selected' : 'Select'}
                         </span>
                       </div>
@@ -441,6 +588,25 @@ export default function AppointmentBookingForm() {
                   );
                 })}
               </div>
+
+              {/* Standalone Add-On Only option */}
+              <button
+                type="button"
+                onClick={() => setSelectedServiceId('addon-only')}
+                className={`mt-3 w-full p-3.5 rounded-xl border-2 text-left transition flex items-center justify-between text-xs ${
+                  isAddonOnly
+                    ? 'border-primary bg-primary/5 shadow-sm'
+                    : 'border-stone-200 hover:border-stone-300 bg-white'
+                }`}
+              >
+                <div>
+                  <div className="font-bold text-charcoal">A La Carte Add-On Only (No Full Maintenance Tier)</div>
+                  <div className="text-[11px] text-stone-500">Pick only quick fixes below (e.g., Front Hairline Touch-Up ₹300 – ₹400)</div>
+                </div>
+                <span className={`font-semibold shrink-0 ml-3 ${isAddonOnly ? 'text-[#8A6218] font-bold' : 'text-stone-400'}`}>
+                  {isAddonOnly ? '✓ Selected' : 'Select'}
+                </span>
+              </button>
             </div>
 
             {/* Optional A La Carte Add-ons */}
@@ -481,29 +647,6 @@ export default function AppointmentBookingForm() {
                 })}
               </div>
             </div>
-
-            {/* Branch for maintenance */}
-            <div className="p-4 bg-stone-50 rounded-xl border border-stone-200/60">
-              <label className="block text-xs font-semibold text-stone-700 mb-2">
-                Service Location:
-              </label>
-              <div className="grid grid-cols-3 gap-2">
-                {BRANCHES.map(b => (
-                  <button
-                    type="button"
-                    key={b}
-                    onClick={() => setBranch(b)}
-                    className={`py-2 px-3 rounded-lg text-xs font-medium border text-center transition ${
-                      branch === b
-                        ? 'bg-charcoal text-white border-charcoal font-semibold shadow-sm'
-                        : 'bg-white text-stone-700 border-stone-200 hover:border-stone-300'
-                    }`}
-                  >
-                    {b}
-                  </button>
-                ))}
-              </div>
-            </div>
           </div>
         )}
 
@@ -528,6 +671,11 @@ export default function AppointmentBookingForm() {
               />
               {loadingSlots && (
                 <div className="text-[11px] text-stone-400 mt-1">Checking slot availability...</div>
+              )}
+              {slotError && !loadingSlots && (
+                <div className="text-[11px] text-amber-700 mt-1">
+                  Live slot check unavailable — you can still submit or WhatsApp +91 79038 17049.
+                </div>
               )}
             </div>
 
@@ -569,9 +717,6 @@ export default function AppointmentBookingForm() {
                   })}
                 </div>
               )}
-              <p className="text-[11px] text-stone-500 mt-2">
-                *Multiple bookings per slot are permitted unless manually closed by studio admin.
-              </p>
             </div>
           </div>
         </div>
@@ -659,14 +804,16 @@ export default function AppointmentBookingForm() {
         </div>
 
         {/* TOTAL BAR & SUBMIT BUTTON */}
-        <div className="pt-4 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div>
-            <div className="text-xs text-stone-500 uppercase font-semibold">Total Estimated Price</div>
-            <div className="text-xl font-bold font-serif text-charcoal">
-              {estimatedPriceText}
+        <div className={`pt-4 border-t border-stone-200 flex flex-col sm:flex-row items-center gap-4 ${bookingType === 'MAINTENANCE' ? 'justify-between' : 'justify-end'}`}>
+          {bookingType === 'MAINTENANCE' && (
+            <div>
+              <div className="text-xs text-stone-500 uppercase font-semibold">Total Estimated Price</div>
+              <div className="text-xl font-bold font-serif text-charcoal">
+                {estimatedPriceText}
+              </div>
+              <div className="text-[11px] text-stone-500">Pay directly at studio after service</div>
             </div>
-            <div className="text-[11px] text-stone-500">Pay directly at studio after service</div>
-          </div>
+          )}
 
           <button
             type="submit"

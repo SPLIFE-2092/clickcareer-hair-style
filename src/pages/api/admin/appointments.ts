@@ -80,11 +80,14 @@ export const GET: APIRoute = async ({ request, locals }) => {
         status: a.status,
         booking_type: a.booking_type || 'CONSULTATION',
         service_id: a.service_id,
-        service_name: a.service_name || 'Free Consultation',
-        estimated_price: a.estimated_price || 'Free',
+        service_name: a.service_name || 'Studio Consultation',
+        estimated_price: a.estimated_price || 'Included',
         addons,
         base_types: baseTypes,
         comments: a.comments,
+        address_line: a.address_line || null,
+        city: a.city || null,
+        pincode: a.pincode || null,
         created_at: a.created_at,
         updated_at: a.updated_at
       };
