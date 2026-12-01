@@ -2,6 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 export const prerender = false;
+// Hidden from public navigation; redirect direct hits back home while keeping the YouTube Shorts list preserved below.
+return Astro.redirect('/');
 
 export interface StyleGalleryItem {
   id?: string;
