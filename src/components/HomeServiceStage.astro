@@ -2,7 +2,6 @@
 import {
   CONSULTATIONS,
   MAINTENANCE_TIERS,
-  SERVICE_ADDONS,
 } from '../data/services';
 ---
 
@@ -13,11 +12,11 @@ import {
 >
   <div class="container mx-auto px-4 sm:px-6 md:px-10 max-w-6xl mb-4">
     <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#1C1C1C]">
-      Consultations, Maintenance &amp; Studio Add-Ons
+      Consultations &amp; Maintenance
     </h2>
     <p class="text-xs sm:text-sm text-stone-600 mt-1">
       <span class="md:hidden">Swipe left or right inside each category to compare services.</span>
-      <span class="hidden md:inline">Scroll down to explore fittings, maintenance tiers, and quick fixes horizontally.</span>
+      <span class="hidden md:inline">Scroll down to explore fittings and maintenance tiers horizontally.</span>
     </p>
   </div>
 
@@ -137,60 +136,6 @@ import {
             </article>
           );
         })}
-      </div>
-    </div>
-
-    <!-- A La Carte Add-Ons -->
-    <div class="service-chapter w-full md:w-max shrink-0 space-y-3">
-      <div class="border-b border-stone-300 pb-2">
-        <h3 class="font-serif text-lg sm:text-xl font-bold text-[#1C1C1C]">
-          A La Carte Add-Ons
-        </h3>
-      </div>
-
-      <div class="service-swipe-row flex flex-row gap-4 items-stretch overflow-x-auto md:overflow-visible pb-2 md:pb-0 snap-x snap-mandatory">
-        {SERVICE_ADDONS.map((addon) => (
-          <article class="service-flip-card snap-start w-[285px] sm:w-[320px] lg:w-[340px] shrink-0 bg-white border border-stone-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="flex items-start justify-between gap-2">
-                <h4 class="font-serif text-base font-bold text-[#1C1C1C] leading-snug">
-                  <a href={`/services/${addon.id}`} class="hover:text-[#8A6218] transition-colors">
-                    {addon.name}
-                  </a>
-                </h4>
-                <span class="font-mono text-xs font-bold text-[#1C1C1C] shrink-0">
-                  {addon.priceDisplay}
-                </span>
-              </div>
-              {addon.description && (
-                <p class="mt-2 text-xs text-stone-700 leading-relaxed">
-                  {addon.description}
-                </p>
-              )}
-              <div class="mt-3 pt-3 border-t border-stone-100">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-stone-600 mb-1.5">
-                  What's Included
-                </div>
-                <ul class="space-y-1">
-                  {addon.includedFeatures.map((feat) => (
-                    <li class="text-xs text-stone-700 flex items-start gap-2">
-                      <span class="text-[#8A6218] font-bold shrink-0" aria-hidden="true">•</span>
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-            <div class="mt-4 pt-3 border-t border-stone-100">
-              <a
-                href={`/services/${addon.id}`}
-                class="inline-flex items-center justify-center w-full py-2.5 px-4 rounded-xl bg-stone-100 hover:bg-[#1C1C1C] text-[#1C1C1C] hover:text-[#FAF8F5] text-xs font-bold transition-colors"
-              >
-                View &amp; Book Add-On →
-              </a>
-            </div>
-          </article>
-        ))}
       </div>
     </div>
 

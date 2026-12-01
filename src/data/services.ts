@@ -1,7 +1,7 @@
 export interface ServiceItem {
   id: string;
   name: string;
-  category: 'consultation' | 'maintenance' | 'addon';
+  category: 'consultation' | 'maintenance';
   priceDisplay: string;
   minPrice: number;
   maxPrice: number;
@@ -167,81 +167,15 @@ export const MAINTENANCE_TIERS: ServiceItem[] = [
   }
 ];
 
-export const SERVICE_ADDONS: ServiceItem[] = [
-  {
-    id: 'addon-haircut',
-    name: 'Natural Side & Back Haircut / Blending',
-    category: 'addon',
-    priceDisplay: '₹200 – ₹300',
-    minPrice: 200,
-    maxPrice: 300,
-    description: 'Fade or taper cut of bio hair to seamlessly transition with hair system.',
-    includedFeatures: ['Scissor & clipper blending', 'Natural taper/fade finish']
-  },
-  {
-    id: 'addon-touchup',
-    name: 'Front Hairline Touch-Up Between Visits',
-    category: 'addon',
-    priceDisplay: '₹300 – ₹400',
-    minPrice: 300,
-    maxPrice: 400,
-    description: 'Quick re-gluing or fresh front contour tape without taking off the whole patch.',
-    includedFeatures: ['Solvent clean front 1-inch lace', 'Fresh sweat-resistant front hairline adhesive']
-  },
-  {
-    id: 'addon-grey-blend',
-    name: 'Grey Hair Blending / Side Dye',
-    category: 'addon',
-    priceDisplay: '₹400 – ₹600',
-    minPrice: 400,
-    maxPrice: 600,
-    description: 'Ammonia-free touch up of natural sideburns or temples to match hair patch tone.',
-    includedFeatures: ['Non-staining ammonia-free dye', 'Even grey percentage blending']
-  },
-  {
-    id: 'addon-kit',
-    name: 'At-Home Emergency Maintenance Kit',
-    category: 'addon',
-    priceDisplay: '₹500 – ₹1,200',
-    minPrice: 500,
-    maxPrice: 1200,
-    description: 'Roll of ultra-hold contour tape, C-22 solvent spray & scalp cleansing wipes.',
-    includedFeatures: ['C-22 citrus release mini-bottle', 'Medical-grade no-shine tape roll', 'Scalp protector wipe']
-  }
-];
-
-export const COMMON_USER_PROBLEMS = [
-  {
-    title: 'Sweat, Itching & Scalp Odour',
-    solution: 'Tier 3 Scalp Detox unclogs pores with anti-fungal botanical treatments and replaces damp adhesive with breathable medical-grade bonding.'
-  },
-  {
-    title: 'Lifting Front Hairline Between Studio Visits',
-    solution: 'Our Front Hairline Touch-Up (₹300 – ₹400) or At-Home Kit allows quick 5-minute fixes without disturbing your main perimeter bond.'
-  },
-  {
-    title: 'Dry, Frizzy or Sun-Faded Hair',
-    solution: 'Tier 5 Hair Color & Keratin Makeover restores natural black/brown tones and infuses lost protein so the patch hair shines just like your own.'
-  },
-  {
-    title: 'Patch Shedding & Visible Bald Spots',
-    solution: 'Tier 6 Hand-Venting reconstructs thinning crowns or hairlines by hand-knotting authentic human hair, extending patch life by 6–12 months.'
-  }
-];
-
 export const ALL_SERVICES: ServiceItem[] = [
   ...CONSULTATIONS,
-  ...MAINTENANCE_TIERS,
-  ...SERVICE_ADDONS
+  ...MAINTENANCE_TIERS
 ];
 
 export function getServiceBookingHref(service: ServiceItem): string {
   if (service.category === 'consultation') {
     const mode = service.id.replace('consult-', '');
     return `/book-appointment?mode=${encodeURIComponent(mode)}#booking-form`;
-  }
-  if (service.category === 'addon') {
-    return `/book-appointment?type=maintenance&addon=${encodeURIComponent(service.id)}#booking-form`;
   }
   return `/book-appointment?type=maintenance&tier=${encodeURIComponent(service.id)}#booking-form`;
 }

@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import type { D1Database } from '@cloudflare/workers-types';
-import { CONSULTATIONS, MAINTENANCE_TIERS, SERVICE_ADDONS } from '../../data/services';
+import { CONSULTATIONS, MAINTENANCE_TIERS } from '../../data/services';
 
 export const prerender = false;
 
@@ -155,8 +155,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       city,
       pincode,
       bookingType = 'CONSULTATION', // 'CONSULTATION' | 'MAINTENANCE'
-      serviceId,
-      addons = []
+      serviceId
     } = body;
 
     // Server-side Validations
@@ -260,62 +259,23 @@ export const POST: APIRoute = async ({ request, locals }) => {
     // Resolve Service Details & Price Estimates
     let selectedServiceName = '';
     let estimatedPriceDisplay = 'Included';
-    let validatedAddons: { id: string; name: string; priceDisplay: string }[] = [];
 
     if (bookingType === 'MAINTENANCE') {
       const matchedTier = serviceId ? MAINTENANCE_TIERS.find(t => t.id === serviceId) : undefined;
-      const matchedAddon = !matchedTier && serviceId ? SERVICE_ADDONS.find(a => a.id === serviceId) : undefined;
-      const isAddonOnly = serviceId === 'addon-only';
 
-      if (serviceId && !matchedTier && !matchedAddon && !isAddonOnly) {
+      if (serviceId && !matchedTier) {
         return new Response(JSON.stringify({
           success: false,
-          error: 'Selected maintenance service or add-on was not found.'
+          error: 'Selected maintenance service was not found.'
         }), {
           status: 400,
           headers: { 'Content-Type': 'application/json' }
         });
       }
 
-      const uniqueAddonIds = Array.from(new Set(Array.isArray(addons) ? addons : [])).filter(
-        (id) => !matchedAddon || id !== matchedAddon.id
-      );
-      const addonObjs = uniqueAddonIds
-        .map(id => SERVICE_ADDONS.find(a => a.id === id))
-        .filter((a): a is NonNullable<typeof a> => Boolean(a));
-
-      if (isAddonOnly && addonObjs.length === 0) {
-        return new Response(JSON.stringify({
-          success: false,
-          error: 'Please select a maintenance tier or at least one add-on.'
-        }), {
-          status: 400,
-          headers: { 'Content-Type': 'application/json' }
-        });
-      }
-
-      const primaryTier = !matchedAddon && !isAddonOnly ? (matchedTier || MAINTENANCE_TIERS[1]) : undefined;
-      const allAddonsForRecord = matchedAddon ? [matchedAddon, ...addonObjs] : addonObjs;
-
-      validatedAddons = allAddonsForRecord.map(a => ({
-        id: a.id,
-        name: a.name,
-        priceDisplay: a.priceDisplay
-      }));
-
-      if (primaryTier) {
-        selectedServiceName = primaryTier.name;
-      } else if (matchedAddon) {
-        selectedServiceName = matchedAddon.name;
-      } else {
-        selectedServiceName = addonObjs.length === 1 ? addonObjs[0].name : 'A La Carte Hair Care Add-Ons';
-      }
-
-      const minTotal = (primaryTier?.minPrice || 0) + allAddonsForRecord.reduce((acc, a) => acc + a.minPrice, 0);
-      const maxTotal = (primaryTier?.maxPrice || 0) + allAddonsForRecord.reduce((acc, a) => acc + a.maxPrice, 0);
-      estimatedPriceDisplay = minTotal === maxTotal
-        ? `₹${minTotal.toLocaleString('en-IN')}`
-        : `₹${minTotal.toLocaleString('en-IN')} – ₹${maxTotal.toLocaleString('en-IN')}`;
+      const primaryTier = matchedTier || MAINTENANCE_TIERS[1];
+      selectedServiceName = primaryTier.name;
+      estimatedPriceDisplay = primaryTier.priceDisplay;
     } else {
       const matchedConsultation = CONSULTATIONS.find(c => c.id === serviceId) || CONSULTATIONS[0];
       selectedServiceName = matchedConsultation.name;
@@ -368,7 +328,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       bookingType,
       serviceId || null,
       selectedServiceName,
-      JSON.stringify(validatedAddons),
+      '[]',
       estimatedPriceDisplay
     ).run();
 
@@ -382,9 +342,6 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     if (botToken && adminChatId) {
       const typeLabel = bookingType === 'MAINTENANCE' ? '🔧 *Patch Maintenance & Repair*' : '✨ *New Consultation & Fitting*';
-      const addonText = validatedAddons.length > 0
-        ? `\n*Add-ons:* ${validatedAddons.map(a => a.name).join(', ')}`
-        : '';
       const baseText = selectedBases.length > 0
         ? `\n*Interested Bases:* ${selectedBases.join(', ')}`
         : '';
@@ -406,7 +363,6 @@ export const POST: APIRoute = async ({ request, locals }) => {
         `*Mobile:* ${formattedMobile}` +
         addressText +
         baseText +
-        addonText +
         (comments ? `\n*Notes:*\n${comments.trim().slice(0, 300)}` : '') +
         `\n━━━━━━━━━━━━━━━━━━\n` +
         `👉 [Click to WhatsApp Customer](https://wa.me/91${mobileDigits}?text=${encodeURIComponent(`Hi ${fullName.trim()}, Custom Hair Studio here regarding your appointment ${appointmentNumber} on ${visitDate} at ${visitTime.trim()} (${branchName}). Looking forward to seeing you!`)}`;

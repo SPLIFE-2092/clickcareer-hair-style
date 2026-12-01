@@ -3,8 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import {
   CONSULTATIONS,
-  MAINTENANCE_TIERS,
-  SERVICE_ADDONS
+  MAINTENANCE_TIERS
 } from '../data/services';
 
 if (typeof window !== 'undefined') {
@@ -38,7 +37,6 @@ export interface AppointmentBookingFormProps {
   initialBookingType?: 'CONSULTATION' | 'MAINTENANCE';
   initialMode?: 'studio' | 'online' | 'doorstep';
   initialServiceId?: string;
-  initialAddons?: string[];
   showTypeSwitcher?: boolean;
 }
 
@@ -74,30 +72,23 @@ export default function AppointmentBookingForm({
   initialBookingType = 'CONSULTATION',
   initialMode = 'studio',
   initialServiceId,
-  initialAddons = [],
   showTypeSwitcher = true,
 }: AppointmentBookingFormProps) {
-  const isInitialAddon = Boolean(initialServiceId && initialServiceId.startsWith('addon-'));
-  const resolvedInitialServiceId = isInitialAddon
-    ? 'addon-only'
-    : initialServiceId ||
-      (initialBookingType === 'MAINTENANCE'
-        ? 'maint-tier-2'
-        : initialMode === 'online'
-        ? 'consult-online'
-        : initialMode === 'doorstep'
-        ? 'consult-doorstep'
-        : 'consult-studio');
-  const resolvedInitialAddons = isInitialAddon && initialServiceId
-    ? Array.from(new Set([initialServiceId, ...initialAddons]))
-    : initialAddons;
+  const resolvedInitialServiceId =
+    initialServiceId ||
+    (initialBookingType === 'MAINTENANCE'
+      ? 'maint-tier-2'
+      : initialMode === 'online'
+      ? 'consult-online'
+      : initialMode === 'doorstep'
+      ? 'consult-doorstep'
+      : 'consult-studio');
 
   // Booking Type: 'CONSULTATION' vs 'MAINTENANCE'
   const [bookingType, setBookingType] = useState<'CONSULTATION' | 'MAINTENANCE'>(initialBookingType);
 
   // Selected Services
   const [selectedServiceId, setSelectedServiceId] = useState<string>(resolvedInitialServiceId);
-  const [selectedAddons, setSelectedAddons] = useState<string[]>(resolvedInitialAddons);
 
   // Customer Contact & Schedule
   const [fullName, setFullName] = useState('');
@@ -163,7 +154,7 @@ export default function AppointmentBookingForm({
         setSelectedServiceId('consult-studio');
       }
     } else {
-      if (!selectedServiceId.startsWith('maint-') && selectedServiceId !== 'addon-only') {
+      if (!selectedServiceId.startsWith('maint-')) {
         setSelectedServiceId('maint-tier-2'); // Default to Regular Monthly Service
       }
     }
@@ -177,7 +168,6 @@ export default function AppointmentBookingForm({
       const paramType = params.get('type');
       const paramTier = params.get('tier');
       const paramMode = params.get('mode');
-      const paramAddon = params.get('addon');
       const paramBase = params.get('base');
 
       if (paramMode === 'online' || paramMode === 'studio' || paramMode === 'doorstep') {
@@ -188,11 +178,6 @@ export default function AppointmentBookingForm({
         setBookingType('MAINTENANCE');
         if (paramTier) {
           setSelectedServiceId(paramTier);
-        } else if (paramAddon) {
-          setSelectedServiceId('addon-only');
-        }
-        if (paramAddon) {
-          setSelectedAddons(prev => (prev.includes(paramAddon) ? prev : [...prev, paramAddon]));
         }
       }
 
@@ -255,35 +240,15 @@ export default function AppointmentBookingForm({
   }, [visitDate, activeLocation]);
 
   // Price estimate calculation
-  const isAddonOnly = bookingType === 'MAINTENANCE' && selectedServiceId === 'addon-only';
-  const currentTier = isAddonOnly
-    ? null
-    : MAINTENANCE_TIERS.find(t => t.id === selectedServiceId) || MAINTENANCE_TIERS[1];
+  const currentTier = MAINTENANCE_TIERS.find(t => t.id === selectedServiceId) || MAINTENANCE_TIERS[1];
   const activeConsultation = CONSULTATIONS.find(c => c.id === selectedServiceId) || CONSULTATIONS[0];
-  const selectedAddonObjs = SERVICE_ADDONS.filter(a => selectedAddons.includes(a.id));
-
-  const totalMinPrice = bookingType === 'MAINTENANCE'
-    ? (currentTier?.minPrice || 0) + selectedAddonObjs.reduce((acc, item) => acc + item.minPrice, 0)
-    : 0;
-
-  const totalMaxPrice = bookingType === 'MAINTENANCE'
-    ? (currentTier?.maxPrice || 0) + selectedAddonObjs.reduce((acc, item) => acc + item.maxPrice, 0)
-    : 0;
 
   const estimatedPriceText = bookingType === 'MAINTENANCE'
-    ? (totalMinPrice === 0
-        ? 'Select an add-on or tier'
-        : totalMinPrice === totalMaxPrice
-        ? `₹${totalMinPrice.toLocaleString('en-IN')}`
-        : `₹${totalMinPrice.toLocaleString('en-IN')} – ₹${totalMaxPrice.toLocaleString('en-IN')}`)
+    ? currentTier.priceDisplay
     : activeConsultation.priceDisplay;
 
   const activeServiceLabel = bookingType === 'MAINTENANCE'
-    ? currentTier
-      ? currentTier.name
-      : selectedAddonObjs.length === 1
-      ? selectedAddonObjs[0].name
-      : 'A La Carte Hair Care Add-Ons'
+    ? currentTier.name
     : activeConsultation.name;
 
   const toggleBaseType = (base: string) => {
@@ -296,11 +261,6 @@ export default function AppointmentBookingForm({
     e.preventDefault();
     if (submittingRef.current) return;
     setError(null);
-
-    if (bookingType === 'MAINTENANCE' && isAddonOnly && selectedAddons.length === 0) {
-      setError('Please select a maintenance tier or at least one hair care add-on.');
-      return;
-    }
 
     if (bookingType === 'CONSULTATION' && consultationMode === 'doorstep') {
       if (addressLine.trim().length < 5 || city.trim().length < 2 || !/^\d{6}$/.test(pincode)) {
@@ -333,8 +293,7 @@ export default function AppointmentBookingForm({
           city: bookingType === 'CONSULTATION' && consultationMode === 'doorstep' ? city : undefined,
           pincode: bookingType === 'CONSULTATION' && consultationMode === 'doorstep' ? pincode : undefined,
           bookingType,
-          serviceId: selectedServiceId,
-          addons: selectedAddons
+          serviceId: selectedServiceId
         })
       });
 
@@ -381,14 +340,6 @@ export default function AppointmentBookingForm({
             <span className="text-stone-500 shrink-0">Service:</span>
             <span className="font-semibold text-charcoal text-right">{successData.serviceLabel}</span>
           </div>
-          {selectedAddonObjs.length > 0 && currentTier && (
-            <div className="flex justify-between border-b border-stone-200/60 pb-2 gap-4">
-              <span className="text-stone-500 shrink-0">Add-Ons:</span>
-              <span className="font-medium text-charcoal text-right">
-                {selectedAddonObjs.map(a => a.name).join(', ')}
-              </span>
-            </div>
-          )}
           <div className="flex justify-between border-b border-stone-200/60 pb-2 gap-4">
             <span className="text-stone-500 shrink-0">Date & Slot:</span>
             <span className="font-semibold text-charcoal text-right">{visitDate} at {visitTime}</span>
@@ -575,7 +526,7 @@ export default function AppointmentBookingForm({
             )}
           </div>
         ) : (
-          /* MAINTENANCE TIERS & ADD-ONS */
+          /* MAINTENANCE TIERS */
           <div className="space-y-5">
             <div>
               <div className="flex items-center justify-between mb-3">
