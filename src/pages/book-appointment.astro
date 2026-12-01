@@ -1,29 +1,38 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AppointmentBookingForm from '../components/AppointmentBookingForm';
+import ServicesRateCard from '../components/ServicesRateCard';
 
 export const prerender = false;
 ---
 
 <BaseLayout
-  title="Book Consultation & Fitting | Shamim Styles"
-  description="Book your personalized consultation or hair system fitting appointment with Shamim Styles studio branches in Ripon Street, Eliot Road, and Park Street, Kolkata."
+  title="Hair Patch Fixing & Maintenance Rate Chart | Shamim Styles Kolkata"
+  description="Book hair patch fixing, re-bonding, cleaning, scalp detox, and hair repair services in Kolkata. Check our transparent rate chart for Ripon Street, Eliot Road, and Park Street."
 >
-  <div class="pt-6 sm:pt-8 pb-12 bg-ivory min-h-screen">
+  <div class="pt-6 sm:pt-8 pb-16 bg-ivory min-h-screen">
     <div class="container mx-auto px-4 lg:px-8">
       
-      {/* Page Title: Clean title only */}
-      <div class="text-center max-w-xl mx-auto mb-6 sm:mb-7">
-        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">
-          Book Consultation & Fitting
+      {/* Header */}
+      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-primary bg-charcoal px-3 py-1 rounded-full shadow-sm">
+          Kolkata Studio Appointments
+        </span>
+        <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-charcoal mt-3">
+          Book Consultation & Patch Service
         </h1>
-        <p class="text-xs sm:text-sm text-stone-500 mt-2">
-          Choose between an Online Video Consultation (from home) or an In-Studio Visit at our Kolkata branches.
+        <p class="text-xs sm:text-sm text-stone-600 mt-2.5 max-w-lg mx-auto leading-relaxed">
+          Select between free trials & new fittings or routine maintenance, scalp detox, and hair repair at our Kolkata studio branches.
         </p>
       </div>
 
       <!-- React Island Form -->
-      <AppointmentBookingForm client:load />
+      <div id="booking-form" class="scroll-mt-6">
+        <AppointmentBookingForm client:load />
+      </div>
+
+      <!-- Full Service & Maintenance Rate Card -->
+      <ServicesRateCard client:visible />
 
     </div>
   </div>

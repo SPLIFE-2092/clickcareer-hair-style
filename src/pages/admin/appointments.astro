@@ -1,0 +1,10 @@
+---
+import AdminLayout from '../../components/admin/AdminLayout.astro';
+import AppointmentManager from '../../components/admin/AppointmentManager';
+
+export const prerender = false;
+---
+
+<AdminLayout title="Appointments & Slot Capacity" activeNav="appointments">
+  <AppointmentManager client:load />
+</AdminLayout>

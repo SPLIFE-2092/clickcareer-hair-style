@@ -4,7 +4,7 @@ import { verifyAdminSession } from '../../lib/admin-auth';
 
 interface Props {
   title: string;
-  activeNav?: 'dashboard' | 'products' | 'orders' | 'coupons';
+  activeNav?: 'dashboard' | 'products' | 'orders' | 'coupons' | 'appointments';
 }
 
 export const prerender = false;
@@ -76,6 +76,20 @@ if (!isAuthed) {
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
             </svg>
             <span>Orders</span>
+          </a>
+
+          <a
+            href="/admin/appointments"
+            class={`flex items-center space-x-3 px-4 py-3 rounded-xl transition ${
+              activeNav === 'appointments'
+                ? 'bg-primary text-charcoal font-bold shadow-sm'
+                : 'text-stone-300 hover:bg-stone-800 hover:text-white'
+            }`}
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+            <span>Appointments</span>
           </a>
 
           <a

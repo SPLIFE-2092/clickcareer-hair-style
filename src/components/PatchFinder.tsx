@@ -83,7 +83,7 @@ const CATALOG_MATCHES: Record<string, any[]> = {
       base: 'Lace',
       price: 9499,
       slug: 'lace-frontal-hair-piece-for-natural-front-hairline-receding-hairline',
-      image: 'https://pub-cdc5eadba4b94456b09df7989db8f135.r2.dev/products/2026/01/1.png',
+      image: 'https://media.clickcareer.in/products/2026/01/1.png',
       why: 'Featherlight undetectable front hairline design ideal for receding temples and hot weather.'
     },
     {
@@ -92,7 +92,7 @@ const CATALOG_MATCHES: Record<string, any[]> = {
       base: 'Lace',
       price: 14999,
       slug: 'full-french-lace-hair-patch-durable-and-thicker',
-      image: 'https://pub-cdc5eadba4b94456b09df7989db8f135.r2.dev/products/2022/04/30946CE3-9B2A-40E6-B74D-3AAC33593DD8.jpg',
+      image: 'https://media.clickcareer.in/products/2022/04/30946CE3-9B2A-40E6-B74D-3AAC33593DD8.jpg',
       why: 'Maximum breathability for Indian weather with reinforced honeycomb French lace mesh.'
     },
     {
@@ -101,7 +101,7 @@ const CATALOG_MATCHES: Record<string, any[]> = {
       base: 'Lace',
       price: 14999,
       slug: 'swiss-lace-q6-hair-patch-finer-softer-and-thiner',
-      image: 'https://pub-cdc5eadba4b94456b09df7989db8f135.r2.dev/products/2022/04/D81B5E3C-2E49-4990-BC8D-705EC4B5DE53.jpeg',
+      image: 'https://media.clickcareer.in/products/2022/04/D81B5E3C-2E49-4990-BC8D-705EC4B5DE53.jpeg',
       why: 'Best of both worlds: ultra-fine Swiss lace top with easy tape cleaning PU perimeter.'
     }
   ],
@@ -112,7 +112,7 @@ const CATALOG_MATCHES: Record<string, any[]> = {
       base: 'Skin',
       price: 12999,
       slug: 'australian-pu-thin-front-line-hair-patch',
-      image: 'https://pub-cdc5eadba4b94456b09df7989db8f135.r2.dev/products/2022/04/88173FF7-CAC7-4D87-8C4B-5EF95342767A.jpeg',
+      image: 'https://media.clickcareer.in/products/2022/04/88173FF7-CAC7-4D87-8C4B-5EF95342767A.jpeg',
       why: 'Translucent skin membrane suctions securely to scalp with natural front hairline definition.'
     },
     {
@@ -121,7 +121,7 @@ const CATALOG_MATCHES: Record<string, any[]> = {
       base: 'Skin',
       price: 17999,
       slug: 'polyfuse-hair-patch-skin-hair-system-0-08mm',
-      image: 'https://pub-cdc5eadba4b94456b09df7989db8f135.r2.dev/products/2022/04/61j2T0uVtYL._SL1000_.jpg',
+      image: 'https://media.clickcareer.in/products/2022/04/61j2T0uVtYL._SL1000_.jpg',
       why: '0.08mm durable skin base for athletes, swimmers, and quick home tape cleaning.'
     },
     {
@@ -130,7 +130,7 @@ const CATALOG_MATCHES: Record<string, any[]> = {
       base: 'Skin',
       price: 24999,
       slug: 'paper-thin-poly-or-skin-base-unit-0-03-mm',
-      image: 'https://pub-cdc5eadba4b94456b09df7989db8f135.r2.dev/products/2024/06/unnamed-2.jpg',
+      image: 'https://media.clickcareer.in/products/2024/06/unnamed-2.jpg',
       why: '0.03mm ultra-thin skin melts into your scalp with zero visible edges.'
     }
   ],
@@ -141,7 +141,7 @@ const CATALOG_MATCHES: Record<string, any[]> = {
       base: 'Monofilament',
       price: 7999,
       slug: 'golden-hair-mono-hair-patch',
-      image: 'https://pub-cdc5eadba4b94456b09df7989db8f135.r2.dev/products/2024/05/09E3316D-FE88-4614-B90F-9D6E0230A152-scaled.jpeg',
+      image: 'https://media.clickcareer.in/products/2024/05/09E3316D-FE88-4614-B90F-9D6E0230A152-scaled.jpeg',
       why: 'High-durability monofilament mesh engineered for active routines and daily wear longevity.'
     },
     {
@@ -150,7 +150,7 @@ const CATALOG_MATCHES: Record<string, any[]> = {
       base: 'Monofilament',
       price: 8999,
       slug: 'black-rose-hair-patch',
-      image: 'https://pub-cdc5eadba4b94456b09df7989db8f135.r2.dev/products/2023/09/unnamed-scaled.jpg',
+      image: 'https://media.clickcareer.in/products/2023/09/unnamed-scaled.jpg',
       why: 'Toughest mesh construction. Withstands daily brushing, helmet friction, and 10–14 months wear.'
     },
     {
@@ -159,7 +159,7 @@ const CATALOG_MATCHES: Record<string, any[]> = {
       base: 'Monofilament',
       price: 11999,
       slug: 'b-m-w-hair-patch',
-      image: 'https://pub-cdc5eadba4b94456b09df7989db8f135.r2.dev/products/2022/04/2B4C7882-7765-4557-8AA4-AED58EBC6E0E-scaled.jpeg',
+      image: 'https://media.clickcareer.in/products/2022/04/2B4C7882-7765-4557-8AA4-AED58EBC6E0E-scaled.jpeg',
       why: 'Heavy-duty center mesh with polyurethane border for robust adhesive hold.'
     }
   ]

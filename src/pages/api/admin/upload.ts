@@ -59,7 +59,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     await mediaBucket.put(key, arrayBuffer, {
       httpMetadata: {
-        contentType: file.type
+        contentType: file.type,
+        cacheControl: 'public, max-age=31536000, immutable'
       }
     });
 
