@@ -1,9 +1,38 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { gsap } from 'gsap';
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import {
   CONSULTATIONS,
   MAINTENANCE_TIERS,
   SERVICE_ADDONS
 } from '../data/services';
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollToPlugin);
+}
+
+function scrollToNextSection(targetSelector: string) {
+  const target = document.querySelector<HTMLElement>(targetSelector);
+  if (!target) return;
+
+  const headerOffset = window.innerWidth < 768 ? 84 : 48;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const y = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+    window.scrollTo({ top: y });
+    return;
+  }
+
+  gsap.to(window, {
+    duration: 0.65,
+    scrollTo: {
+      y: target,
+      offsetY: headerOffset,
+      autoKill: true,
+    },
+    ease: 'power3.out',
+  });
+}
 
 export interface AppointmentBookingFormProps {
   initialBookingType?: 'CONSULTATION' | 'MAINTENANCE';
@@ -92,6 +121,20 @@ export default function AppointmentBookingForm({
   // Submission state
   const [loading, setLoading] = useState(false);
   const submittingRef = useRef(false);
+  const scrollTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (scrollTimerRef.current !== null) window.clearTimeout(scrollTimerRef.current);
+    };
+  }, []);
+
+  const scheduleScroll = (targetSelector: string) => {
+    if (scrollTimerRef.current !== null) window.clearTimeout(scrollTimerRef.current);
+    scrollTimerRef.current = window.setTimeout(() => {
+      scrollToNextSection(targetSelector);
+    }, 120);
+  };
   const [error, setError] = useState<string | null>(null);
   const [successData, setSuccessData] = useState<{
     appointmentNumber: string;
@@ -242,12 +285,6 @@ export default function AppointmentBookingForm({
       ? selectedAddonObjs[0].name
       : 'A La Carte Hair Care Add-Ons'
     : activeConsultation.name;
-
-  const toggleAddon = (addonId: string) => {
-    setSelectedAddons(prev =>
-      prev.includes(addonId) ? prev.filter(id => id !== addonId) : [...prev, addonId]
-    );
-  };
 
   const toggleBaseType = (base: string) => {
     setSelectedBases(prev =>
@@ -454,27 +491,30 @@ export default function AppointmentBookingForm({
         {bookingType === 'CONSULTATION' ? (
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">
-              1. Choose Consultation Type
+              Choose Consultation Type
             </label>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div id="step-consultation-type" className="grid grid-cols-3 gap-2 sm:gap-3">
               {CONSULTATION_MODES.map((mode) => (
                 <div
                   key={mode.id}
-                  onClick={() => setConsultationMode(mode.id as any)}
-                  className={`p-4 rounded-xl border-2 cursor-pointer transition text-left flex flex-col justify-between ${
+                  onClick={() => {
+                    setConsultationMode(mode.id as any);
+                    scheduleScroll(mode.id === 'doorstep' ? '#step-doorstep-address' : '#step-date-slot');
+                  }}
+                  className={`p-2.5 sm:p-4 rounded-xl border-2 cursor-pointer transition text-left flex flex-col justify-between ${
                     consultationMode === mode.id
                       ? 'border-primary bg-primary/5 shadow-sm'
                       : 'border-stone-200 hover:border-stone-300 bg-white'
                   }`}
                 >
                   <div>
-                    <div className="mb-1.5">
-                      <i className={`bi ${mode.iconClass} text-xl text-[#8A6218]`} aria-hidden="true"></i>
+                    <div className="mb-1 sm:mb-1.5">
+                      <i className={`bi ${mode.iconClass} text-lg sm:text-xl text-[#8A6218]`} aria-hidden="true"></i>
                     </div>
-                    <div className="font-bold text-sm text-charcoal">{mode.name}</div>
+                    <div className="font-bold text-xs sm:text-sm leading-snug text-charcoal">{mode.name}</div>
                   </div>
                   {consultationMode === mode.id && (
-                    <div className="mt-3 pt-2 border-t border-stone-100 flex items-center justify-end text-xs">
+                    <div className="mt-2 pt-1.5 sm:mt-3 sm:pt-2 border-t border-stone-100 flex items-center justify-end text-[11px] sm:text-xs">
                       <span className="text-[#8A6218] font-bold">✓ Selected</span>
                     </div>
                   )}
@@ -484,7 +524,7 @@ export default function AppointmentBookingForm({
 
             {/* If Doorstep / Home Visit, capture Address, City, PIN Code */}
             {consultationMode === 'doorstep' && (
-              <div className="mt-4 p-4 bg-stone-50 rounded-xl border border-stone-200/60 space-y-3">
+              <div id="step-doorstep-address" className="mt-4 p-4 bg-stone-50 rounded-xl border border-stone-200/60 space-y-3">
                 <div className="text-xs font-semibold text-stone-700">
                   Doorstep Visit / Delivery Address *
                 </div>
@@ -540,7 +580,7 @@ export default function AppointmentBookingForm({
             <div>
               <div className="flex items-center justify-between mb-3">
                 <label className="block text-xs font-bold uppercase tracking-wider text-stone-500">
-                  1. Select Fixing & Maintenance Service Tier
+                  Select Fixing & Maintenance Service Tier
                 </label>
                 <span className="text-xs font-mono font-bold text-charcoal bg-stone-100 px-2 py-1 rounded-md">
                   Est: {estimatedPriceText}
@@ -553,7 +593,10 @@ export default function AppointmentBookingForm({
                   return (
                     <div
                       key={tier.id}
-                      onClick={() => setSelectedServiceId(tier.id)}
+                      onClick={() => {
+                        setSelectedServiceId(tier.id);
+                        scheduleScroll('#step-date-slot');
+                      }}
                       className={`p-4 rounded-xl border-2 cursor-pointer transition flex flex-col justify-between ${
                         isSelected
                           ? 'border-primary bg-primary/5 shadow-sm'
@@ -588,72 +631,14 @@ export default function AppointmentBookingForm({
                   );
                 })}
               </div>
-
-              {/* Standalone Add-On Only option */}
-              <button
-                type="button"
-                onClick={() => setSelectedServiceId('addon-only')}
-                className={`mt-3 w-full p-3.5 rounded-xl border-2 text-left transition flex items-center justify-between text-xs ${
-                  isAddonOnly
-                    ? 'border-primary bg-primary/5 shadow-sm'
-                    : 'border-stone-200 hover:border-stone-300 bg-white'
-                }`}
-              >
-                <div>
-                  <div className="font-bold text-charcoal">A La Carte Add-On Only (No Full Maintenance Tier)</div>
-                  <div className="text-[11px] text-stone-500">Pick only quick fixes below (e.g., Front Hairline Touch-Up ₹300 – ₹400)</div>
-                </div>
-                <span className={`font-semibold shrink-0 ml-3 ${isAddonOnly ? 'text-[#8A6218] font-bold' : 'text-stone-400'}`}>
-                  {isAddonOnly ? '✓ Selected' : 'Select'}
-                </span>
-              </button>
-            </div>
-
-            {/* Optional A La Carte Add-ons */}
-            <div className="pt-2">
-              <label className="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">
-                Optional A La Carte Add-Ons
-              </label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {SERVICE_ADDONS.map((addon) => {
-                  const isChecked = selectedAddons.includes(addon.id);
-                  return (
-                    <div
-                      key={addon.id}
-                      onClick={() => toggleAddon(addon.id)}
-                      className={`p-3 rounded-xl border cursor-pointer transition flex items-center justify-between text-xs ${
-                        isChecked
-                          ? 'border-emerald-600 bg-emerald-50/50 text-charcoal'
-                          : 'border-stone-200 hover:border-stone-300 text-stone-700 bg-white'
-                      }`}
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <input
-                          type="checkbox"
-                          checked={isChecked}
-                          onChange={() => {}}
-                          className="w-4 h-4 text-emerald-600 rounded border-stone-300 focus:ring-emerald-500"
-                        />
-                        <div>
-                          <div className="font-semibold text-charcoal">{addon.name}</div>
-                          <div className="text-[11px] text-stone-500">{addon.description}</div>
-                        </div>
-                      </div>
-                      <div className="font-mono font-bold text-stone-800 text-right ml-2 shrink-0">
-                        {addon.priceDisplay}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
             </div>
           </div>
         )}
 
         {/* STEP 2: DATE & TIME PICKER WITH LIVE SLOT STATUS */}
-        <div className="pt-2 border-t border-stone-100">
+        <div id="step-date-slot" className="pt-2 border-t border-stone-100">
           <label className="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">
-            2. Preferred Date & Time Slot
+            Preferred Date & Time Slot
           </label>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -699,7 +684,10 @@ export default function AppointmentBookingForm({
                         type="button"
                         key={slot}
                         disabled={isClosed}
-                        onClick={() => setVisitTime(slot)}
+                        onClick={() => {
+                          setVisitTime(slot);
+                          scheduleScroll(bookingType === 'CONSULTATION' ? '#step-base-types' : '#step-customer-details');
+                        }}
                         className={`py-2 px-2.5 rounded-lg text-xs font-medium border text-center transition relative ${
                           isClosed
                             ? 'bg-stone-100 text-stone-400 border-stone-200 cursor-not-allowed line-through'
@@ -723,9 +711,9 @@ export default function AppointmentBookingForm({
 
         {/* STEP 3: BASE TYPE INTEREST (OPTIONAL) */}
         {bookingType === 'CONSULTATION' && (
-          <div className="pt-2 border-t border-stone-100">
+          <div id="step-base-types" className="pt-2 border-t border-stone-100">
             <label className="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">
-              3. Hair Patch Base Constructions You'd Like to Inspect (Optional)
+              Hair Patch Base Constructions You'd Like to Inspect (Optional)
             </label>
             <div className="flex flex-wrap gap-2">
               {BASE_TYPES.map(base => {
@@ -750,9 +738,9 @@ export default function AppointmentBookingForm({
         )}
 
         {/* STEP 4: CONTACT INFORMATION */}
-        <div className="pt-2 border-t border-stone-100">
+        <div id="step-customer-details" className="pt-2 border-t border-stone-100">
           <label className="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">
-            {bookingType === 'CONSULTATION' ? '4.' : '3.'} Customer Details & Confirmation
+            Customer Details & Confirmation
           </label>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">

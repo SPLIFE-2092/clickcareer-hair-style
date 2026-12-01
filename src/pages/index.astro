@@ -1,31 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeServiceStage from '../components/HomeServiceStage.astro';
-import { getReviews } from '../lib/db';
-import { getCustomerSession } from '../lib/customer-auth';
 import { AUTHENTIC_REVIEWS } from '../data/reviews';
 
 export const prerender = false;
 
-const runtimeEnv = (Astro.locals as any).runtime?.env || {};
-const reviews = await getReviews(runtimeEnv.DB);
-
 const featuredReviews = AUTHENTIC_REVIEWS.filter(r => r.is_featured);
-const otherReviews = AUTHENTIC_REVIEWS.filter(r => !r.is_featured);
-
-const session = await getCustomerSession(Astro.request, runtimeEnv.DB);
-const customer = session?.customer || null;
 
 const HERO_SERVICE_CTAS = [
-  { label: 'Studio Visit', href: '/services/consult-studio' },
-  { label: 'Doorstep Delivery', href: '/services/consult-doorstep' },
-  { label: 'Hair Care', href: '/services/hair-care' },
+  { label: 'Studio Visit', href: '/services/consult-studio', animClass: 'cta-studio' },
+  { label: 'Doorstep Delivery', href: '/services/consult-doorstep', animClass: 'cta-doorstep' },
+  { label: 'Hair Care', href: '/services/hair-care', animClass: 'cta-haircare' },
 ];
 ---
 
 <BaseLayout>
   <!-- HERO SECTION: Framed Luxury Call-to-Buy Layout -->
-  <section id="hero-section" class="relative w-full bg-[#1C1C1C] overflow-hidden border-b-[6px] border-[#D4A04E] select-none py-8 lg:py-12">
+  <section id="hero-section" class="relative w-full bg-[#1C1C1C] overflow-hidden border-b-[6px] border-[#D4A04E] py-8 lg:py-12">
     <!-- Subtle warm ambient lighting -->
     <div class="absolute -top-32 -left-32 w-96 h-96 bg-[#D4A04E]/15 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-[#c12828]/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -34,8 +25,9 @@ const HERO_SERVICE_CTAS = [
       <div class="max-w-3xl flex flex-col justify-center text-left">
           
           <!-- 1. Single Bold Headline -->
-          <h1 id="hero-headline" class="text-white font-['Unbounded',sans-serif] text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.12] drop-shadow-md tracking-tight mb-6">
-            Why be <span class="line-through text-stone-400">Bala</span>? You Deserve <span id="hero-badshah" class="inline-block text-[#D4A04E]">Badshah.</span>
+          <h1 id="hero-headline" class="text-white font-['Unbounded',sans-serif] text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] drop-shadow-md tracking-tight mb-6">
+            <span class="block">Why be <span class="text-stone-400">Bala</span>?</span>
+            <span class="block">You Deserve <span id="hero-badshah" class="inline-block text-[#D4A04E]">Badshah.</span></span>
           </h1>
 
           <!-- 2. Primary CTA Buttons + Subtext Directly Below -->
@@ -61,12 +53,14 @@ const HERO_SERVICE_CTAS = [
             </p>
           </div>
 
-          <!-- 3. 3 Service CTA Pills Below Subtext -->
-          <div class="hero-cta-group mt-6 max-w-lg text-white font-semibold text-sm" data-cta-stack aria-label="Service pathways">
+          <!-- 3. 3 Service CTA Circles Below Subtext -->
+          <div class="hero-cta-group mt-6 text-white font-semibold text-xs" aria-label="Service pathways">
             {HERO_SERVICE_CTAS.map((item) => (
-              <a href={item.href} class="hero-cta-pill">
-                <span>{item.label}</span>
-                <span aria-hidden="true">→</span>
+              <a href={item.href} class={`hero-cta-pill ${item.animClass}`}>
+                <span class="flex flex-col items-center gap-1">
+                  <span>{item.label}</span>
+                  <span aria-hidden="true">→</span>
+                </span>
               </a>
             ))}
           </div>
@@ -84,15 +78,15 @@ const HERO_SERVICE_CTAS = [
 
       <div id="base-types-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         <!-- Lace -->
-        <a href="/products?category=lace-hair-patches" class="base-type-card group p-3 sm:p-3.5 rounded-xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition flex flex-col justify-between">
+        <a href="/products?category=lace-hair-patches" class="base-type-card group p-3 sm:p-3.5 rounded-xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition-[border-color,box-shadow] flex flex-col justify-between">
           <div>
             <!-- Dual Product Images -->
             <div class="grid grid-cols-2 gap-2 mb-2.5">
               <div class="aspect-square rounded-lg overflow-hidden bg-stone-100 border border-stone-200/80 group-hover:border-primary/40 transition">
-                <img src="/images/categories/lace-base.webp" alt="Lace Base Construction" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" width="180" height="180" />
+                <img src="/images/categories/lace-base.webp" alt="Lace Base Construction" class="base-parallax-img w-full h-full object-cover" loading="lazy" decoding="async" width="180" height="180" />
               </div>
               <div class="aspect-square rounded-lg overflow-hidden bg-stone-100 border border-stone-200/80 group-hover:border-primary/40 transition">
-                <img src="/images/categories/lace-model.webp" alt="Lace Styled Result" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" width="180" height="180" />
+                <img src="/images/categories/lace-model.webp" alt="Lace Styled Result" class="base-parallax-img w-full h-full object-cover" loading="lazy" decoding="async" width="180" height="180" />
               </div>
             </div>
             <h3 class="font-serif text-base sm:text-lg font-bold text-charcoal group-hover:text-[#8A6218] transition text-center">French & Swiss Lace</h3>
@@ -100,15 +94,15 @@ const HERO_SERVICE_CTAS = [
         </a>
 
         <!-- Skin -->
-        <a href="/products?category=skin-base-hair-patches" class="base-type-card group p-3 sm:p-3.5 rounded-xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition flex flex-col justify-between">
+        <a href="/products?category=skin-base-hair-patches" class="base-type-card group p-3 sm:p-3.5 rounded-xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition-[border-color,box-shadow] flex flex-col justify-between">
           <div>
             <!-- Dual Product Images -->
             <div class="grid grid-cols-2 gap-2 mb-2.5">
               <div class="aspect-square rounded-lg overflow-hidden bg-stone-100 border border-stone-200/80 group-hover:border-primary/40 transition">
-                <img src="/images/categories/skin-base.webp" alt="PU Skin Base Construction" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" width="180" height="180" />
+                <img src="/images/categories/skin-base.webp" alt="PU Skin Base Construction" class="base-parallax-img w-full h-full object-cover" loading="lazy" decoding="async" width="180" height="180" />
               </div>
               <div class="aspect-square rounded-lg overflow-hidden bg-stone-100 border border-stone-200/80 group-hover:border-primary/40 transition">
-                <img src="/images/categories/skin-model.webp" alt="PU Skin Styled Result" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" width="180" height="180" />
+                <img src="/images/categories/skin-model.webp" alt="PU Skin Styled Result" class="base-parallax-img w-full h-full object-cover" loading="lazy" decoding="async" width="180" height="180" />
               </div>
             </div>
             <h3 class="font-serif text-base sm:text-lg font-bold text-charcoal group-hover:text-[#8A6218] transition text-center">Miracle PU Skin</h3>
@@ -116,15 +110,15 @@ const HERO_SERVICE_CTAS = [
         </a>
 
         <!-- Monofilament -->
-        <a href="/products?category=monofilament-hair-patches" class="base-type-card group p-3 sm:p-3.5 rounded-xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition flex flex-col justify-between">
+        <a href="/products?category=monofilament-hair-patches" class="base-type-card group p-3 sm:p-3.5 rounded-xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition-[border-color,box-shadow] flex flex-col justify-between">
           <div>
             <!-- Dual Product Images -->
             <div class="grid grid-cols-2 gap-2 mb-2.5">
               <div class="aspect-square rounded-lg overflow-hidden bg-stone-100 border border-stone-200/80 group-hover:border-primary/40 transition">
-                <img src="/images/categories/mono-base.webp" alt="Monofilament Base Construction" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" width="180" height="180" />
+                <img src="/images/categories/mono-base.webp" alt="Monofilament Base Construction" class="base-parallax-img w-full h-full object-cover" loading="lazy" decoding="async" width="180" height="180" />
               </div>
               <div class="aspect-square rounded-lg overflow-hidden bg-stone-100 border border-stone-200/80 group-hover:border-primary/40 transition">
-                <img src="/images/categories/mono-model.webp" alt="Monofilament Styled Result" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" width="180" height="180" />
+                <img src="/images/categories/mono-model.webp" alt="Monofilament Styled Result" class="base-parallax-img w-full h-full object-cover" loading="lazy" decoding="async" width="180" height="180" />
               </div>
             </div>
             <h3 class="font-serif text-base sm:text-lg font-bold text-charcoal group-hover:text-[#8A6218] transition text-center">Monofilament Mesh</h3>
@@ -132,15 +126,15 @@ const HERO_SERVICE_CTAS = [
         </a>
 
         <!-- Accessories -->
-        <a href="/products?category=hair-patch-tapes-glues-removers" class="base-type-card group p-3 sm:p-3.5 rounded-xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition flex flex-col justify-between">
+        <a href="/products?category=hair-patch-tapes-glues-removers" class="base-type-card group p-3 sm:p-3.5 rounded-xl bg-ivory border border-stone-200 hover:border-primary hover:shadow-md transition-[border-color,box-shadow] flex flex-col justify-between">
           <div>
             <!-- Dual Product Images -->
             <div class="grid grid-cols-2 gap-2 mb-2.5">
               <div class="aspect-square rounded-lg overflow-hidden bg-stone-100 border border-stone-200/80 group-hover:border-primary/40 transition">
-                <img src="/images/categories/tape-product.webp" alt="Walker Tape Hair Adhesive" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" width="180" height="180" />
+                <img src="/images/categories/tape-product.webp" alt="Walker Tape Hair Adhesive" class="base-parallax-img w-full h-full object-cover" loading="lazy" decoding="async" width="180" height="180" />
               </div>
               <div class="aspect-square rounded-lg overflow-hidden bg-stone-100 border border-stone-200/80 group-hover:border-primary/40 transition">
-                <img src="/images/categories/glue-product.webp" alt="Ghost Bond Hair Glue" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" width="180" height="180" />
+                <img src="/images/categories/glue-product.webp" alt="Ghost Bond Hair Glue" class="base-parallax-img w-full h-full object-cover" loading="lazy" decoding="async" width="180" height="180" />
               </div>
             </div>
             <h3 class="font-serif text-base sm:text-lg font-bold text-charcoal group-hover:text-[#8A6218] transition text-center">Tapes & Adhesives</h3>
@@ -150,7 +144,7 @@ const HERO_SERVICE_CTAS = [
     </div>
   </section>
 
-  <!-- Pinned Editorial Split-Stage Services Showcase -->
+  <!-- Services Showcase -->
   <HomeServiceStage />
 
   <!-- Genuine Customer Reviews: Standardized vertical rhythm & padding -->
@@ -163,14 +157,14 @@ const HERO_SERVICE_CTAS = [
       <!-- 6 Prominently Featured Reviews Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-4">
         {featuredReviews.map((r) => (
-          <div class="testimonial-card p-6 bg-white rounded-2xl border border-stone-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4 relative overflow-hidden group">
-            <div class="absolute top-0 right-0 w-14 h-14 bg-amber-50 rounded-bl-2xl -mr-2 -mt-2 flex items-center justify-center pt-2 pl-2">
+          <div class="testimonial-card p-6 bg-white rounded-2xl border border-stone-200 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between space-y-4 relative overflow-hidden group">
+            <div class="absolute top-0 right-0 w-14 h-14 bg-amber-50 rounded-bl-2xl rounded-tr-2xl flex items-center justify-center">
               <span class="text-amber-500 text-lg opacity-40 group-hover:opacity-100 transition-opacity">“</span>
             </div>
             
             <div class="space-y-3 z-10">
-              <div class="flex items-center gap-1 text-amber-500 text-base">
-                {'★'.repeat(r.rating)}
+              <div class="flex items-center gap-1 text-amber-500 text-base" aria-label={`${r.rating} out of 5 stars`}>
+                <span aria-hidden="true">{'★'.repeat(r.rating)}</span>
               </div>
               <p class="text-sm text-stone-800 leading-relaxed font-normal">
                 "{r.comment}"
@@ -192,10 +186,12 @@ const HERO_SERVICE_CTAS = [
   <script>
     import { gsap } from 'gsap';
     import { ScrollTrigger } from 'gsap/ScrollTrigger';
+    import { SplitText } from 'gsap/SplitText';
 
-    gsap.registerPlugin(ScrollTrigger);
+    gsap.registerPlugin(ScrollTrigger, SplitText);
 
     let activeCtx: gsap.Context | null = null;
+    let initGeneration = 0;
 
     function animateRevealSection(headingId: string, cardSelector: string) {
       const heading = document.getElementById(headingId);
@@ -210,8 +206,8 @@ const HERO_SERVICE_CTAS = [
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: heading,
-            start: 'top 86%',
-            toggleActions: 'play none none reverse',
+            start: 'top 94%',
+            once: true,
           },
         });
       }
@@ -220,7 +216,8 @@ const HERO_SERVICE_CTAS = [
       gsap.set(cards, { opacity: 0, y: 32, scale: 0.97 });
 
       ScrollTrigger.batch(cards, {
-        start: 'top 86%',
+        start: 'top 94%',
+        once: true,
         onEnter: (batch) =>
           gsap.to(batch, {
             opacity: 1,
@@ -230,143 +227,269 @@ const HERO_SERVICE_CTAS = [
             stagger: 0.1,
             ease: 'power3.out',
             overwrite: true,
-            clearProps: 'transform',
-          }),
-        onLeaveBack: (batch) =>
-          gsap.to(batch, {
-            opacity: 0,
-            y: 32,
-            scale: 0.97,
-            duration: 0.35,
-            stagger: 0.06,
-            ease: 'power2.in',
-            overwrite: true,
+            clearProps: 'transform,opacity',
           }),
       });
     }
 
     function initHomepageScroll() {
-      const heroSection = document.getElementById('hero-section');
-      if (!heroSection || heroSection.dataset.scrollInit === 'true') return;
-      heroSection.dataset.scrollInit = 'true';
-
+      const generation = ++initGeneration;
       activeCtx?.revert();
-      activeCtx = gsap.context(() => {
+      const ctx = gsap.context(() => {
         const mm = gsap.matchMedia();
 
         mm.add('(prefers-reduced-motion: no-preference)', () => {
+          const headlineEl = document.getElementById('hero-headline');
           const badshahEl = document.getElementById('hero-badshah');
-          if (badshahEl) {
-            gsap.fromTo(
-              badshahEl,
-              { y: 12, scale: 0.96 },
-              { y: 0, scale: 1, duration: 0.6, ease: 'power3.out', clearProps: 'transform' }
-            );
+
+          if (headlineEl) {
+            const runSplit = () => {
+              if (generation !== initGeneration || !headlineEl.isConnected || prefersReducedMotion()) return;
+
+              ctx.add(() => {
+                SplitText.create(headlineEl, {
+                  type: 'words,chars',
+                  autoSplit: true,
+                  onSplit(self) {
+                    const badshahChars = badshahEl
+                      ? self.chars.filter((c) => badshahEl.contains(c))
+                      : [];
+
+                    const tl = gsap.timeline();
+
+                    tl.from(self.chars, {
+                      y: 26,
+                      rotation: -8,
+                      opacity: 0,
+                      duration: 0.6,
+                      stagger: 0.03,
+                      ease: 'back.out(1.7)',
+                    });
+
+                    if (badshahChars.length) {
+                      tl.to(
+                        badshahChars,
+                        {
+                          y: -6,
+                          duration: 0.45,
+                          ease: 'sine.inOut',
+                          stagger: {
+                            each: 0.06,
+                            repeat: -1,
+                            yoyo: true,
+                          },
+                        },
+                        '-=0.25'
+                      );
+                    }
+
+                    return tl;
+                  },
+                });
+              });
+            };
+
+            if (document.fonts?.ready) {
+              document.fonts.ready.then(runSplit);
+            } else {
+              runSplit();
+            }
           }
 
           animateRevealSection('base-types-heading', '.base-type-card');
           animateRevealSection('testimonials-heading', '.testimonial-card');
-        });
 
-        // Desktop: Pin hero and snap sequentially through the 3 invisible CTA pills
-        mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
-          const pills = gsap.utils.toArray<HTMLElement>('.hero-cta-pill', heroSection);
-          if (!pills.length) return;
+          gsap.utils.toArray<HTMLImageElement>('#base-types-grid .base-parallax-img').forEach((img, idx) => {
+            const frame = img.parentElement;
+            if (!frame) return;
 
-          gsap.set(pills, { opacity: 0, y: 24 });
-
-          const tl = gsap.timeline({
-            scrollTrigger: {
-              trigger: heroSection,
-              start: () => (heroSection.offsetHeight <= window.innerHeight ? 'top top' : 'bottom bottom'),
-              end: '+=420',
-              pin: true,
-              scrub: 0.25,
-              snap: {
-                snapTo: [0, 0.33, 0.66, 1],
-                duration: { min: 0.15, max: 0.28 },
-                delay: 0.02,
-                ease: 'power2.out',
-              },
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-            },
-          });
-
-          pills.forEach((pill, index) => {
-            tl.to(
-              pill,
+            const travel = idx % 2 === 1 ? 10 : 6;
+            gsap.fromTo(
+              img,
+              { scale: 1.2, yPercent: -travel },
               {
-                opacity: 1,
-                y: 0,
-                duration: 1,
-                ease: 'power2.out',
-              },
-              index * 1.1
+                scale: 1.2,
+                yPercent: travel,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: frame,
+                  start: 'top bottom',
+                  end: 'bottom top',
+                  scrub: 0.4,
+                },
+              }
             );
-          });
-        });
-
-        // Mobile / Tablet: No pin trap; each pill reveals individually on scroll
-        mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
-          const pills = gsap.utils.toArray<HTMLElement>('.hero-cta-pill', heroSection);
-          pills.forEach((pill) => {
-            gsap.from(pill, {
-              opacity: 0,
-              y: 24,
-              duration: 0.5,
-              ease: 'power3.out',
-              clearProps: 'transform',
-              scrollTrigger: {
-                trigger: pill,
-                start: 'top 90%',
-                toggleActions: 'play none none reverse',
-              },
-            });
           });
         });
       });
 
-      ScrollTrigger.refresh();
+      activeCtx = ctx;
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+      document.fonts?.ready.then(() => ScrollTrigger.refresh());
     }
 
-    document.addEventListener('astro:page-load', initHomepageScroll);
-    document.addEventListener('astro:before-swap', () => {
-      activeCtx?.revert();
-      activeCtx = null;
+    type LeafConfig = {
+      selector: string;
+      driftX: number;
+      driftY: number;
+      tilt: number;
+      duration: number;
+      delay: number;
+      exitVars: gsap.TweenVars;
+    };
+
+    const LEAF_CTAS: LeafConfig[] = [
+      {
+        selector: '.cta-studio',
+        driftX: 6,
+        driftY: -10,
+        tilt: 5,
+        duration: 2.8,
+        delay: 0,
+        exitVars: { y: 240, x: 12, rotation: 14, ease: 'power2.in' },
+      },
+      {
+        selector: '.cta-doorstep',
+        driftX: -7,
+        driftY: -12,
+        tilt: -6,
+        duration: 3.2,
+        delay: 0.5,
+        exitVars: { y: -220, x: -10, rotation: -12, ease: 'power2.in' },
+      },
+      {
+        selector: '.cta-haircare',
+        driftX: 8,
+        driftY: -9,
+        tilt: 6,
+        duration: 3.0,
+        delay: 1.0,
+        exitVars: { x: 260, y: -200, rotation: 26, scale: 0.72, ease: 'back.in(1.35)' },
+      },
+    ];
+
+    const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let isNavigating = false;
+
+    function startLeafFloat(cfg: LeafConfig, initialDelay = cfg.delay) {
+      const el = document.querySelector<HTMLElement>(cfg.selector);
+      if (!el || isNavigating || prefersReducedMotion()) return;
+
+      gsap.killTweensOf(el);
+      gsap.to(el, {
+        x: cfg.driftX,
+        y: cfg.driftY,
+        rotation: cfg.tilt,
+        duration: cfg.duration,
+        delay: initialDelay,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+      });
+    }
+
+    function initLeafCtas() {
+      LEAF_CTAS.forEach((cfg) => {
+        const el = document.querySelector<HTMLAnchorElement>(cfg.selector);
+        if (!el) return;
+
+        startLeafFloat(cfg);
+        if (el.dataset.leafInit === 'true') return;
+        el.dataset.leafInit = 'true';
+
+        el.addEventListener('mouseenter', () => {
+          if (isNavigating || prefersReducedMotion()) return;
+          gsap.killTweensOf(el);
+          gsap.to(el, { x: 0, y: 0, rotation: 0, duration: 0.35, ease: 'power2.out' });
+        });
+
+        el.addEventListener('mouseleave', () => {
+          if (isNavigating || prefersReducedMotion()) return;
+          startLeafFloat(cfg, 0);
+        });
+
+        el.addEventListener('click', (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+          e.preventDefault();
+          if (isNavigating) return;
+          isNavigating = true;
+
+          const go = () => {
+            window.location.href = el.href;
+          };
+
+          if (prefersReducedMotion()) {
+            go();
+            return;
+          }
+
+          gsap.killTweensOf(el);
+          gsap.to(el, {
+            ...cfg.exitVars,
+            opacity: 0,
+            duration: 0.48,
+            onComplete: go,
+          });
+        });
+      });
+    }
+
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) {
+        isNavigating = false;
+        gsap.set('.hero-cta-pill', { clearProps: 'all' });
+        LEAF_CTAS.forEach((cfg) => startLeafFloat(cfg));
+      }
     });
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initHomepageScroll, { once: true });
-    } else {
+    function initPage() {
       initHomepageScroll();
+      initLeafCtas();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPage, { once: true });
+    } else {
+      initPage();
     }
   </script>
 
   <style>
     .hero-cta-group {
       display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 1rem;
     }
 
     .hero-cta-pill {
+      position: relative;
+      width: 8rem;
+      height: 8rem;
+      aspect-ratio: 1 / 1;
+      border-radius: 9999px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 0.9rem 1.5rem;
-      border-radius: 9999px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      justify-content: center;
+      text-align: center;
+      padding: 0.75rem;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      border-top-color: #D4A04E;
       background: rgba(255, 255, 255, 0.03);
       color: inherit;
       text-decoration: none;
+      line-height: 1.25;
       will-change: transform, opacity;
       transition: border-color 0.25s ease, background-color 0.25s ease;
     }
 
     .hero-cta-pill:hover {
-      border-color: rgba(255, 255, 255, 0.55);
-      background: rgba(255, 255, 255, 0.08);
+      border-color: #D4A04E;
+      background: rgba(212, 160, 78, 0.12);
+    }
+
+    .base-parallax-img {
+      will-change: transform;
     }
   </style>
 </BaseLayout>

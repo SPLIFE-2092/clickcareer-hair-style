@@ -8,7 +8,6 @@ interface Props {
   title?: string;
   description?: string;
   hideFooter?: boolean;
-  preloadImage?: string;
 }
 
 const {
@@ -66,7 +65,7 @@ const customer = session?.customer || null;
   </head>
   <body class="min-h-screen flex flex-col bg-ivory text-charcoal">
     <!-- Top Announcement Bar with smooth infinite ticker animation (Left to Right) -->
-    <div class="bg-charcoal text-ivory text-xs py-2 overflow-hidden border-b border-primary/20 whitespace-nowrap select-none">
+    <div class="md:ml-[260px] bg-charcoal text-ivory text-xs py-2 overflow-hidden border-b border-primary/20 whitespace-nowrap select-none">
       <div class="inline-flex w-max animate-marquee-ltr hover:[animation-play-state:paused]">
         <div class="inline-flex items-center gap-8 px-4 font-medium">
           <span>100% Genuine Virgin Human Hair • Undetectable Scalp Finish</span>
@@ -134,6 +133,7 @@ const customer = session?.customer || null;
       <!-- Mobile Slide-out Drawer Menu -->
       <div 
         id="mobile-menu-drawer" 
+        inert
         class="fixed inset-0 z-50 md:hidden pointer-events-none opacity-0 transition-opacity duration-300"
       >
         <!-- Backdrop -->
@@ -176,7 +176,7 @@ const customer = session?.customer || null;
                 href="/blog" 
                 class="py-2.5 px-3 text-black hover:bg-black hover:text-white rounded-xl transition"
               >
-                Hair Care
+                Hair Care Guides
               </a>
               <a 
                 href={customer ? "/account?tab=wishlist" : "/account/login?return_to=/account?tab=wishlist"} 
@@ -226,7 +226,7 @@ const customer = session?.customer || null;
             href="/blog" 
             class="w-full text-center py-2 px-3 text-black font-['Unbounded',sans-serif] font-bold text-xs uppercase tracking-wider rounded-xl transition-all hover:bg-black hover:text-white"
           >
-            Hair Care
+            Hair Care Guides
           </a>
         </nav>
 
@@ -316,11 +316,13 @@ const customer = session?.customer || null;
         if (!openBtn || !closeBtn || !drawer || !backdrop || !panel) return;
 
         function openMenu() {
+          drawer?.removeAttribute('inert');
           drawer?.classList.remove('pointer-events-none', 'opacity-0');
           drawer?.classList.add('pointer-events-auto', 'opacity-100');
           panel?.classList.remove('-translate-x-full');
           panel?.classList.add('translate-x-0');
           document.body.style.overflow = 'hidden';
+          closeBtn?.focus();
         }
 
         function closeMenu() {
@@ -328,16 +330,20 @@ const customer = session?.customer || null;
           panel?.classList.add('-translate-x-full');
           drawer?.classList.remove('pointer-events-auto', 'opacity-100');
           drawer?.classList.add('pointer-events-none', 'opacity-0');
+          drawer?.setAttribute('inert', '');
           document.body.style.overflow = '';
+          openBtn?.focus();
         }
 
         openBtn.addEventListener('click', openMenu);
         closeBtn.addEventListener('click', closeMenu);
         backdrop.addEventListener('click', closeMenu);
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !drawer.hasAttribute('inert')) closeMenu();
+        });
       }
 
       setupMobileMenu();
-      document.addEventListener('astro:page-load', setupMobileMenu);
     </script>
   </body>
 </html>

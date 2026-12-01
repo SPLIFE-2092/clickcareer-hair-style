@@ -206,12 +206,6 @@ export default function CategoryFilterCatalog({
               Hair Patches, Wigs & Accessories
             </h1>
           </div>
-
-          <div className="flex items-center gap-2">
-            <span className="font-semibold text-xs text-stone-600">
-              {filteredProducts.length} Systems
-            </span>
-          </div>
         </div>
       </div>
 

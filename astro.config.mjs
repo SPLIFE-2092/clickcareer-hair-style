@@ -5,6 +5,9 @@ import tailwind from '@astrojs/tailwind';
 
 // https://astro.build/config
 export default defineConfig({
+  devToolbar: {
+    enabled: false
+  },
   output: 'server',
   adapter: cloudflare({
     imageService: 'passthrough',
@@ -17,5 +20,15 @@ export default defineConfig({
     tailwind({
       applyBaseStyles: false
     })
-  ]
+  ],
+  vite: {
+    optimizeDeps: {
+      include: [
+        'gsap',
+        'gsap/ScrollTrigger',
+        'gsap/SplitText',
+        'gsap/ScrollToPlugin'
+      ]
+    }
+  }
 });

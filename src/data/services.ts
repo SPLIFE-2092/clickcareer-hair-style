@@ -65,7 +65,7 @@ export const CONSULTATIONS: ServiceItem[] = [
 export const MAINTENANCE_TIERS: ServiceItem[] = [
   {
     id: 'maint-tier-1',
-    name: '1. Basic / Express Re-Fix',
+    name: 'Basic / Express Re-Fix',
     category: 'maintenance',
     priceDisplay: '₹800',
     minPrice: 800,
@@ -82,7 +82,7 @@ export const MAINTENANCE_TIERS: ServiceItem[] = [
   },
   {
     id: 'maint-tier-2',
-    name: '2. Regular Monthly Service',
+    name: 'Regular Monthly Service',
     category: 'maintenance',
     priceDisplay: '₹1,000 – ₹1,200',
     minPrice: 1000,
@@ -99,7 +99,7 @@ export const MAINTENANCE_TIERS: ServiceItem[] = [
   },
   {
     id: 'maint-tier-3',
-    name: '3. Deep Clean & Scalp Detox Service',
+    name: 'Deep Clean & Scalp Detox Service',
     category: 'maintenance',
     priceDisplay: '₹1,500 – ₹1,800',
     minPrice: 1500,
@@ -116,7 +116,7 @@ export const MAINTENANCE_TIERS: ServiceItem[] = [
   },
   {
     id: 'maint-tier-4',
-    name: '4. Re-Sewing & Base Reinforcement',
+    name: 'Re-Sewing & Base Reinforcement',
     category: 'maintenance',
     priceDisplay: '₹2,000 – ₹3,000',
     minPrice: 2000,
@@ -133,7 +133,7 @@ export const MAINTENANCE_TIERS: ServiceItem[] = [
   },
   {
     id: 'maint-tier-5',
-    name: '5. Hair Color & Restoration Makeover',
+    name: 'Hair Color & Restoration Makeover',
     category: 'maintenance',
     priceDisplay: '₹2,500 – ₹3,500',
     minPrice: 2500,
@@ -150,7 +150,7 @@ export const MAINTENANCE_TIERS: ServiceItem[] = [
   },
   {
     id: 'maint-tier-6',
-    name: '6. Hair Addition / Venting (Repair)',
+    name: 'Hair Addition / Venting (Repair)',
     category: 'maintenance',
     priceDisplay: '₹3,500 – ₹5,000+',
     minPrice: 3500,
